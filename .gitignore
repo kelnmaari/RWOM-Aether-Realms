@@ -1,0 +1,8 @@
+obj/
+bin/
+*.pdb
+*.user
+*.suo
+.vs/
+Thumbs.db
+*.tmp

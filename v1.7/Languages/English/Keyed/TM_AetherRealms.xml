@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>Destination: {0} | Fluid: {1} ({2}/{3}, open: {4})</TM_AR_Inspect>
+  <TM_AR_OpenRiftBtn>Open Aether Rift</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>Spend 25 stored Aether to open a pocket-dimension expedition into {0}.</TM_AR_OpenRiftDesc>
+  <TM_AR_CollapseRiftBtn>Collapse Rift</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>Safely close the current pocket dimension (requires all colonists and animals to return first). Begins a 2-day cooldown before a new rift can be opened.</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>Return to colony</TM_AR_ExitLabel>
+  <TM_AR_Disabled>Aether Flow system is disabled.</TM_AR_Disabled>
+  <TM_AR_OnCooldown>Rift stabilizing ({0} days remaining).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>Needs {1} Aether ({0}/{1}). Connect to Aether pipes.</TM_AR_NeedCharge>
+  <TM_AR_NoOpenRift>No open rift to collapse.</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>Cannot collapse while {0} pawn(s) remain inside the realm.</TM_AR_ColonistsInside>
+  <TM_AR_RiftOpenedMsg>Aether Rift stabilized — destination: {0}.</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>Aether Rift collapsed. The archway is stabilizing for 2 days.</TM_AR_RiftCollapsedMsg>
+
+  <TM_AR_Realm_Pure>Azure Sanctuary</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>Pure Mana realm: balanced magicyte veins, Pure Mana Crystals, Axiom Fragment and Development Notes.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>Verdant Grove</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>Anima Grace realm: soothing currents, Anima Crystals, Knowledge Seal and Aether Codex.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>Tempest Shard</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>Wild Surge realm: dense magicyte veins, Wild Crystals, Axiom Fragment, Core Shard and volatile surges.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>Ashen Reliquary</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>Necrotic Miasma realm: Necrotic Crystals, Knowledge Seal, Development Notes and gold cache.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>Abyssal Fold</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>Void Haze realm: highest danger and rewards — Void Crystals, Core Shard, Knowledge Seal and Aether Codex.</TM_AR_Realm_VoidDesc>
+</LanguageData>

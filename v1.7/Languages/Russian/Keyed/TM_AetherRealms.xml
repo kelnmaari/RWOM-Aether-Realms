@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>Мир: {0} | Эфир: {1} ({2}/{3}, вход: {4})</TM_AR_Inspect>
+  <TM_AR_OpenRiftBtn>Открыть разлом</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>Потратить 25 ед. накопленного эфира и открыть карманное измерение: {0}.</TM_AR_OpenRiftDesc>
+  <TM_AR_CollapseRiftBtn>Закрыть разлом</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>Безопасно схлопнуть текущее измерение (все поселенцы и животные должны сначала вернуться). Перезарядка 2 игровых дня.</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>Вернуться в колонию</TM_AR_ExitLabel>
+  <TM_AR_Disabled>Система Aether Flow отключена.</TM_AR_Disabled>
+  <TM_AR_OnCooldown>Стабилизация разлома (осталось {0} дн.).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>Нужно {1} ед. эфира ({0}/{1}). Подключите к трубам.</TM_AR_NeedCharge>
+  <TM_AR_NoOpenRift>Нет открытого разлома.</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>Нельзя закрыть разлом, пока внутри остаётся пешек: {0}.</TM_AR_ColonistsInside>
+  <TM_AR_RiftOpenedMsg>Эфирный разлом открыт — измерение: {0}.</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>Разлом закрыт. Арка стабилизируется 2 игровых дня.</TM_AR_RiftCollapsedMsg>
+
+  <TM_AR_Realm_Pure>Лазурное святилище</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>Мир чистой маны: жилы магицита, чистые кристаллы, фрагмент аксиомы и заметки разработки.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>Изумрудная роща</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>Мир Благодати Анимы: кристаллы Анимы, печать знания и кодекс эфира.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>Осколок бури</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>Мир Дикого всплеска: богатые жилы магицита, дикие кристаллы, осколок ядра и фрагмент аксиомы.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>Пепельный реликварий</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>Мир Некротических миазм: некрокристаллы, печать знания, заметки разработки и золото.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>Складка Пустоты</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>Мир Дымки Пустоты: максимум риска и наград — кристаллы Пустоты, осколок ядра, печать и кодекс.</TM_AR_Realm_VoidDesc>
+</LanguageData>

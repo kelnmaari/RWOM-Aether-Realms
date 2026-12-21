@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RWoM: Aether Realms</name>
+  <author>HUGINN (RWoM original author: Torann)</author>
+  <packageId>huginn.rwom.aetherrealms</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>1.7.2.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Torann.ARimworldOfMagic</packageId>
+      <displayName>A RimWorld of Magic: Aetheric</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3823345404</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>huginn.rwom.core</li>
+    <li>Torann.ARimworldOfMagic</li>
+  </loadAfter>
+  <description>Pocket-dimension expedition realms powered by RWoM's pressurized Aether network, built on native RimWorld 1.7 PocketMapUtility and MapPortal (no Anomaly or Biomes! dependency required).
+
+FEATURES
+- Build a Fractured Crystal Aether Rift Gate (3x3) and feed it from your Aether pipe network (or load mana crystals / ambient siphon).
+- The fluid fed into the gate determines the destination Realm — Pure Mana (Azure Sanctuary), Anima Grace (Verdant Grove), Wild Surge (Tempest Shard), Necrotic Miasma (Ashen Reliquary), or Void Haze (Abyssal Fold).
+- Each Realm generates a 100x100 pocket map with rich Magicyte veins, Mana Crystals, an ancient Atlas Sanctuary guarded by hostile sentinels, and guaranteed Colony Atlas progress artifacts (Axiom Fragments, Knowledge Seals, Core Shards, Development Notes, Aether Codex).
+- Safely collapse an empty Realm after looting and open a fresh rift after cooldown.
+- Respects RWoM's enableAetherFlow setting.</description>
+</ModMetaData>

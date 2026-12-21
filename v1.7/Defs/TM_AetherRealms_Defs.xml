@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== 1. Map Generator & GenSteps ==================== -->
+
+  <GenStepDef>
+    <defName>TM_AR_Terrain</defName>
+    <order>10</order>
+    <genStep Class="TorannMagic.AetherRealms.GenStep_AetherRealmTerrain" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>TM_AR_Resources</defName>
+    <order>150</order>
+    <genStep Class="TorannMagic.AetherRealms.GenStep_AetherRealmResources" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>TM_AR_Sanctuary</defName>
+    <order>260</order>
+    <genStep Class="TorannMagic.AetherRealms.GenStep_AetherRealmSanctuary" />
+  </GenStepDef>
+
+  <BiomeDef>
+    <defName>TM_AR_AetherRealmBiome</defName>
+    <label>aether realm</label>
+    <description>A stabilized pocket dimension saturated with ambient Aether currents and fractured magicyte crystal strata.</description>
+    <generatesNaturally>false</generatesNaturally>
+    <implemented>true</implemented>
+    <canBuildBase>false</canBuildBase>
+    <canAutoChoose>false</canAutoChoose>
+    <animalDensity>0</animalDensity>
+    <plantDensity>0</plantDensity>
+    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+    <constantOutdoorTemperature>18</constantOutdoorTemperature>
+    <baseWeatherCommonalities>
+      <Clear>1</Clear>
+    </baseWeatherCommonalities>
+    <diseaseMtbDays>999</diseaseMtbDays>
+  </BiomeDef>
+
+  <MapGeneratorDef>
+    <defName>TM_AR_RealmMapGenerator</defName>
+    <label>aether realm</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <pocketMapProperties>
+      <biome>TM_AR_AetherRealmBiome</biome>
+      <temperature>18</temperature>
+      <destroyOnParentMapAbandoned>true</destroyOnParentMapAbandoned>
+      <preventPrisonerEscape>true</preventPrisonerEscape>
+      <canBeCleaned>true</canBeCleaned>
+    </pocketMapProperties>
+    <genSteps>
+      <li>TM_AR_Terrain</li>
+      <li>TM_AR_Resources</li>
+      <li>TM_AR_Sanctuary</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- ==================== 2. Portal & Exit Buildings (Variant #6) ==================== -->
+
+  <ThingDef>
+    <defName>TM_AR_RiftGate</defName>
+    <label>aether rift gate</label>
+    <description>A fractured magicyte crystal archway that opens pocket-dimension expeditions powered by pressurized Aether pipes. The fluid fed into the gate determines the destination Realm — Pure Mana (Azure Sanctuary), Anima Grace (Verdant Grove), Wild Surge (Tempest Shard), Necrotic Miasma (Ashen Reliquary), or Void Haze (Abyssal Fold).</description>
+    <thingClass>TorannMagic.AetherRealms.Building_AetherRiftGate</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <rotatable>false</rotatable>
+    <size>(3,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <uiIconPath>Buildings/AetherRealms/AetherRiftGate</uiIconPath>
+    <graphicData>
+      <texPath>Buildings/AetherRealms/AetherRiftGate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>120</Steel>
+      <RawMagicyte>60</RawMagicyte>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>4500</WorkToBuild>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>18</Beauty>
+    </statBases>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <portal>
+      <pocketMapGenerator>TM_AR_RealmMapGenerator</pocketMapGenerator>
+      <exitDef>TM_AR_RiftExit</exitDef>
+      <pocketMapSize>100</pocketMapSize>
+      <enteredLetterLabel>Aether Realm entered</enteredLetterLabel>
+      <enteredLetterText>{PAWN_labelShort} has stepped through the Aether Rift into a pocket dimension rich in magicyte and Atlas relics.</enteredLetterText>
+      <enteredLetterDef>NeutralEvent</enteredLetterDef>
+    </portal>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>10</glowRadius>
+        <glowColor>(100,210,255,0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherRealms.CompProperties_AetherRiftFeed">
+        <maxBufferUnits>60</maxBufferUnits>
+        <unitsToOpenRift>25</unitsToOpenRift>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>TM_AR_RiftExit</defName>
+    <label>aether rift return gate</label>
+    <description>The return crystal archway leading safely back to your colony map.</description>
+    <thingClass>TorannMagic.AetherRealms.Building_AetherRiftExit</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <size>(3,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <graphicData>
+      <texPath>Buildings/AetherRealms/AetherRiftGate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(100,210,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 3. Decorative Glowing Crystal Outcrop ==================== -->
+
+  <ThingDef>
+    <defName>TM_AR_CrystalOutcrop</defName>
+    <label>aether crystal outcrop</label>
+    <description>A natural cluster of luminous magicyte crystals formed by dense pocket-realm currents.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.65</fillPercent>
+    <graphicData>
+      <texPath>Buildings/AetherRealms/AetherCrystalOutcrop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Beauty>14</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(94,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 4. Realm Sky/Lighting Condition ==================== -->
+
+  <GameConditionDef>
+    <defName>TM_AR_AtmosphereCondition</defName>
+    <conditionClass>TorannMagic.AetherRealms.GameCondition_AetherRealmAtmosphere</conditionClass>
+    <label>aether atmosphere</label>
+    <description>Dense pocket-realm Aether alters ambient light, sky hue, and shadow tone.</description>
+    <endMessage></endMessage>
+    <canBePermanent>true</canBePermanent>
+  </GameConditionDef>
+
+  <!-- ==================== 5. Mutated Wildlife Hediffs & Debuffs ==================== -->
+
+  <HediffDef>
+    <defName>TM_AR_Mutant_PureHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>aether-touched mutation</label>
+    <description>Saturated with pure arcane currents. Turns hostile when colonists approach and emits weak Arcane Pulses in combat.</description>
+    <defaultLabelColor>(0.45, 0.85, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.10</offset></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.AetherRealms.HediffCompProperties_AetherMutant">
+        <fluidSlot>-1</fluidSlot>
+        <aggroRadius>13</aggroRadius>
+        <castRange>9</castRange>
+        <castCooldownTicks>450</castCooldownTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_Mutant_AnimaHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>anima-bound mutation</label>
+    <description>Bound to overgrown Anima currents. Turns hostile on approach and weaves weak Binding Roots that briefly slow prey.</description>
+    <defaultLabelColor>(0.42, 0.96, 0.84)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.08</offset></li>
+        </capMods>
+        <statOffsets>
+          <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.AetherRealms.HediffCompProperties_AetherMutant">
+        <fluidSlot>2</fluidSlot>
+        <aggroRadius>12</aggroRadius>
+        <castRange>9</castRange>
+        <castCooldownTicks>500</castCooldownTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_Mutant_WildHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>surge-warped mutation</label>
+    <description>Crackling with volatile Wild Surge energy. Aggressively rushes intruders and discharges weak Static Jolts that briefly stun.</description>
+    <defaultLabelColor>(0.84, 0.44, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.18</offset></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.AetherRealms.HediffCompProperties_AetherMutant">
+        <fluidSlot>1</fluidSlot>
+        <aggroRadius>14</aggroRadius>
+        <castRange>8.5</castRange>
+        <castCooldownTicks>480</castCooldownTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_Mutant_NecroticHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>blight-risen mutation</label>
+    <description>Rotting with Necrotic Miasma. Turns hostile on approach and spits weak Miasma clouds causing mild toxic buildup.</description>
+    <defaultLabelColor>(0.32, 0.88, 0.54)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+          <ToxicResistance>1.0</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.AetherRealms.HediffCompProperties_AetherMutant">
+        <fluidSlot>0</fluidSlot>
+        <aggroRadius>13</aggroRadius>
+        <castRange>8.5</castRange>
+        <castCooldownTicks>480</castCooldownTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_Mutant_VoidHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>void-tainted mutation</label>
+    <description>Warped by Void Haze. Highly aggressive and casts weak Dread Gazes that cloud consciousness and sight.</description>
+    <defaultLabelColor>(0.90, 0.28, 0.42)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.16</offset></li>
+        </capMods>
+        <statOffsets>
+          <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.AetherRealms.HediffCompProperties_AetherMutant">
+        <fluidSlot>3</fluidSlot>
+        <aggroRadius>15</aggroRadius>
+        <castRange>10</castRange>
+        <castCooldownTicks>520</castCooldownTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_BindHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>anima roots</label>
+    <description>Tangling spectral roots briefly slow movement.</description>
+    <defaultLabelColor>(0.42, 0.96, 0.84)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-6.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.35</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_DreadHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>void dread</label>
+    <description>Creeping dread from a void-tainted beast clouds sight and focus.</description>
+    <defaultLabelColor>(0.90, 0.28, 0.42)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-5.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.12</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
