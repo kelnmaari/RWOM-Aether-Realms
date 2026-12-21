@@ -160,6 +160,21 @@ namespace TorannMagic.AetherRealms
             {
                 harmony.Patch(colorTarget, postfix: new HarmonyMethod(colorPostfix));
             }
+
+            // Automatically mutate split Fleshbeasts (Fingerspike / Trispike / Toughspike) spawned inside
+            // an Aether Realm so Bulbfreak and Dreadmeld splits inherit their parent realm's aspect & sprites.
+            var spawnTarget = AccessTools.Method(typeof(GenSpawn), nameof(GenSpawn.Spawn),
+                new[] { typeof(Thing), typeof(IntVec3), typeof(Map), typeof(Rot4), typeof(WipeMode), typeof(bool), typeof(bool) });
+            var spawnPostfix = AccessTools.Method(typeof(Patch_GenSpawn_MutateRealmSplitFleshbeasts), nameof(Patch_GenSpawn_MutateRealmSplitFleshbeasts.Postfix));
+            if (spawnTarget != null && spawnPostfix != null)
+            {
+                harmony.Patch(spawnTarget, postfix: new HarmonyMethod(spawnPostfix));
+            }
+        }
+
+        public static bool IsSplitFleshbeastKind(string defName)
+        {
+            return defName == "Fingerspike" || defName == "Trispike" || defName == "Toughspike";
         }
 
         public static Color ApplyTint(Color src, Color tint)
@@ -267,7 +282,16 @@ namespace TorannMagic.AetherRealms
         {
             if (pawn == null || __instance is PawnRenderNode_AetherMutantOverlay) return;
             if (pawn.RaceProps == null || pawn.RaceProps.Humanlike) return;
-            if (!(__instance is PawnRenderNode_AnimalPart)) return;
+            if (!(__instance is PawnRenderNode_AnimalPart))
+            {
+                // Recolor animated Anomaly Fleshbeast tentacle/appendage sub-nodes so pink vanilla tendrils
+                // blend naturally with bespoke Anima vine-flesh and Necrotic corpse-flesh sprites.
+                if (MutantVisualRegistry.HasCustomMutantSprite(pawn) && MutantVisualRegistry.TryGetMutantBodyTint(pawn, out Color subTint))
+                {
+                    __result = MutantVisualRegistry.ApplyTint(__result, subTint);
+                }
+                return;
+            }
             if (MutantVisualRegistry.HasCustomMutantSprite(pawn))
             {
                 __result = Color.white;
@@ -277,6 +301,25 @@ namespace TorannMagic.AetherRealms
             if (MutantVisualRegistry.TryGetMutantBodyTint(pawn, out Color tint))
             {
                 __result = MutantVisualRegistry.ApplyTint(__result, tint);
+            }
+        }
+    }
+
+    public static class Patch_GenSpawn_MutateRealmSplitFleshbeasts
+    {
+        public static void Postfix(Thing __result, Map map)
+        {
+            if (!(__result is Pawn pawn) || pawn.kindDef == null || map?.gameConditionManager == null) return;
+            if (!MutantVisualRegistry.IsSplitFleshbeastKind(pawn.kindDef.defName)) return;
+
+            var atmos = map.gameConditionManager.GetActiveCondition<GameCondition_AetherRealmAtmosphere>();
+            if (atmos == null) return;
+
+            AetherRealmProfile profile = AetherRealmProfiles.ForSlot(atmos.realmSlot);
+            HediffDef mutantDef = DefDatabase<HediffDef>.GetNamedSilentFail(profile.MutantHediffDef);
+            if (mutantDef != null && !pawn.health.hediffSet.HasHediff(mutantDef))
+            {
+                pawn.health.AddHediff(mutantDef);
             }
         }
     }

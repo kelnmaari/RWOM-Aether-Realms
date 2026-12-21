@@ -37,6 +37,11 @@ namespace TorannMagic.AetherRealms
         public readonly string[] MutantAnimalKinds;
         public readonly int RoamingMutantCount;
 
+        // Optional Anomaly mini-boss (with alpha fallback if Anomaly DLC is absent)
+        public readonly string MiniBossKind;
+        public readonly int MiniBossDropCrystalCount;
+        public readonly string MiniBossAtlasDropDef;
+
         public AetherRealmProfile(
             int fluidSlot,
             string labelKey,
@@ -61,6 +66,9 @@ namespace TorannMagic.AetherRealms
             string mutantHediffDef,
             string[] mutantAnimalKinds,
             int roamingMutantCount,
+            string miniBossKind = null,
+            int miniBossDropCrystalCount = 3,
+            string miniBossAtlasDropDef = null,
             string bonusResourceDef = null,
             int bonusResourceCount = 0)
         {
@@ -87,6 +95,9 @@ namespace TorannMagic.AetherRealms
             MutantHediffDef = mutantHediffDef;
             MutantAnimalKinds = mutantAnimalKinds;
             RoamingMutantCount = roamingMutantCount;
+            MiniBossKind = miniBossKind;
+            MiniBossDropCrystalCount = miniBossDropCrystalCount;
+            MiniBossAtlasDropDef = miniBossAtlasDropDef;
             BonusResourceDef = bonusResourceDef;
             BonusResourceCount = bonusResourceCount;
         }
@@ -118,6 +129,9 @@ namespace TorannMagic.AetherRealms
             mutantHediffDef: "TM_AR_Mutant_PureHD",
             mutantAnimalKinds: new[] { "Wolf_Timber", "Lynx", "Elk", "Caribou", "Bear_Grizzly" },
             roamingMutantCount: 15,
+            miniBossKind: "Gorehulk",
+            miniBossDropCrystalCount: 3,
+            miniBossAtlasDropDef: "TM_AtlasAxiomFragment",
             bonusResourceDef: "Jade",
             bonusResourceCount: 25);
 
@@ -145,6 +159,9 @@ namespace TorannMagic.AetherRealms
             mutantHediffDef: "TM_AR_Mutant_AnimaHD",
             mutantAnimalKinds: new[] { "Deer", "Fox_Red", "Cougar", "Bear_Grizzly", "Megasloth" },
             roamingMutantCount: 18,
+            miniBossKind: "Bulbfreak",
+            miniBossDropCrystalCount: 3,
+            miniBossAtlasDropDef: "TM_AtlasKnowledgeSeal",
             bonusResourceDef: "MedicineHerbal",
             bonusResourceCount: 15);
 
@@ -172,6 +189,9 @@ namespace TorannMagic.AetherRealms
             mutantHediffDef: "TM_AR_Mutant_WildHD",
             mutantAnimalKinds: new[] { "Warg", "Lynx", "Cougar", "Rhinoceros", "Boomalope" },
             roamingMutantCount: 16,
+            miniBossKind: "Chimera",
+            miniBossDropCrystalCount: 4,
+            miniBossAtlasDropDef: "TM_AtlasCoreShard",
             bonusResourceDef: "Plasteel",
             bonusResourceCount: 30);
 
@@ -199,6 +219,9 @@ namespace TorannMagic.AetherRealms
             mutantHediffDef: "TM_AR_Mutant_NecroticHD",
             mutantAnimalKinds: new[] { "Wolf_Timber", "WildBoar", "Cobra", "Warg", "Bear_Grizzly" },
             roamingMutantCount: 16,
+            miniBossKind: "Dreadmeld",
+            miniBossDropCrystalCount: 4,
+            miniBossAtlasDropDef: "TM_AtlasKnowledgeSeal",
             bonusResourceDef: "Gold",
             bonusResourceCount: 35);
 
@@ -226,6 +249,9 @@ namespace TorannMagic.AetherRealms
             mutantHediffDef: "TM_AR_Mutant_VoidHD",
             mutantAnimalKinds: new[] { "Panther", "Warg", "Wolf_Arctic", "Megaspider", "Spelopede" },
             roamingMutantCount: 18,
+            miniBossKind: "Devourer",
+            miniBossDropCrystalCount: 5,
+            miniBossAtlasDropDef: "TM_AtlasCoreShard",
             bonusResourceDef: "Uranium",
             bonusResourceCount: 35);
 

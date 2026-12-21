@@ -361,6 +361,78 @@
   </HediffDef>
 
   <HediffDef>
+    <defName>TM_AR_BossHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>realm guardian</label>
+    <description>Empowered guardian of an Aether Realm sanctuary. Takes greatly reduced damage and drops extra aspect crystals plus an Atlas relic when slain.</description>
+    <defaultLabelColor>(1.00, 0.78, 0.34)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.12</offset></li>
+        </capMods>
+        <statFactors>
+          <IncomingDamageFactor>0.45</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.AetherRealms.HediffCompProperties_AetherBoss" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_BossBarrierHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>aether barrier</label>
+    <description>A temporary shell of dense Pure Mana absorbs most incoming damage.</description>
+    <defaultLabelColor>(0.45, 0.85, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-12.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.30</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AR_BossHasteHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>grove surge</label>
+    <description>Infused with restorative Anima sap, moving noticeably faster for a short time.</description>
+    <defaultLabelColor>(0.42, 0.96, 0.84)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-10.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.20</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
     <defName>TM_AR_DreadHD</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>void dread</label>

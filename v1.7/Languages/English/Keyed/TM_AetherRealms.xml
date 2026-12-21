@@ -13,6 +13,18 @@
   <TM_AR_ColonistsInside>Cannot collapse while {0} pawn(s) remain inside the realm.</TM_AR_ColonistsInside>
   <TM_AR_RiftOpenedMsg>Aether Rift stabilized — destination: {0}.</TM_AR_RiftOpenedMsg>
   <TM_AR_RiftCollapsedMsg>Aether Rift collapsed. The archway is stabilizing for 2 days.</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>Realm Boss</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>{0}, guardian of {1}, has been slain and dropped aspect crystals and an Atlas relic!</TM_AR_BossDefeatedMsg>
+  <TM_AR_Skill_PrismaticVolley>Prismatic Volley</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>Aether Barrier</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>Spore Bloom</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>Grove Symbiosis</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>Chain Surge</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>Tempest Lunge</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>Miasma Wave</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>Carrion Harvest</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>Distortion Pulse</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>Void Blink</TM_AR_Skill_VoidBlink>
 
   <TM_AR_Realm_Pure>Azure Sanctuary</TM_AR_Realm_Pure>
   <TM_AR_Realm_PureDesc>Pure Mana realm: balanced magicyte veins, Pure Mana Crystals, Axiom Fragment and Development Notes.</TM_AR_Realm_PureDesc>

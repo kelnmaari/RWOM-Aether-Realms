@@ -278,6 +278,37 @@ namespace TorannMagic.AetherRealms
                         beast.health.AddHediff(mutantDef);
                     spawnedRoaming++;
                 }
+
+                // 7c. Sanctuary mini-boss: optional Anomaly entity with bespoke aspect mutation,
+                //     falling back cleanly to the largest vanilla mutant when Anomaly DLC is absent.
+                PawnKindDef bossKind = !profile.MiniBossKind.NullOrEmpty()
+                    ? DefDatabase<PawnKindDef>.GetNamedSilentFail(profile.MiniBossKind)
+                    : null;
+                bool isAnomalyBoss = bossKind != null;
+                if (bossKind == null)
+                    bossKind = validKinds[validKinds.Count - 1];
+
+                IntVec3 bossSpot = center + new IntVec3(0, 0, 14);
+                if (!bossSpot.InBounds(map) || !bossSpot.Walkable(map)) bossSpot = center + new IntVec3(0, 0, 11);
+
+                Faction bossFaction = isAnomalyBoss ? Faction.OfEntities : null;
+                Pawn boss = PawnGenerator.GeneratePawn(bossKind, faction: bossFaction);
+                GenSpawn.Spawn(boss, bossSpot, map);
+                if (mutantDef != null)
+                    boss.health.AddHediff(mutantDef);
+
+                HediffDef bossHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AR_BossHD");
+                if (bossHediffDef != null)
+                {
+                    var bossHd = boss.health.AddHediff(bossHediffDef) as HediffWithComps;
+                    var bossComp = bossHd?.TryGetComp<HediffComp_AetherBoss>();
+                    if (bossComp != null) bossComp.realmSlot = profile.FluidSlot;
+                }
+
+                if (bossFaction == null || !bossFaction.HostileTo(Faction.OfPlayer))
+                {
+                    boss.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                }
             }
         }
     }

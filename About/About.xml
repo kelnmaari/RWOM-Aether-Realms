@@ -6,7 +6,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <modVersion>1.7.2.0</modVersion>
+  <modVersion>1.7.2.1</modVersion>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -30,7 +30,9 @@ FEATURES
 - Build a Fractured Crystal Aether Rift Gate (3x3) and feed it from your Aether pipe network (or load mana crystals / ambient siphon).
 - The fluid fed into the gate determines the destination Realm — Pure Mana (Azure Sanctuary), Anima Grace (Verdant Grove), Wild Surge (Tempest Shard), Necrotic Miasma (Ashen Reliquary), or Void Haze (Abyssal Fold).
 - Each Realm generates a 100x100 pocket map with distinct aspect lighting, rich Magicyte veins, Mana Crystals, an ancient Atlas Sanctuary, and guaranteed Colony Atlas progress artifacts (Axiom Fragments, Knowledge Seals, Core Shards, Development Notes, Aether Codex).
-- Includes 25 custom-drawn 4-view mutated RimWorld creatures (5 per aspect) with aggressive AI and aspect-themed abilities.
+- Includes 25 custom-drawn 4-view mutated RimWorld creatures (5 per aspect) with aggressive AI and dodgeable, line-of-sight aspect abilities.
+- Optional Anomaly DLC integration: 5 aspect-mutated Sanctuary mini-bosses (Gorehulk, Bulbfreak, Chimera, Dreadmeld, Devourer) and 6 split Fleshbeast variants (Fingerspike, Trispike, Toughspike in Anima and Necrotic aspects) with alpha-mutant fallback when Anomaly is inactive.
+- Signature boss skills with Biotech-style locked ground telegraphs, shrinking timers, targeting lines, and Waylith GLSL 450 GPU shader VFX (respects RWoM's Classic/Enhanced/Ultra graphics setting).
 - Safely collapse an empty Realm after looting and open a fresh rift after cooldown.
 - Respects RWoM's enableAetherFlow setting.</description>
 </ModMetaData>

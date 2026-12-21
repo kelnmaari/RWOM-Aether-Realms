@@ -13,6 +13,18 @@
   <TM_AR_ColonistsInside>Нельзя закрыть разлом, пока внутри остаётся пешек: {0}.</TM_AR_ColonistsInside>
   <TM_AR_RiftOpenedMsg>Эфирный разлом открыт — измерение: {0}.</TM_AR_RiftOpenedMsg>
   <TM_AR_RiftCollapsedMsg>Разлом закрыт. Арка стабилизируется 2 игровых дня.</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>Босс мира</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>{0}, страж измерения «{1}», повержен и оставил кристаллы аспекта и реликвию Атласа!</TM_AR_BossDefeatedMsg>
+  <TM_AR_Skill_PrismaticVolley>Призматический залп</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>Эфирный барьер</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>Цветение спор</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>Симбиоз рощи</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>Цепной разряд</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>Рывок бури</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>Волна миазмов</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>Жатва падали</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>Искажающий импульс</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>Разлом пустоты</TM_AR_Skill_VoidBlink>
 
   <TM_AR_Realm_Pure>Лазурное святилище</TM_AR_Realm_Pure>
   <TM_AR_Realm_PureDesc>Мир чистой маны: жилы магицита, чистые кристаллы, фрагмент аксиомы и заметки разработки.</TM_AR_Realm_PureDesc>
