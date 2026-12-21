@@ -29,7 +29,8 @@
 FEATURES
 - Build a Fractured Crystal Aether Rift Gate (3x3) and feed it from your Aether pipe network (or load mana crystals / ambient siphon).
 - The fluid fed into the gate determines the destination Realm — Pure Mana (Azure Sanctuary), Anima Grace (Verdant Grove), Wild Surge (Tempest Shard), Necrotic Miasma (Ashen Reliquary), or Void Haze (Abyssal Fold).
-- Each Realm generates a 100x100 pocket map with rich Magicyte veins, Mana Crystals, an ancient Atlas Sanctuary guarded by hostile sentinels, and guaranteed Colony Atlas progress artifacts (Axiom Fragments, Knowledge Seals, Core Shards, Development Notes, Aether Codex).
+- Each Realm generates a 100x100 pocket map with distinct aspect lighting, rich Magicyte veins, Mana Crystals, an ancient Atlas Sanctuary, and guaranteed Colony Atlas progress artifacts (Axiom Fragments, Knowledge Seals, Core Shards, Development Notes, Aether Codex).
+- Includes 25 custom-drawn 4-view mutated RimWorld creatures (5 per aspect) with aggressive AI and aspect-themed abilities.
 - Safely collapse an empty Realm after looting and open a fresh rift after cooldown.
 - Respects RWoM's enableAetherFlow setting.</description>
 </ModMetaData>
