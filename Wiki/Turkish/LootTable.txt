@@ -1,0 +1,34 @@
+ID: rwom_ar_loot
+Title: Eter Diyarları Ganimet Tablosu ve Düşme Oranları
+Description: Garantili Emanetlik ödülleri, nadir büyü kitabı olasılıkları (%45), Boss düşüşleri, İkiz Yarıklar (%5) ve madencilik verimleri.
+
+ENDTAGS
+
+#Diyar Başına Emanetlik (%100), Nadir Büyü Kitapları (%45) ve Boss Ganimetleri (%100):#
+
+#Lacivert Mabet (Saf) — Emanetlik %100: Aksiyom Parçası, Gelişim Notları, 25x Yeşim. Kitaplar %45 (her biri %15): Arkanist, Zaman Büyücüsü, Efsuncu. Boss Gorehulk %100: 3x Saf Kristal, Aksiyom Parçası.#
+
+#Yeşil Koru (Anima) — Emanetlik %100: Bilgi Mührü, Eter Kodeksi, 15x Şifalı Bitki. Kitaplar %45 (her biri %15): Druid, Şamanizm, Rahip. Boss Bulbfreak %100: 3x Anima Kristali, Bilgi Mührü.#
+
+#Fırtına Parçası (Vahşi) — Emanetlik %100: Aksiyom Parçası, Çekirdek Parçası, 30x Plasteel. Kitaplar %45 (her biri %15): Fırtına Doğan, Kaos, İç Ateş. Boss Chimera %100: 4x Vahşi Kristal, Çekirdek Parçası.#
+
+#Kül Emanetliği (Nekrotik) — Emanetlik %100: Bilgi Mührü, Gelişim Notları, 35x Altın. Kitaplar %45 (her biri %15): Nekromanser, Kan Büyüsü, İblisler. Boss Dreadmeld %100: 4x Nekrotik Kristal, Bilgi Mührü.#
+
+#Uçurum Kıvrımı (Hiçlik) — Emanetlik %100: Çekirdek Parçası, Bilgi Mührü, Eter Kodeksi, 35x Uranyum. Kitaplar %45 (her biri %11.25): Zaman Büyücüsü, Kaos, İblisler, Çağrıcı. Boss Devourer %100: 5x Hiçlik Kristali, Çekirdek Parçası.#
+
+#Tüm Ortak Olasılıklar:#
+#Güçlendirilmiş İkiz Yarık (açılışta): %5 — 2 boss + 2 Mühürlü Emanetlik (çift boss ve mahzen ganimeti).#
+#Parlayan Kristal Çıkıntısı (kazıldığında): %100 — 20x Ham Majisit + 1x eşleşen öz Mana Kristali (5 kare parıltı).#
+#Majisit Cevheri Damarı (kazıldığında): %100 15-100x Ham Majisit + %1 Efsun Taşı.#
+#Dinamik Diyar Olayı: %50 Kararsız Kristal Patlaması (2-4x öz kristali) / %50 Eter Dalgası (+%25 yoğunluk, +%12 safsızlık).#
+#24 sa dengelemeyi iptal et: %50 iade (+1.000 Eter). Girilmeden çöküş (2 gün): %0 iade + ekstra ihlal dalgası.#
+
+@TM_AR_Reliquary@
+@TM_AR_CrystalOutcrop@
+@TM_AtlasAxiomFragment@
+@TM_AtlasKnowledgeSeal@
+@TM_AtlasCoreShard@
+@TM_AetherCodex@
+@TM_DevelopmentNotes@
+
+~rwom_ar_overview~

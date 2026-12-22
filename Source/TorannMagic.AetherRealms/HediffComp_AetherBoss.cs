@@ -685,12 +685,30 @@ namespace TorannMagic.AetherRealms
                 }
             }
 
+            int remainingBosses = Building_AetherReliquary.CountLivingBossesOnMap(map);
             if (p.Faction != Faction.OfPlayer)
             {
-                Messages.Message(
-                    "TM_AR_BossDefeatedMsg".Translate(p.LabelShortCap, profile.LabelKey.Translate()),
-                    new TargetInfo(pos, map),
-                    MessageTypeDefOf.PositiveEvent);
+                if (remainingBosses > 0)
+                {
+                    Messages.Message(
+                        "TM_AR_BossDefeatedRemainingMsg".Translate(p.LabelShortCap, profile.LabelKey.Translate(), remainingBosses),
+                        new TargetInfo(pos, map),
+                        MessageTypeDefOf.PositiveEvent);
+                }
+                else
+                {
+                    Messages.Message(
+                        "TM_AR_BossDefeatedMsg".Translate(p.LabelShortCap, profile.LabelKey.Translate()),
+                        new TargetInfo(pos, map),
+                        MessageTypeDefOf.PositiveEvent);
+                }
+            }
+
+            // Unseal Northern Sanctuary reliquary(ies) and unlock the Return Gate once ALL bosses are slain!
+            if (remainingBosses == 0)
+            {
+                Building_AetherReliquary.UnlockAllOnMap(map);
+                MapComponent_AetherRealmEvents.For(map)?.OnBossCleared();
             }
         }
 

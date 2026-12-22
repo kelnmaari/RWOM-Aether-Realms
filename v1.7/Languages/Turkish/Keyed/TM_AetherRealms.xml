@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>Hedef: {0} | Sıvı: {1} ({2}/{3}, açılış: {4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>Yarık dengeleniyor: {0} sa kaldı (savunmasız bırakma!)</TM_AR_StabilizingInspect>
+  <TM_AR_OpenRiftBtn>Eter Yarığı Aç</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>{1} diyarını açan 24 saatlik dengeleme ritüelini başlatmak için {0} Eter harca. Portal açıldığında yerli yaratıklar dışarı taşacaktır!</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>İptal Et (%50 iade)</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>Dengeleme ritüelini iptal et ve portal tamponuna {0} Eter geri kazan.</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>Açılış ritüeli iptal edilsin mi? Portal tamponuna yalnızca %50 ({0} Eter) iade edilecektir.</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>Mana Kristali Yükle</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>+{0} Eter eklemek için haritandan bir öz Mana Kristali tüket (500 üretim maliyetinden %25 daha az).</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>{0} yüklendi (+{1} Eter). Kapı yükü: {2}/{3}.</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>Kapıda {0} var. {1} yüklemeden önce boşaltın.</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>yanlış öz</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>Portal tamponu zaten dolu.</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>Haritada uygun Mana Kristali bulunamadı.</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>Tamponu Boşalt</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>Farklı bir sıvı özü besleyebilmek için depolanan {0} Eteri tahliye et.</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>Depolanan {0} {1} tahliye edilsin mi? Bu sıvı kalıcı olarak kaybolur.</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>Yarık kapısından {0} Eter tahliye edildi.</TM_AR_DrainedMsg>
+  <TM_AR_CollapseRiftBtn>Yarığı Çökert</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>Mevcut cep boyutunu güvenle kapat (boss'un yenilmesi ve tüm kolonist/hayvanların dönmesi gerekir). 2 günlük bekleme süresi başlatır.</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>Koloniye dön</TM_AR_ExitLabel>
+  <TM_AR_Disabled>Eter Akışı sistemi devre dışı.</TM_AR_Disabled>
+  <TM_AR_AlreadyOpen>Zaten açık bir Eter Yarığı var.</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>Bu yarık kapısı zaten dengeleniyor.</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>Devam eden bir dengeleme ritüeli yok.</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>Çöküş sonrası yarık dengeleniyor ({0} gün kaldı).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>{1} Eter gerekli ({0}/{1}). Eter boruları bağlayın veya Mana Kristali yükleyin.</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>Önce Eter Yarığı Aç'a tıklayın ({0}/{1}). Açılış 24 saat sürer.</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>Portal dengeleniyor ({0} sa kaldı).</TM_AR_StabilizingEnterBlocked>
+  <TM_AR_NoOpenRift>Çökertilecek açık yarık yok.</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>Diyar içinde {0} piyon kalmışken çökertilemez.</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>Yaşayan Diyar Boss'u tarafından kilitli — önce onu yenin!</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>Diyar Boss'u hâlâ yaşıyor! Dönüş portalının kilidini açmak için onu yenin.</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>Geri Dönüşü Olmayan Nokta</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>Uyarı: {0} koruyucu boss'u öldürülene kadar portaldan ÇIKILAMAZ, portal çökertilemez veya sökülemez.\n\nKeşif ekibin yine de gönderilsin mi?</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>{0} yönüne Eter Yarığı dengeleniyor. Portal 24 saat içinde açılacak!</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>{0} yönündeki Eter Yarığı %50 dengelendi (12 saat kaldı).</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>Uyarı: {0} yönündeki Eter Yarığı ~1 saat içinde açılıyor! Taşan yaratıklara hazırlanın!</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>Dengeleme iptal edildi. Kapı tamponuna {0} Eter iade edildi.</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>Eter Yarığı İhlali: {0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>{0} yönündeki Eter Yarığı yırtılarak açıldı! Bu boyuta özgü en fazla {1} mutasyonlu yaratık portalın yanına ışınlanıyor!\n\nTemizledikten sonra içeri bir keşif ekibi gönderebilirsiniz — ancak unutmayın: Diyar Boss'u ölene kadar geri dönüş YOKTUR.</TM_AR_BreachLetterText>
+  <TM_AR_RiftOpenedMsg>Eter Yarığı dengelendi — hedef: {0}.</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>Eter Yarığı çöktü. Kemer 2 gün boyunca dengeleniyor.</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>Diyar Boss'u</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>{1} diyarının koruyucusu {0} katledildi! Emanetlik ve dönüş portalının mührü açıldı.</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>Yaşayan Diyar Boss'u tarafından mühürlü. Kilidi kırmak için onu yenin.</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>Mührü açıldı.</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>{0} Mühürlü Emanetliği parçalanarak açıldı ve Atlas yadigârları ile hazineler ortaya çıktı!</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>Boss: {0} | Emanetlik: {1} | Majisit cevheri: {2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>Yaşıyor (kilitli)</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>Yenildi</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>Mühürlü</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>Açık</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort}, Lacivert Mabet'in arduvaz meydanına adım atar. İleride, kristalimsi bir dehşetin koruduğu duvarlı bir tapınağa uzanan taş bir geçit vardır. O düşene kadar dönüş kapısı mühürlüdür.</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort}, Yeşil Koru'nun yemyeşil sisine çıkar. Mermer sütunlar ve vahşi bitki örtüsü, yosun tutmuş mabede giden yolu çevreler. Çıkışın ve emanetliğin mührünü açmak için koruyucuyu katledin.</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort}, çatırtılı mor gökyüzünün altında Fırtına Parçası'na girer. Uzaktaki yıldırımlar majisit damarlarıyla dolu granit çorak arazilerde çakar. Koruyucu yenilene kadar geri çekilme yoktur.</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort}, Kül Emanetliği'ne geçer. Sessiz zümrüt miazma harabe arduvaz duvarlara yapışır ve zehirli canavarlar küller arasında kol gezer. Koruyucu düşene kadar dönüş portalı kilitlidir.</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort}, kızıl-gül alacakaranlığın altında Uçurum Kıvrımı'na iner. Devourer'ın obsidyen duvarlarının ardında zengin uranyum ve Atlas yadigârları bekler — onu yenin ya da sonsuza dek hapsolun.</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>Kararsız Kristal Patlaması</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>{0} içindeki ani bir armonik dalga taze bir öz Mana Kristali kümesini kristalleştirdi!</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>{0} boyunca bir Eter Dalgası yayılıyor ve ortam akımlarını yoğunlaştırıyor.</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>Yarık Yankısı! {0} içinde ek mutantlar beliriyor — ganimeti alın ve tahliye olun!</TM_AR_EvtEchoMsg>
+
+  <TM_AR_Skill_PrismaticVolley>Prizmatik Yaylım</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>Eter Bariyeri</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>Spor Patlaması</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>Koru Ortakyaşamı</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>Zincir Dalga</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>Fırtına Atılışı</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>Miazma Dalgası</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>Leş Hasadı</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>Bozulma Nabzı</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>Hiçlik Sıçrayışı</TM_AR_Skill_VoidBlink>
+
+  <TM_AR_Realm_Pure>Lacivert Mabet</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>Saf Mana diyarı: dengeli majisit damarları, sığ parlayan göletler, Gorehulk ardında mühürlü Aksiyom Parçası ve Gelişim Notları.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>Yeşil Koru</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>Anima Lütfu diyarı: gür mermer koru, vahşi ağaçlar, Bulbfreak ardında mühürlü Bilgi Mührü ve Eter Kodeksi.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>Fırtına Parçası</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>Vahşi Eter diyarı: yoğun majisit damarları, ortam yıldırımları, Chimera ardında mühürlü Aksiyom Parçası ve Çekirdek Parçası.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>Kül Emanetliği</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>Nekrotik Miazma diyarı: zehirli arduvaz harabeler, altın zulası, Dreadmeld ardında mühürlü Bilgi Mührü ve Gelişim Notları.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>Uçurum Kıvrımı</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>Hiçlik Sisi diyarı: en yüksek tehlike ve ödüller — Devourer ardında mühürlü Hiçlik Kristalleri, Uranyum, Çekirdek Parçası, Bilgi Mührü ve Eter Kodeksi.</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>Harita başına yalnızca bir Eter Yarığı Kapısı izni vardır.</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>Eter Yarığı Kapıları yörüngede inşa edilemez veya açılamaz.</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>Güçlendirilmiş İkiz Yarık</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>ANOMALİ DALGASI! {0} yönüne Güçlendirilmiş İkiz Yarık dengeleniyor (2 boss, 2 emanetlik) — 24 saat içinde açılıyor!</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>Uyarı: Güçlendirilmiş İkiz Yarık tespit edildi! İki Diyar Boss'u iki Mühürlü Emanetliği koruyor — çıkışı açmak için HER İKİ boss da düşmelidir.</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>{0} düştü! {1} içinde hâlâ {2} Diyar Boss'u yaşıyor — emanetlikler ve çıkış mühürlü kalıyor.</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>{0} yaşıyor (kilitli)</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>Güvenli bölge (5 kare): ETKİN</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>Güvenli bölge (5 kare): BOZULDU (onarmak için TÜM kolonistleri içeri döndürün ve hasarsız 30 dk tutun)</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>Güvenli bölge (5 kare): Yenileniyor (%{0} — hasar almadan tutun)</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>Güvenli bölge bozuldu! Korumayı yenilemek için TÜM kolonistleri çıkış portalının 5 kare yakınına döndürün ve hasar almadan 30 dakika bekleyin.</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>Portal güvenli bölgesi yenilendi! Düşmanlar 5 karelik sığınak halkasından geri püskürtülüyor.</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>Yaratık tehdit çarpanı: {0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>Hem portal ihlal dalgalarını hem de Eter Diyarları içindeki mutasyonlu yaban hayatını/koruyucuları ölçeklemek için kullanılan vanilla baskın tehdit puanlarını çarpar (0.5x – 5.0x).</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>Varsayılana sıfırla (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>Diyar Boss'unu uyandırmak ve çıkışı açmak için {0} yaratık daha temizleyin.</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>Uykuda ({0}/{1} temizlendi)</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>Gizli</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>Diyar Boss'u Uyandı: {0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>{0} mutasyonlu yaratıklarının %85'i katledildiğinde Mühürlü Eter Emanetliği ve Diyar Boss'u Kuzey Mabedi'nde belirir! Hayatta kalan tüm canavarlar artık ekibinizi avlar.</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>İkiz Boss'lar Uyandı: {0}!</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>{0} mutasyonlu yaratıklarının %85'i katledildiğinde Kuzey Mabedi'nde İKİ Mühürlü Eter Emanetliği ve İKİ Diyar Boss'u belirir! Kaçmak için İKİSİNİ DE yenin.</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>Yarık tahliyesi tamamlandı! Eter Yarığı Kapısı çevresinde {0} eşya yığını ve {1} ceset kurtarıldı.</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>Girilmedi: {0} sa içinde çöker (başka bir ihlal dalgası çıkarır, iade yok)</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>Eter Yarığı Çöktü: {0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>2 gün içinde kimse {0} yarığına girmedi. Eter iadesi olmadan şiddetle çöktü ve portalın yanına en fazla {1} mutasyonlu yaratık fırlattı!</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>Diyar içinde {0} uykudaki golem istasyonu kalmışken çökertilemez. Önce onları uyandırıp geri çekin.</TM_AR_GolemStationInside>
+</LanguageData>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AR_Codex_Overview.label>エーテル裂け目遠征</TM_AR_Codex_Overview.label>
+  <TM_AR_Codex_Overview.text>RWoM の加圧エーテル導管または属性マナ結晶を動力に、200×200 のポケット次元遠征を開きます。</TM_AR_Codex_Overview.text>
+  <TM_AR_Codex_Overview.steps.0.label>2,000 エーテル (+375/結晶)</TM_AR_Codex_Overview.steps.0.label>
+  <TM_AR_Codex_Overview.steps.0.arrow>24時間儀式</TM_AR_Codex_Overview.steps.0.arrow>
+  <TM_AR_Codex_Overview.steps.1.label>突破ウェーブ（ボスなし）</TM_AR_Codex_Overview.steps.1.label>
+  <TM_AR_Codex_Overview.steps.1.arrow>85% 掃討</TM_AR_Codex_Overview.steps.1.arrow>
+  <TM_AR_Codex_Overview.steps.2.label>ボス＆聖骨箱</TM_AR_Codex_Overview.steps.2.label>
+  <TM_AR_Codex_Overview.steps.2.arrow>脱出</TM_AR_Codex_Overview.steps.2.arrow>
+  <TM_AR_Codex_Overview.points.0.text>地表マップごとに最大 1 基（軌道上は禁止）。24時間儀式の中止で 50%（+1,000 エーテル）を返還します。未侵入の開いた裂け目は 2日後に 0% 返還で崩壊し、追加の突破ウェーブを発生させます。</TM_AR_Codex_Overview.points.0.text>
+  <TM_AR_Codex_Overview.points.1.text>突破ウェーブはバニラ襲撃ポイント × Mod設定倍率（0.5x–5.0x）で調整され、外壁の外側 15–30 セルに出現します（溶岩上には出現しません）。壁越しに視認できず、目撃したポーンをドアを破壊して追跡し、未発見時はコロニーの心臓を狙います。</TM_AR_Codex_Overview.points.1.text>
+  <TM_AR_Codex_Overview.points.2.text>安全地帯（出口周囲 5 セル）：入植者は徴兵状態で到着し保護されます。圏外へ出ると解除され、全員が戻って無傷で 30 分間維持するまで復旧しません。全ボス討伐まで脱出・閉鎖・解体はロックされます。</TM_AR_Codex_Overview.points.2.text>
+  <TM_AR_Codex_Overview.points.3.text>領域内の変異生物とボスはすべて欲求が無効化され、完全な耐寒性（−200 °C）を持ちます。脱出または崩壊時、すべてのアイテムと遺体（戦死した入植者を含む）は拠点ゲート周囲に自動排出されます——生きた怪物は移動しません。</TM_AR_Codex_Overview.points.3.text>
+  <TM_AR_Codex_Overview.tip>強化双子裂け目（開放時 5% の確率）は 2 体のボスと 2 基の封印された聖骨箱を覚醒させます——出口を開くには両方のボスを倒す必要があります。</TM_AR_Codex_Overview.tip>
+
+  <TM_AR_Codex_LootTable.label>領域戦利品表とドロップ率</TM_AR_Codex_LootTable.label>
+  <TM_AR_Codex_LootTable.text>全5種のエーテル領域における確定ドロップ、ボストロフィー、聖骨箱の希少呪文書確率、採掘産出の詳細。</TM_AR_Codex_LootTable.text>
+  <TM_AR_Codex_LootTable.table.caption>領域別ドロップ（聖骨箱・ボス）</TM_AR_Codex_LootTable.table.caption>
+  <TM_AR_Codex_LootTable.table.header.0>領域（属性）</TM_AR_Codex_LootTable.table.header.0>
+  <TM_AR_Codex_LootTable.table.header.1>聖骨箱 (100%)</TM_AR_Codex_LootTable.table.header.1>
+  <TM_AR_Codex_LootTable.table.header.2>希少呪文書 (45%)</TM_AR_Codex_LootTable.table.header.2>
+  <TM_AR_Codex_LootTable.table.header.3>ボスドロップ (100%)</TM_AR_Codex_LootTable.table.header.3>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.0.text>蒼穹の聖域 (純粋)</TM_AR_Codex_LootTable.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.1.text>古代公理の断片、発展の手記、25× ヒスイ</TM_AR_Codex_LootTable.table.rows.0.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.2.text>各 15%: アルカニスト、クロノマンサー、エンチャンター</TM_AR_Codex_LootTable.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.3.text>ゴアハルク (Gorehulk) — 3× 純粋マナ結晶、古代公理の断片</TM_AR_Codex_LootTable.table.rows.0.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.0.text>翠緑の林 (アニマ)</TM_AR_Codex_LootTable.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.1.text>知識の印章、エーテル聖典、15× 薬草</TM_AR_Codex_LootTable.table.rows.1.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.2.text>各 15%: ドルイド、シャーマン、プリースト</TM_AR_Codex_LootTable.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.3.text>バルブフリーク (Bulbfreak) — 3× アニマ結晶、知識の印章</TM_AR_Codex_LootTable.table.rows.1.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.0.text>嵐の欠片 (野生)</TM_AR_Codex_LootTable.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.1.text>古代公理の断片、コアの欠片、30× プラスチール</TM_AR_Codex_LootTable.table.rows.2.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.2.text>各 15%: ライトニングメイジ、カオスメイジ、ファイアメイジ</TM_AR_Codex_LootTable.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.3.text>キメラ (Chimera) — 4× 野生結晶、コアの欠片</TM_AR_Codex_LootTable.table.rows.2.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.0.text>灰塵の聖骨箱 (死霊)</TM_AR_Codex_LootTable.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.1.text>知識の印章、発展の手記、35× ゴールド</TM_AR_Codex_LootTable.table.rows.3.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.2.text>各 15%: ネクロマンサー、ブラッドメイジ、デーモン</TM_AR_Codex_LootTable.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.3.text>ドレッドメルド (Dreadmeld) — 4× 死霊結晶、知識の印章</TM_AR_Codex_LootTable.table.rows.3.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.0.text>深淵の褶曲 (虚空)</TM_AR_Codex_LootTable.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.1.text>コアの欠片、知識の印章、エーテル聖典、35× ウラン</TM_AR_Codex_LootTable.table.rows.4.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.2.text>各 11.25%: クロノマンサー、カオスメイジ、デーモン、サモナー</TM_AR_Codex_LootTable.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.3.text>デバウラー (Devourer) — 5× 虚空結晶、コアの欠片</TM_AR_Codex_LootTable.table.rows.4.cells.3.text>
+  <TM_AR_Codex_LootTable.tabs.0.label>全ドロップ源と確率</TM_AR_Codex_LootTable.tabs.0.label>
+  <TM_AR_Codex_LootTable.tabs.0.table.caption>共通ドロップ率・イベント</TM_AR_Codex_LootTable.tabs.0.table.caption>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.0>入手元 / イベント</TM_AR_Codex_LootTable.tabs.0.table.header.0>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.1>確率</TM_AR_Codex_LootTable.tabs.0.table.header.1>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.2>結果 / 産出</TM_AR_Codex_LootTable.tabs.0.table.header.2>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>強化双子裂け目（開放時）</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>ボス 2体 + 封印された聖骨箱 2基（ボス＆宝庫戦利品2倍）</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>聖骨箱ボーナス呪文書</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>聖骨箱ごとにテーマ対応 BookOf* 呪文書をランダムで 1冊</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>発光結晶露頭</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>20× 未加工マジサイト + 1× 対応属性マナ結晶（半径5セル発光）</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>マジサイト鉱脈</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>15–100× 未加工マジサイト (100%) + 付呪の宝玉 (1%)</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>不安定結晶の開花イベント</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>領域内に属性マナ結晶 2–4× が出現</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>エーテル急増イベント</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>環境密度 +25% ＆ 属性不純物 +12%</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>24時間安定化の中止</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>ゲートバッファへ +1,000 エーテル返還</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>未侵入崩壊（2日間）</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>返還なし + ゲート脇に追加の突破ウェーブ</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>
+  <TM_AR_Codex_LootTable.tip>Anomaly DLC が無効な場合、領域は同一の戦利品テーブルを維持したまま自動的にアルファ変異獣をボスとして代用します。</TM_AR_Codex_LootTable.tip>
+</LanguageData>

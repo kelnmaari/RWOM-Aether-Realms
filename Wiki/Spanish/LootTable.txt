@@ -1,0 +1,34 @@
+ID: rwom_ar_loot
+Title: Tabla de Botín y Tasas de Aparición de Reinos de Éter
+Description: Recompensas garantizadas del Relicario, probabilidades de libros de hechizos raros (45%), botín de Jefes, Fisuras Gemelas (5%) y rendimientos mineros.
+
+ENDTAGS
+
+#Por Reino — Relicario (100%), Libros de Hechizos Raros (45%) y Botín de Jefe (100%):#
+
+#Santuario Azur (Puro) — Relicario 100%: Fragmento de Axioma, Notas de Desarrollo, 25x Jade. Libros 45% (15% c/u): Arcanista, Cronomante, Encantador. Jefe Gorehulk 100%: 3x Cristal Puro, Fragmento de Axioma.#
+
+#Arboleda Verdosa (Ánima) — Relicario 100%: Sello del Conocimiento, Códice Etéreo, 15x Med. herbal. Libros 45% (15% c/u): Druida, Chamanismo, Sacerdote. Jefe Bulbfreak 100%: 3x Cristal de Ánima, Sello del Conocimiento.#
+
+#Fragmento de Tempestad (Salvaje) — Relicario 100%: Fragmento de Axioma, Fragmento de Núcleo, 30x Plastiacero. Libros 45% (15% c/u): Nacido de la Tormenta, Caos, Fuego Interior. Jefe Chimera 100%: 4x Cristal Salvaje, Fragmento de Núcleo.#
+
+#Relicario de Ceniza (Necrótico) — Relicario 100%: Sello del Conocimiento, Notas de Desarrollo, 35x Oro. Libros 45% (15% c/u): Nigromante, Hemomancia, Demonología. Jefe Dreadmeld 100%: 4x Cristal Necrótico, Sello del Conocimiento.#
+
+#Pliegue Abisal (Vacío) — Relicario 100%: Fragmento de Núcleo, Sello del Conocimiento, Códice Etéreo, 35x Uranio. Libros 45% (11.25% c/u): Cronomante, Caos, Demonología, Invocador. Jefe Devourer 100%: 5x Cristal del Vacío, Fragmento de Núcleo.#
+
+#Todas las Probabilidades Compartidas:#
+#Fisura Gemela Potenciada (al abrir): 5% — 2 jefes + 2 Relicarios Sellados (doble botín de jefe y cámara).#
+#Afloramiento de Cristal Brillante (minado): 100% — 20x Magicita cruda + 1x Cristal de maná del aspecto correspondiente (brillo 5 casillas).#
+#Veta de Mineral de Magicita (minada): 100% 15-100x Magicita cruda + 1% Gema de encantamiento.#
+#Evento Dinámico del Reino: 50% Brote Cristalino Inestable (2-4x cristales de aspecto) / 50% Oleada de Éter (+25% densidad, +12% impureza).#
+#Cancelar estabilización de 24h: reembolso 50% (+1,000 de éter). Colapso sin incursión (2 días): 0% reembolso + oleada extra de irrupción.#
+
+@TM_AR_Reliquary@
+@TM_AR_CrystalOutcrop@
+@TM_AtlasAxiomFragment@
+@TM_AtlasKnowledgeSeal@
+@TM_AtlasCoreShard@
+@TM_AetherCodex@
+@TM_DevelopmentNotes@
+
+~rwom_ar_overview~

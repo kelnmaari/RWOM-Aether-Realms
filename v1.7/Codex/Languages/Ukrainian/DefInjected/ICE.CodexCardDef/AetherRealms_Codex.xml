@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AR_Codex_Overview.label>Експедиції в ефірні розломи</TM_AR_Codex_Overview.label>
+  <TM_AR_Codex_Overview.text>Відкривайте експедиції в кишенькові виміри 200×200 від труб стисненого ефіру RWoM або кристалів мани аспекта.</TM_AR_Codex_Overview.text>
+  <TM_AR_Codex_Overview.steps.0.label>2 000 ефіру (+375/кристал)</TM_AR_Codex_Overview.steps.0.label>
+  <TM_AR_Codex_Overview.steps.0.arrow>ритуал 24 год</TM_AR_Codex_Overview.steps.0.arrow>
+  <TM_AR_Codex_Overview.steps.1.label>Хвиля прориву (без боса)</TM_AR_Codex_Overview.steps.1.label>
+  <TM_AR_Codex_Overview.steps.1.arrow>зачистити 85%</TM_AR_Codex_Overview.steps.1.arrow>
+  <TM_AR_Codex_Overview.steps.2.label>Бос і Релікварій</TM_AR_Codex_Overview.steps.2.label>
+  <TM_AR_Codex_Overview.steps.2.arrow>вихід</TM_AR_Codex_Overview.steps.2.arrow>
+  <TM_AR_Codex_Overview.points.0.text>Макс. 1 брама на карту поверхні (заборонено на орбіті). Скасування 24-год ритуалу повертає 50% (+1 000 ефіру); невідвідані розломи згортаються через 2 дні без повернення та з додатковою хвилею прориву.</TM_AR_Codex_Overview.points.0.text>
+  <TM_AR_Codex_Overview.points.1.text>Хвилі прориву масштабуються від ванільних очок рейдів × множник у налаштуваннях мода (0.5x–5.0x), з’являються за 15–30 клітинок за стінами (не на лаві), не бачать крізь стіни, ламають двері в гонитві та йдуть бити Серце колонії.</TM_AR_Codex_Overview.points.1.text>
+  <TM_AR_Codex_Overview.points.2.text>Безпечна зона (5 клітинок біля виходу): колоністи прибувають у режимі призову й захищені. Вихід із зони ламає захист до повернення ВСІХ та утримання 30 хв без шкоди. Вихід, закриття й розбирання заблоковані до загибелі ВСІХ босів.</TM_AR_Codex_Overview.points.2.text>
+  <TM_AR_Codex_Overview.points.3.text>У всіх мутантів і босів вимкнені потреби та є імунітет до холоду (−200 °C). При виході чи згортанні УСІ предмети й трупи (вкл. полеглих колоністів) автоматично викидаються біля домашньої брами — живі монстри не переносяться.</TM_AR_Codex_Overview.points.3.text>
+  <TM_AR_Codex_Overview.tip>Посилена подвійна брама (шанс 5% при відкритті) пробуджує 2 босів і 2 Запечатані релікварії — потрібно здолати ОБОХ босів.</TM_AR_Codex_Overview.tip>
+
+  <TM_AR_Codex_LootTable.label>Таблиця луту та шансів випадіння</TM_AR_Codex_LootTable.label>
+  <TM_AR_Codex_LootTable.text>Точний гарантований лут, трофеї босів, імовірності книг із релікварія та видобуток у всіх п’яти світах.</TM_AR_Codex_LootTable.text>
+  <TM_AR_Codex_LootTable.table.caption>Дроп по світах (Релікварій і Бос)</TM_AR_Codex_LootTable.table.caption>
+  <TM_AR_Codex_LootTable.table.header.0>Світ (аспект)</TM_AR_Codex_LootTable.table.header.0>
+  <TM_AR_Codex_LootTable.table.header.1>Релікварій (100%)</TM_AR_Codex_LootTable.table.header.1>
+  <TM_AR_Codex_LootTable.table.header.2>Рідкісна книга (45%)</TM_AR_Codex_LootTable.table.header.2>
+  <TM_AR_Codex_LootTable.table.header.3>Дроп із боса (100%)</TM_AR_Codex_LootTable.table.header.3>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.0.text>Лазурове святилище (Чистий)</TM_AR_Codex_LootTable.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.1.text>Фрагмент аксіоми, Нотатки розвитку, 25× Нефрит</TM_AR_Codex_LootTable.table.rows.0.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.2.text>По 15%: Арканіст, Хрономант, Зачаровувач</TM_AR_Codex_LootTable.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.3.text>Gorehulk — 3× Чистий кристал, Фрагмент аксіоми</TM_AR_Codex_LootTable.table.rows.0.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.0.text>Зелений гай (Аніма)</TM_AR_Codex_LootTable.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.1.text>Печатка пізнання, Ефірна скрижаль, 15× Лік. трави</TM_AR_Codex_LootTable.table.rows.1.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.2.text>По 15%: Друїд, Шаманізм, Жрець</TM_AR_Codex_LootTable.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.3.text>Bulbfreak — 3× Кристал Аніми, Печатка пізнання</TM_AR_Codex_LootTable.table.rows.1.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.0.text>Уламок бурі (Дикий)</TM_AR_Codex_LootTable.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.1.text>Фрагмент аксіоми, Уламок ядра, 30× Пласталь</TM_AR_Codex_LootTable.table.rows.2.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.2.text>По 15%: Громовержець, Хаос, Внутр. вогонь</TM_AR_Codex_LootTable.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.3.text>Chimera — 4× Дикий кристал, Уламок ядра</TM_AR_Codex_LootTable.table.rows.2.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.0.text>Попелястий релікварій (Некро)</TM_AR_Codex_LootTable.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.1.text>Печатка пізнання, Нотатки розвитку, 35× Золото</TM_AR_Codex_LootTable.table.rows.3.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.2.text>По 15%: Некромант, Гемомантія, Демонологія</TM_AR_Codex_LootTable.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.3.text>Dreadmeld — 4× Некрокристал, Печатка пізнання</TM_AR_Codex_LootTable.table.rows.3.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.0.text>Складка безодні (Порожнеча)</TM_AR_Codex_LootTable.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.1.text>Уламок ядра, Печатка пізнання, Ефірна скрижаль, 35× Уран</TM_AR_Codex_LootTable.table.rows.4.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.2.text>По 11.25%: Хрономант, Хаос, Демонологія, Закликач</TM_AR_Codex_LootTable.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.3.text>Devourer — 5× Кристал Порожнечі, Уламок ядра</TM_AR_Codex_LootTable.table.rows.4.cells.3.text>
+  <TM_AR_Codex_LootTable.tabs.0.label>Усі джерела та %</TM_AR_Codex_LootTable.tabs.0.label>
+  <TM_AR_Codex_LootTable.tabs.0.table.caption>Спільні шанси випадіння та події</TM_AR_Codex_LootTable.tabs.0.table.caption>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.0>Джерело / подія</TM_AR_Codex_LootTable.tabs.0.table.header.0>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.1>Шанс</TM_AR_Codex_LootTable.tabs.0.table.header.1>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.2>Нагорода / вихід</TM_AR_Codex_LootTable.tabs.0.table.header.2>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>Посилена подвійна брама (при відкритті)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>2 боси + 2 релікварії (подвійний лут босів і сховищ)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>Бонусна книга з релікварія</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>1 випадковий том BookOf* із кожного релікварія</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>Сяючий кристальний вихід</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>20× Сирий магіцит + 1× кристал аспекта (світіння 5 клітинок)</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>Жила руди магіциту</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>15–100× Сирий магіцит (100%) + Самоцвіт зачарування (1%)</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>Подія «Спалах кристалів»</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>2–4× кристали мани аспекта всередині виміру</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>Подія «Сплеск ефіру»</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>+25% фонової щільності та +12% домішки аспекта</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>Скасування 24-год стабілізації</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>Повернення +1 000 ефіру в буфер брами</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>Згортання без входу (2 дні)</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>Без повернення + додаткова хвиля прориву біля брами</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>
+  <TM_AR_Codex_LootTable.tip>Без DLC Anomaly світи автоматично підставляють альфа-мутованих звірів як босів, зберігаючи ті самі таблиці луту.</TM_AR_Codex_LootTable.tip>
+</LanguageData>

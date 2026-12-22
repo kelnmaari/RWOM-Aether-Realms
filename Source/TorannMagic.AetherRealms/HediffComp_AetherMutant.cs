@@ -1,7 +1,9 @@
+using System.Linq;
 using RimWorld;
 using TorannMagic.AetherFlow;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace TorannMagic.AetherRealms
 {
@@ -34,6 +36,17 @@ namespace TorannMagic.AetherRealms
         private int pendingCastTick;
         private IntVec3 pendingCell = IntVec3.Invalid;
         private Pawn pendingTarget;
+
+        // Home-map breach creature AI:
+        // - Cannot see through walls (LOS required)
+        // - If a colonist is spotted, remembers them & bashes through doors to follow their path
+        // - Otherwise attacks TM_ColonyHeart if present, or wanders around the Rift Gate
+        public bool isBreachCreature;
+        public IntVec3 breachGateCell = IntVec3.Invalid;
+        private Pawn trackedPawn;
+        private IntVec3 lastSeenCell = IntVec3.Invalid;
+        private int lastSeenExpireTick;
+        private int nextBreachAiTick;
 
         public HediffCompProperties_AetherMutant Props => (HediffCompProperties_AetherMutant)props;
 
@@ -87,10 +100,21 @@ namespace TorannMagic.AetherRealms
             if (now < nextCheckTick) return;
             nextCheckTick = now + 45;
 
-            Pawn nearestTarget = AetherSkillUtility.FindNearestColonist(p, Props.aggroRadius, requireLos: false);
-            if (nearestTarget != null && !p.InAggroMentalState && !(p.Faction?.HostileTo(Faction.OfPlayer) ?? false))
+            if (isBreachCreature && p.Map != null && !p.Map.IsPocketMap)
             {
-                p.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                if (now >= nextBreachAiTick)
+                {
+                    nextBreachAiTick = now + 45;
+                    TickBreachAI(p, now);
+                }
+            }
+            else
+            {
+                Pawn nearestTarget = AetherSkillUtility.FindNearestColonist(p, Props.aggroRadius, requireLos: false);
+                if (nearestTarget != null && !p.InAggroMentalState && !(p.Faction?.HostileTo(Faction.OfPlayer) ?? false))
+                {
+                    p.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                }
             }
 
             if (now < nextCastTick) return;
@@ -242,6 +266,119 @@ namespace TorannMagic.AetherRealms
             ClearPendingCast();
         }
 
+        public void TickBreachAI(Pawn p, int now)
+        {
+            if (p == null || !p.Spawned || p.Dead || p.Downed || p.Map == null || p.jobs == null) return;
+
+            // 1. Strict line-of-sight check: CANNOT see colonists through walls or closed doors!
+            Pawn seen = AetherSkillUtility.FindNearestColonist(p, 22f, requireLos: true);
+            if (seen != null)
+            {
+                trackedPawn = seen;
+                lastSeenCell = seen.Position;
+                lastSeenExpireTick = now + 2400; // remember target path for ~40s
+                if (p.CurJobDef != JobDefOf.AttackMelee || p.CurJob.targetA.Thing != seen)
+                {
+                    Job chase = JobMaker.MakeJob(JobDefOf.AttackMelee, seen);
+                    chase.canBashDoors = true;
+                    chase.canBashFences = true;
+                    chase.expiryInterval = 240;
+                    p.jobs.StartJob(chase, JobCondition.InterruptForced, null, resumeCurJobAfterwards: false, cancelBusyStances: false);
+                }
+                return;
+            }
+
+            // 2. Currently pursuing a pawn that ducked behind a door/wall: follow their path & bash blocking doors!
+            if (now <= lastSeenExpireTick)
+            {
+                if (trackedPawn != null && !trackedPawn.Dead && trackedPawn.Spawned && trackedPawn.Map == p.Map)
+                {
+                    lastSeenCell = trackedPawn.Position;
+                    if (p.CurJobDef != JobDefOf.AttackMelee || p.CurJob.targetA.Thing != trackedPawn || !p.CurJob.canBashDoors)
+                    {
+                        Job follow = JobMaker.MakeJob(JobDefOf.AttackMelee, trackedPawn);
+                        follow.canBashDoors = true;
+                        follow.canBashFences = true;
+                        follow.expiryInterval = 240;
+                        p.jobs.StartJob(follow, JobCondition.InterruptForced, null, resumeCurJobAfterwards: false, cancelBusyStances: false);
+                    }
+                    return;
+                }
+                if (lastSeenCell.IsValid && p.Position.DistanceTo(lastSeenCell) > 2.2f)
+                {
+                    if (p.CurJobDef != JobDefOf.Goto || p.CurJob.targetA.Cell != lastSeenCell)
+                    {
+                        Job goLast = JobMaker.MakeJob(JobDefOf.Goto, lastSeenCell);
+                        goLast.canBashDoors = true;
+                        goLast.canBashFences = true;
+                        goLast.expiryInterval = 240;
+                        p.jobs.StartJob(goLast, JobCondition.InterruptForced, null, resumeCurJobAfterwards: false, cancelBusyStances: false);
+                    }
+                    return;
+                }
+            }
+            trackedPawn = null;
+            lastSeenCell = IntVec3.Invalid;
+
+            // 3. No pawn seen & no active chase -> go smash the nearest TM_ColonyHeart (bashing doors if needed)!
+            ThingDef heartDef = AetherRealmsDefCache.ColonyHeartDef;
+            Thing heart = null;
+            if (heartDef != null)
+            {
+                var hearts = p.Map.listerThings?.ThingsOfDef(heartDef);
+                float bestSq = float.MaxValue;
+                if (hearts != null)
+                {
+                    for (int i = 0; i < hearts.Count; i++)
+                    {
+                        Thing h = hearts[i];
+                        if (h == null || !h.Spawned || h.Destroyed) continue;
+                        float dSq = h.Position.DistanceToSquared(p.Position);
+                        if (dSq < bestSq) { bestSq = dSq; heart = h; }
+                    }
+                }
+            }
+            if (heart != null)
+            {
+                if (p.CurJobDef != JobDefOf.AttackMelee || p.CurJob.targetA.Thing != heart)
+                {
+                    Job smash = JobMaker.MakeJob(JobDefOf.AttackMelee, heart);
+                    smash.canBashDoors = true;
+                    smash.canBashFences = true;
+                    smash.expiryInterval = 300;
+                    p.jobs.StartJob(smash, JobCondition.InterruptForced, null, resumeCurJobAfterwards: false, cancelBusyStances: false);
+                }
+                return;
+            }
+
+            // 4. No TM_ColonyHeart -> wander around the Rift Gate instead of attacking blind colonists behind walls!
+            IntVec3 gateCell = breachGateCell;
+            if (!gateCell.IsValid || !gateCell.InBounds(p.Map))
+            {
+                ThingDef gDef = AetherRealmsDefCache.RiftGateDef;
+                Thing gThing = gDef != null ? p.Map.listerThings?.ThingsOfDef(gDef)?.FirstOrDefault() : null;
+                if (gThing != null) { gateCell = gThing.Position; breachGateCell = gateCell; }
+            }
+            if (gateCell.IsValid)
+            {
+                bool tooFar = p.Position.DistanceTo(gateCell) > 9f;
+                bool idleOrWrong = p.CurJobDef == JobDefOf.AttackMelee
+                                   || p.CurJob == null
+                                   || (tooFar && (p.CurJobDef != JobDefOf.Goto || p.CurJob.targetA.Cell.DistanceTo(gateCell) > 8f));
+                if (idleOrWrong)
+                {
+                    if (CellFinder.TryFindRandomCellNear(gateCell, p.Map, 7,
+                            c => c.InBounds(p.Map) && c.Walkable(p.Map) && c.DistanceTo(gateCell) >= 2.5f && c.GetFirstBuilding(p.Map) == null,
+                            out IntVec3 wanderCell))
+                    {
+                        Job wander = JobMaker.MakeJob(JobDefOf.Goto, wanderCell);
+                        wander.expiryInterval = 220;
+                        p.jobs.StartJob(wander, JobCondition.InterruptForced, null, resumeCurJobAfterwards: false, cancelBusyStances: false);
+                    }
+                }
+            }
+        }
+
         public override void CompExposeData()
         {
             base.CompExposeData();
@@ -251,6 +388,12 @@ namespace TorannMagic.AetherRealms
             Scribe_Values.Look(ref pendingCastTick, "TM_ar_pendingCastTick", 0);
             Scribe_Values.Look(ref pendingCell, "TM_ar_pendingCell", IntVec3.Invalid);
             Scribe_References.Look(ref pendingTarget, "TM_ar_pendingTarget");
+            Scribe_Values.Look(ref isBreachCreature, "TM_ar_isBreach", false);
+            Scribe_Values.Look(ref breachGateCell, "TM_ar_breachGateCell", IntVec3.Invalid);
+            Scribe_References.Look(ref trackedPawn, "TM_ar_trackedPawn");
+            Scribe_Values.Look(ref lastSeenCell, "TM_ar_lastSeenCell", IntVec3.Invalid);
+            Scribe_Values.Look(ref lastSeenExpireTick, "TM_ar_lastSeenExp", 0);
+            Scribe_Values.Look(ref nextBreachAiTick, "TM_ar_nextBreachAi", 0);
         }
     }
 }

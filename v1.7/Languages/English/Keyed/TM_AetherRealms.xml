@@ -1,20 +1,70 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <TM_AR_Inspect>Destination: {0} | Fluid: {1} ({2}/{3}, open: {4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>Stabilizing rift: {0} h remaining (do not leave undefended!)</TM_AR_StabilizingInspect>
   <TM_AR_OpenRiftBtn>Open Aether Rift</TM_AR_OpenRiftBtn>
-  <TM_AR_OpenRiftDesc>Spend 25 stored Aether to open a pocket-dimension expedition into {0}.</TM_AR_OpenRiftDesc>
+  <TM_AR_OpenRiftDesc>Spend {0} Aether to begin a 24-hour stabilization ritual opening {1}. Native creatures will breach through the portal when it opens!</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>Cancel (50% refund)</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>Abort the stabilization ritual and recover {0} Aether into the portal buffer.</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>Abort the opening ritual? Only 50% ({0} Aether) will be refunded to the portal buffer.</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>Load Mana Crystal</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>Consume an aspect Mana Crystal from your map to add +{0} Aether (25% less than its 500 crafting cost).</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>Loaded {0} (+{1} Aether). Gate charge: {2}/{3}.</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>Gate holds {0}. Drain it before loading {1}.</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>wrong aspect</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>Portal buffer is already full.</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>No matching Mana Crystals found on the map.</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>Drain Buffer</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>Purge {0} stored Aether so you can feed a different fluid aspect.</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>Purge {0} stored {1}? This fluid is lost permanently.</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>Purged {0} Aether from the rift gate.</TM_AR_DrainedMsg>
   <TM_AR_CollapseRiftBtn>Collapse Rift</TM_AR_CollapseRiftBtn>
-  <TM_AR_CollapseRiftDesc>Safely close the current pocket dimension (requires all colonists and animals to return first). Begins a 2-day cooldown before a new rift can be opened.</TM_AR_CollapseRiftDesc>
+  <TM_AR_CollapseRiftDesc>Safely close the current pocket dimension (requires the boss defeated and all colonists/animals returned). Begins a 2-day cooldown.</TM_AR_CollapseRiftDesc>
   <TM_AR_ExitLabel>Return to colony</TM_AR_ExitLabel>
   <TM_AR_Disabled>Aether Flow system is disabled.</TM_AR_Disabled>
-  <TM_AR_OnCooldown>Rift stabilizing ({0} days remaining).</TM_AR_OnCooldown>
-  <TM_AR_NeedCharge>Needs {1} Aether ({0}/{1}). Connect to Aether pipes.</TM_AR_NeedCharge>
+  <TM_AR_AlreadyOpen>An Aether Rift is already open.</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>This rift gate is already stabilizing.</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>No stabilization ritual in progress.</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>Rift stabilizing after collapse ({0} days remaining).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>Needs {1} Aether ({0}/{1}). Connect Aether pipes or load Mana Crystals.</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>Click Open Aether Rift first ({0}/{1}). Opening takes 24 hours.</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>Portal is stabilizing ({0} h remaining).</TM_AR_StabilizingEnterBlocked>
   <TM_AR_NoOpenRift>No open rift to collapse.</TM_AR_NoOpenRift>
   <TM_AR_ColonistsInside>Cannot collapse while {0} pawn(s) remain inside the realm.</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>Locked by the living Realm Boss — defeat it first!</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>The Realm Boss still lives! Defeat it to unlock the return portal.</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>Point of No Return</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>Warning: Until the guardian boss of {0} is slain, the portal CANNOT be exited, collapsed, or deconstructed.\n\nSend your expedition party anyway?</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>Stabilizing Aether Rift to {0}. The portal will open in 24 hours!</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>Aether Rift to {0} is 50% stabilized (12 hours remaining).</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>Warning: Aether Rift to {0} tears open in ~1 hour! Prepare for breaching creatures!</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>Stabilization aborted. Refunded {0} Aether to the gate buffer.</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>Aether Rift Breach: {0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>The Aether Rift to {0} has torn open! Up to {1} mutated creatures native to this dimension are teleporting out beside the portal!\n\nOnce cleared, you may send an expedition inside — but remember: there is NO return until the Realm Boss dies.</TM_AR_BreachLetterText>
   <TM_AR_RiftOpenedMsg>Aether Rift stabilized — destination: {0}.</TM_AR_RiftOpenedMsg>
   <TM_AR_RiftCollapsedMsg>Aether Rift collapsed. The archway is stabilizing for 2 days.</TM_AR_RiftCollapsedMsg>
   <TM_AR_BossTag>Realm Boss</TM_AR_BossTag>
-  <TM_AR_BossDefeatedMsg>{0}, guardian of {1}, has been slain and dropped aspect crystals and an Atlas relic!</TM_AR_BossDefeatedMsg>
+  <TM_AR_BossDefeatedMsg>{0}, guardian of {1}, has been slain! The reliquary and return portal are now unsealed.</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>Sealed by the living Realm Boss. Defeat it to break the lock.</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>Unsealed.</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>The Sealed Reliquary of {0} shatters open, revealing Atlas relics and treasure!</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>Boss: {0} | Reliquary: {1} | Magicyte ore: {2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>Alive (locked)</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>Defeated</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>Sealed</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>Opened</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort} steps onto the slate plaza of Azure Sanctuary. Ahead lies a stone causeway leading to a walled shrine guarded by a crystalline horror. The return gate is sealed until it falls.</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort} emerges into the verdant haze of Verdant Grove. Marble columns and wild canopy surround the causeway toward an overgrown sanctuary. Slay its guardian to unseal the exit and reliquary.</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort} enters Tempest Shard beneath crackling violet skies. Distant lightning arcs across granite badlands packed with magicyte veins. No retreat until the guardian is defeated.</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort} crosses into Ashen Reliquary. Mute emerald miasma clings to ruined slate walls and toxic beasts prowl the ash. The return portal remains locked until the guardian falls.</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort} descends into Abyssal Fold beneath crimson-rose twilight. Rich uranium and Atlas relics wait behind the Devourer's obsidian walls — defeat it or remain trapped forever.</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>Unstable Crystal Bloom</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>A sudden harmonic surge inside {0} crystallized a fresh cluster of aspect Mana Crystals!</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>An Aether Surge sweeps across {0}, intensifying ambient currents.</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>Rift Echo! Additional mutants materialize inside {0} — grab the loot and evacuate!</TM_AR_EvtEchoMsg>
+
   <TM_AR_Skill_PrismaticVolley>Prismatic Volley</TM_AR_Skill_PrismaticVolley>
   <TM_AR_Skill_AetherBarrier>Aether Barrier</TM_AR_Skill_AetherBarrier>
   <TM_AR_Skill_SporeBloom>Spore Bloom</TM_AR_Skill_SporeBloom>
@@ -27,13 +77,43 @@
   <TM_AR_Skill_VoidBlink>Void Blink</TM_AR_Skill_VoidBlink>
 
   <TM_AR_Realm_Pure>Azure Sanctuary</TM_AR_Realm_Pure>
-  <TM_AR_Realm_PureDesc>Pure Mana realm: balanced magicyte veins, Pure Mana Crystals, Axiom Fragment and Development Notes.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_PureDesc>Pure Mana realm: balanced magicyte veins, shallow glowing pools, Axiom Fragment and Development Notes sealed behind the Gorehulk.</TM_AR_Realm_PureDesc>
   <TM_AR_Realm_Anima>Verdant Grove</TM_AR_Realm_Anima>
-  <TM_AR_Realm_AnimaDesc>Anima Grace realm: soothing currents, Anima Crystals, Knowledge Seal and Aether Codex.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_AnimaDesc>Anima Grace realm: lush marble grove, wild trees, Knowledge Seal and Aether Codex sealed behind the Bulbfreak.</TM_AR_Realm_AnimaDesc>
   <TM_AR_Realm_Wild>Tempest Shard</TM_AR_Realm_Wild>
-  <TM_AR_Realm_WildDesc>Wild Surge realm: dense magicyte veins, Wild Crystals, Axiom Fragment, Core Shard and volatile surges.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_WildDesc>Wild Surge realm: dense magicyte veins, ambient lightning, Axiom Fragment and Core Shard sealed behind the Chimera.</TM_AR_Realm_WildDesc>
   <TM_AR_Realm_Necrotic>Ashen Reliquary</TM_AR_Realm_Necrotic>
-  <TM_AR_Realm_NecroticDesc>Necrotic Miasma realm: Necrotic Crystals, Knowledge Seal, Development Notes and gold cache.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_NecroticDesc>Necrotic Miasma realm: toxic slate ruins, gold cache, Knowledge Seal and Development Notes sealed behind the Dreadmeld.</TM_AR_Realm_NecroticDesc>
   <TM_AR_Realm_Void>Abyssal Fold</TM_AR_Realm_Void>
-  <TM_AR_Realm_VoidDesc>Void Haze realm: highest danger and rewards — Void Crystals, Core Shard, Knowledge Seal and Aether Codex.</TM_AR_Realm_VoidDesc>
+  <TM_AR_Realm_VoidDesc>Void Haze realm: highest danger and rewards — Void Crystals, Uranium, Core Shard, Knowledge Seal and Aether Codex sealed behind the Devourer.</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>Only one Aether Rift Gate is allowed per map.</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>Aether Rift Gates cannot be built or opened in orbit.</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>Enhanced Twin Rift</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>ANOMALY SURGE! Stabilizing Enhanced Twin Rift to {0} (2 bosses, 2 reliquaries) — opens in 24 hours!</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>Warning: Enhanced Twin Rift detected! Two Realm Bosses guard two Sealed Reliquaries — BOTH bosses must fall to unlock the exit.</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>{0} has fallen! {2} Realm Boss(es) still live inside {1} — the reliquaries and exit remain sealed.</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>{0} alive (locked)</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>Safe zone (5 cells): ACTIVE</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>Safe zone (5 cells): BROKEN (return ALL colonists inside and hold 30m undamaged to restore)</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>Safe zone (5 cells): Recharging ({0}% — hold without taking damage)</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>Safe zone broken! Return ALL colonists within 5 cells of the exit portal and hold for 30 minutes without taking damage to restore protection.</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>Portal safe zone restored! Enemies are repelled from the 5-cell sanctuary ring.</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>Creature threat multiplier: {0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>Multiplies vanilla raid threat points used to scale both portal breach waves and mutated wildlife/guardians inside Aether Realms (0.5x – 5.0x).</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>Reset to default (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>Clear {0} more creature(s) to awaken the Realm Boss and unlock the exit.</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>Dormant ({0}/{1} cleared)</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>Hidden</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>Realm Boss Awakened: {0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>With 85% of {0}'s mutated creatures slain, the Sealed Aether Reliquary and Realm Boss materialize inside the Northern Sanctuary! Any surviving beasts now hunt your squad.</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>Twin Bosses Awakened: {0}!</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>With 85% of {0}'s mutated creatures slain, TWO Sealed Aether Reliquaries and TWO Realm Bosses materialize inside the Northern Sanctuary! Defeat BOTH to escape.</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>Rift extraction complete! Recovered {0} item stack(s) and {1} corpse(s) around the Aether Rift Gate.</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>Unentered: collapses in {0} h (spawns another breach wave, no refund)</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>Aether Rift Collapsed: {0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>Nobody entered the {0} rift within 2 days. It has collapsed violently without refunding Aether, ejecting up to {1} mutated creatures beside the portal!</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>Cannot collapse while {0} dormant golem workstation(s) remain inside the realm. Wake and withdraw them first.</TM_AR_GolemStationInside>
 </LanguageData>

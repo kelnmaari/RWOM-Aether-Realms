@@ -27,12 +27,17 @@
   <description>Pocket-dimension expedition realms powered by RWoM's pressurized Aether network, built on native RimWorld 1.7 PocketMapUtility and MapPortal (no Anomaly or Biomes! dependency required).
 
 FEATURES
-- Build a Fractured Crystal Aether Rift Gate (3x3) and feed it from your Aether pipe network (or load mana crystals / ambient siphon).
-- The fluid fed into the gate determines the destination Realm — Pure Mana (Azure Sanctuary), Anima Grace (Verdant Grove), Wild Surge (Tempest Shard), Necrotic Miasma (Ashen Reliquary), or Void Haze (Abyssal Fold).
-- Each Realm generates a 100x100 pocket map with distinct aspect lighting, rich Magicyte veins, Mana Crystals, an ancient Atlas Sanctuary, and guaranteed Colony Atlas progress artifacts (Axiom Fragments, Knowledge Seals, Core Shards, Development Notes, Aether Codex).
-- Includes 25 custom-drawn 4-view mutated RimWorld creatures (5 per aspect) with aggressive AI and dodgeable, line-of-sight aspect abilities.
-- Optional Anomaly DLC integration: 5 aspect-mutated Sanctuary mini-bosses (Gorehulk, Bulbfreak, Chimera, Dreadmeld, Devourer) and 6 split Fleshbeast variants (Fingerspike, Trispike, Toughspike in Anima and Necrotic aspects) with alpha-mutant fallback when Anomaly is inactive.
-- Signature boss skills with Biotech-style locked ground telegraphs, shrinking timers, targeting lines, and Waylith GLSL 450 GPU shader VFX (respects RWoM's Classic/Enhanced/Ultra graphics setting).
-- Safely collapse an empty Realm after looting and open a fresh rift after cooldown.
+- Limited to one Fractured Crystal Aether Rift Gate (3x3) per surface colony map (cannot be built or opened in orbit). Charge it with 2,000 Aether via pressurized Aether pipes or aspect Mana Crystals (+375 each, 25% below crafting cost).
+- Click Open Aether Rift to start a 24-hour stabilization ritual (cancelable for a 50% refund). When it tears open, mutated creatures native to that Realm (scaled by vanilla raid threat points, no boss) teleport out around the portal!
+- Clear 85% of a Realm's mutated creatures (all with needs disabled so none starve or sleep) to awaken 1-2 Realm Bosses and Sealed Aether Reliquaries inside the Northern Sanctuary. Remaining stragglers then hunt your squad.
+- 5% chance on opening to roll an Enhanced Twin Rift with TWO Realm Bosses guarding TWO Sealed Reliquaries — both bosses must fall to unlock the return gate.
+- The fluid or crystal aspect determines the Realm — Pure Mana (Azure Sanctuary), Anima Grace (Verdant Grove), Wild Surge (Tempest Shard), Necrotic Miasma (Ashen Reliquary), or Void Haze (Abyssal Fold).
+- Each 200x200 pocket map features biome landmarks, tactical cover, a walled Northern Sanctuary, mineable Magicyte veins, glowing 5-cell realm-tinted crystal outcrops (yielding raw magicyte + 1 aspect mana crystal), dynamic expedition events, and Sealed Aether Reliquaries holding guaranteed Atlas relics plus a chance for rare RWoM spell books.
+- Portal Safe Zone (5-cell radius): colonists arrive drafted and protected while inside. If ANY colonist leaves, protection breaks until ALL colonists return and hold for 30 in-game minutes without taking damage.
+- When the last colonist exits (or when collapsing the rift), all ground items and corpses inside — mined magicyte, aspect crystals, reliquary loot, animal, boss, and fallen colonist corpses — automatically eject around the home gate!
+- If nobody enters an opened rift within 2 days, it collapses violently with no Aether refund and ejects another breach wave beside the gate!
+- Breaching monsters cannot see through walls, but remember spotted colonists and bash doors to chase them; when no pawn is seen, they march on the Colony Heart (or wander around the portal if none exists).
+- Point of No Return: until all Realm Bosses are slain, the portal cannot be exited, collapsed, or deconstructed (with a confirmation warning before entering).
+- Includes 25 custom-drawn 4-view mutated RimWorld creatures (5 per aspect), optional Anomaly DLC integration (5 mini-bosses + 6 fleshbeast split forms), and Waylith GLSL 450 shader telegraphs and teleport VFX.
 - Respects RWoM's enableAetherFlow setting.</description>
 </ModMetaData>

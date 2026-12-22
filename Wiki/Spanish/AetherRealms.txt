@@ -1,0 +1,23 @@
+ID: rwom_ar_overview
+Title: RWoM: Reinos de Éter
+Description: Expediciones a dimensiones de bolsillo 200x200, ritual de estabilización de 24h, IA de irrupción, Zona Segura y extracción automática.
+
+ENDTAGS
+
+#Abre expediciones a dimensiones de bolsillo de 200x200 alimentadas por tuberías de éter presurizado de RWoM o cristales de maná de aspecto (+375 de éter cada uno, 25% menos que su costo de creación de 500).#
+
+#Reglas del Portal de Fisura: Máx. 1 portal por mapa superficial (prohibido en órbita). Carga 2,000 de éter (búfer de 2,500) e inicia un ritual de estabilización de 24 horas. Cancelar reembolsa el 50% (+1,000 de éter). Las fisuras abiertas sin incursión colapsan tras 2 días con 0% de reembolso y generan otra oleada de irrupción.#
+
+#IA de Irrupción y Criaturas: Criaturas mutadas nativas (escaladas por puntos de asalto vanilla x multiplicador de Ajustes del Mod 0.5x-5.0x; sin jefe) emergen 15-30 casillas más allá de los muros, evitando la lava. Los invasores no ven a través de muros, recuerdan peones avistados, derriban puertas para perseguirlos y marchan hacia el Corazón de la Colonia cuando no ven objetivos. Todos los mutantes y jefes tienen necesidades desactivadas e inmunidad al frío (-200 C).#
+
+#Zona Segura y Fase de Jefe: Los colonos llegan reclutados dentro de una Zona Segura del Portal de 5 casillas. Salir rompe la protección hasta que TODOS regresen y aguanten 30 minutos sin recibir daño. Elimina el 85% de las criaturas para despertar 1-2 Jefes del Reino y Relicarios Sellados (5% de Fisura Gemela Potenciada genera 2 jefes + 2 relicarios).#
+
+#Punto de No Retorno y Extracción: Salir, colapsar y desmantelar están bloqueados hasta que caigan TODOS los jefes. Al salir o colapsar, TODOS los objetos y cadáveres (magicita minada, cristales, botín del relicario, cadáveres de animales, jefes y colonos caídos) se expulsan automáticamente en casa — los monstruos vivos nunca se transfieren.#
+
+@TM_AR_RiftGate@
+@TM_AR_RiftExit@
+@TM_AR_CrystalOutcrop@
+@TM_AR_Reliquary@
+@TM_MineableMagicyte@
+
+~rwom_ar_loot~

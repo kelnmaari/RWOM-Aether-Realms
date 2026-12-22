@@ -1,0 +1,552 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using TorannMagic.AetherFlow;
+using UnityEngine;
+using Verse;
+
+namespace TorannMagic.AetherRealms
+{
+    public enum AetherBossPhase
+    {
+        BossActive = 0,     // default for legacy saves generated before 85% clear threshold
+        AwaitingClear = 1,  // clear 85% of realm creatures to awaken boss(es) & reliquary(ies)
+        Defeated = 2        // all bosses slain, exit & reliquaries unlocked
+    }
+
+    /// <summary>
+    /// Lightweight per-realm event, safe-zone, and 85%-clear boss-phase director
+    /// (active only inside Aether Realm pocket maps).
+    /// </summary>
+    public sealed class MapComponent_AetherRealmEvents : MapComponent
+    {
+        public const float SafeZoneRadius = 5.0f;
+        public const int SafeZoneRechargeTicks = 1250; // 30 in-game minutes (0.5h)
+        public const float BossClearThreshold = 0.85f; // 85% of initial creatures slain awakens boss(es)
+
+        public int realmSlot = -1;
+        public bool dynamicEventTriggered;
+        public bool echoWaveTriggered;
+        public bool safeZoneActive = true;
+        public int safeZoneRechargeTicks;
+        public IntVec3 safeZoneCenter = IntVec3.Invalid;
+        private bool safeZoneInitialized;
+
+        // 85% clear -> Boss(es) + Sealed Reliquary(ies) materialize in the Northern Sanctuary
+        public AetherBossPhase bossPhaseState = AetherBossPhase.BossActive;
+        public bool isTwinBossRift;
+        public int initialCreatureCount;
+        public int requiredKillsForBoss;
+        public int currentKilledCount;
+        private bool stragglersAlerted;
+
+        private int enteredTick = -1;
+        private int bossClearedTick = -1;
+        private int nextAmbientLightningTick;
+        private int lastSafeZoneCheckTick = -1;
+        private readonly List<Pawn> remainingPawnsBuf = new List<Pawn>(32);
+
+        public MapComponent_AetherRealmEvents(Map map) : base(map)
+        {
+        }
+
+        public static MapComponent_AetherRealmEvents For(Map map) =>
+            map?.GetComponent<MapComponent_AetherRealmEvents>();
+
+        public bool IsRealmMap =>
+            map?.gameConditionManager?.GetActiveCondition<GameCondition_AetherRealmAtmosphere>() != null;
+
+        public bool IsAwaitingBossSpawn => bossPhaseState == AetherBossPhase.AwaitingClear;
+        public int RemainingKillsToSpawnBoss => Mathf.Max(0, requiredKillsForBoss - currentKilledCount);
+
+        public float SafeZoneRechargeProgress =>
+            safeZoneActive ? 1f : Mathf.Clamp01(safeZoneRechargeTicks / (float)SafeZoneRechargeTicks);
+
+        public void InitializeBossPhase(int slot, bool twinBoss, int totalInitialCreatures)
+        {
+            realmSlot = slot;
+            isTwinBossRift = twinBoss;
+            initialCreatureCount = Mathf.Max(1, totalInitialCreatures);
+            requiredKillsForBoss = Mathf.Max(1, Mathf.CeilToInt(initialCreatureCount * BossClearThreshold));
+            currentKilledCount = 0;
+            stragglersAlerted = false;
+            bossPhaseState = AetherBossPhase.AwaitingClear;
+        }
+
+        public void EnsureSafeZoneCenter()
+        {
+            if (safeZoneCenter.IsValid && safeZoneCenter.InBounds(map)) return;
+            ThingDef exitDef = AetherRealmsDefCache.RiftExitDef;
+            Thing exitThing = exitDef != null ? map?.listerThings?.ThingsOfDef(exitDef)?.FirstOrDefault() : null;
+            safeZoneCenter = exitThing != null ? exitThing.Position : (map.Center + new IntVec3(0, 0, -6));
+        }
+
+        public bool IsInsideSafeZone(IntVec3 cell)
+        {
+            if (!IsRealmMap) return false;
+            EnsureSafeZoneCenter();
+            return safeZoneCenter.IsValid && cell.DistanceToSquared(safeZoneCenter) <= SafeZoneRadius * SafeZoneRadius;
+        }
+
+        public bool IsPawnProtectedBySafeZone(Pawn p)
+        {
+            if (!safeZoneActive || p == null || !p.Spawned || p.Dead) return false;
+            if (p.Faction != Faction.OfPlayer) return false;
+            if (!IsRealmMap) return false;
+            return IsInsideSafeZone(p.Position);
+        }
+
+        public void OnColonistDamaged(Pawn p)
+        {
+            if (!IsRealmMap || p == null || p.Faction != Faction.OfPlayer) return;
+            if (!safeZoneActive && safeZoneRechargeTicks > 0)
+            {
+                safeZoneRechargeTicks = 0;
+            }
+        }
+
+        public void OnBossCleared()
+        {
+            if (map != null && Building_AetherReliquary.IsBossAliveOnMap(map)) return;
+            bossPhaseState = AetherBossPhase.Defeated;
+            if (bossClearedTick < 0)
+                bossClearedTick = Find.TickManager?.TicksGame ?? 0;
+        }
+
+        public void SetSafeZoneStateForTesting(bool active, int rechargeTicks = 0)
+        {
+            safeZoneInitialized = true;
+            safeZoneActive = active;
+            safeZoneRechargeTicks = rechargeTicks;
+            lastSafeZoneCheckTick = Find.TickManager?.TicksGame ?? 0;
+            EnsureSafeZoneCenter();
+        }
+
+        public override void MapComponentTick()
+        {
+            if (map == null) return;
+            var atmos = map.gameConditionManager?.GetActiveCondition<GameCondition_AetherRealmAtmosphere>();
+            if (atmos == null) return;
+
+            int now = Find.TickManager?.TicksGame ?? 0;
+            realmSlot = atmos.realmSlot;
+
+            // 1. Safe Zone check every 15 ticks (cheap: only iterates player colonists inside active pocket map)
+            if (now % 15 == 0)
+            {
+                TickSafeZone(now);
+            }
+
+            // 2. Boss clear threshold check every 30 ticks while awaiting boss spawn
+            if (bossPhaseState == AetherBossPhase.AwaitingClear && now % 30 == 0)
+            {
+                TickBossPhase();
+            }
+
+            // 3. Ambient lightning & dynamic expedition events every 250 ticks (~4s real-time)
+            if (now % 250 != 0) return;
+
+            if (enteredTick < 0 && HasLivingPlayerPawn(map))
+            {
+                enteredTick = now;
+                nextAmbientLightningTick = now + Rand.Range(2200, 4800);
+            }
+            if (enteredTick < 0) return;
+
+            // Tempest Shard ambiance: distant lightning flashes
+            if (realmSlot == TMAetherImpurityRegistry.SlotWildSurge && now >= nextAmbientLightningTick)
+            {
+                nextAmbientLightningTick = now + Rand.Range(3200, 6200);
+                IntVec3 strike = CellFinder.RandomCell(map);
+                if (strike.DistanceTo(map.Center) > 16f && strike.Walkable(map))
+                {
+                    map.weatherManager?.eventHandler?.AddEvent(new WeatherEvent_LightningStrike(map, strike));
+                }
+            }
+
+            // 1 dynamic mid-expedition event after ~10 in-game hours (25,000 ticks)
+            if (!dynamicEventTriggered && now - enteredTick >= 25000)
+            {
+                dynamicEventTriggered = true;
+                TriggerDynamicEvent(AetherRealmProfiles.ForSlot(realmSlot));
+            }
+
+            // Post-boss Rift Echo: 1 small flanking wave ~2 hours (5,000 ticks) after slaying ALL bosses if player lingers
+            if (!echoWaveTriggered && bossPhaseState == AetherBossPhase.Defeated && bossClearedTick >= 0 && now - bossClearedTick >= 5000
+                && !Building_AetherReliquary.IsBossAliveOnMap(map)
+                && HasLivingPlayerPawn(map))
+            {
+                echoWaveTriggered = true;
+                TriggerRiftEcho(AetherRealmProfiles.ForSlot(realmSlot));
+            }
+        }
+
+        public void TickBossPhase()
+        {
+            if (map == null || bossPhaseState != AetherBossPhase.AwaitingClear) return;
+
+            HediffDef bossHd = AetherRealmsDefCache.BossHd;
+            int livingNonBoss = 0;
+            remainingPawnsBuf.Clear();
+            var all = map.mapPawns?.AllPawnsSpawned;
+            if (all != null)
+            {
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Pawn p = all[i];
+                    if (p == null || p.Dead || p.Faction == Faction.OfPlayer) continue;
+                    if (!AetherSkillUtility.HasRealmMutantHediff(p)) continue;
+                    if (bossHd != null && p.health?.hediffSet?.HasHediff(bossHd) == true) continue;
+                    livingNonBoss++;
+                    remainingPawnsBuf.Add(p);
+                }
+            }
+
+            currentKilledCount = Mathf.Clamp(initialCreatureCount - livingNonBoss, 0, initialCreatureCount);
+
+            // When <= 5 creatures remain, rouse them into ManhunterPermanent so nobody hides in a distant corner.
+            if (!stragglersAlerted && livingNonBoss > 0 && livingNonBoss <= 5)
+            {
+                stragglersAlerted = true;
+                for (int i = 0; i < remainingPawnsBuf.Count; i++)
+                {
+                    Pawn rp = remainingPawnsBuf[i];
+                    if (!rp.InAggroMentalState)
+                        rp.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                }
+            }
+
+            if (currentKilledCount >= requiredKillsForBoss || livingNonBoss == 0)
+            {
+                SpawnBossPhase(remainingPawnsBuf);
+            }
+        }
+
+        public void SpawnBossPhase(List<Pawn> remainingStragglers = null)
+        {
+            if (map == null || bossPhaseState != AetherBossPhase.AwaitingClear) return;
+            bossPhaseState = AetherBossPhase.BossActive;
+
+            AetherRealmProfile profile = AetherRealmProfiles.ForSlot(realmSlot);
+            IntVec3 center = map.Center;
+            AetherRealmLayout.GetSanctuaryBounds(map, isTwinBossRift, out _, out _, out _, out int sMaxZ);
+
+            // 1. Materialize Sealed Aether Reliquary(ies) in the Northern Sanctuary
+            ThingDef relDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_Reliquary");
+            int relZ = sMaxZ - 3;
+            IntVec3[] relSpots = isTwinBossRift
+                ? new[] { new IntVec3(center.x - 4, 0, relZ), new IntVec3(center.x + 4, 0, relZ) }
+                : new[] { new IntVec3(center.x, 0, relZ) };
+            if (relDef != null)
+            {
+                foreach (IntVec3 rp in relSpots)
+                {
+                    var rel = ThingMaker.MakeThing(relDef) as Building_AetherReliquary;
+                    if (rel != null)
+                    {
+                        rel.realmSlot = profile.FluidSlot;
+                        GenSpawn.Spawn(rel, rp, map, Rot4.North, WipeMode.Vanish);
+                        var rgl = rel.TryGetComp<CompGlower>();
+                        if (rgl != null) rgl.GlowColor = new ColorInt(255, 212, 96, 0);
+                        AetherShaderVfx.SpawnTeleportArrivalBurst(map, profile.FluidSlot, center.ToVector3Shifted(), rel.DrawPos);
+                    }
+                }
+            }
+
+            // 2. Materialize 1 (or 2 on Twin Rift) Realm Boss(es) guarding the Reliquary(ies)
+            var validKinds = new List<PawnKindDef>();
+            if (profile.MutantAnimalKinds != null)
+            {
+                for (int i = 0; i < profile.MutantAnimalKinds.Length; i++)
+                {
+                    PawnKindDef kd = DefDatabase<PawnKindDef>.GetNamedSilentFail(profile.MutantAnimalKinds[i]);
+                    if (kd != null) validKinds.Add(kd);
+                }
+            }
+
+            PawnKindDef bossKind = !profile.MiniBossKind.NullOrEmpty()
+                ? DefDatabase<PawnKindDef>.GetNamedSilentFail(profile.MiniBossKind)
+                : null;
+            bool isAnomalyBoss = bossKind != null;
+            if (bossKind == null && validKinds.Count > 0)
+                bossKind = validKinds[validKinds.Count - 1];
+
+            IntVec3 firstBossPos = new IntVec3(center.x, 0, sMaxZ - 7);
+            if (bossKind != null)
+            {
+                int bossZ = sMaxZ - 7;
+                IntVec3[] bossSpots = isTwinBossRift
+                    ? new[] { new IntVec3(center.x - 4, 0, bossZ), new IntVec3(center.x + 4, 0, bossZ) }
+                    : new[] { new IntVec3(center.x, 0, bossZ) };
+
+                HediffDef mutantDef = DefDatabase<HediffDef>.GetNamedSilentFail(profile.MutantHediffDef);
+                HediffDef bossHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AR_BossHD");
+                Faction bossFaction = isAnomalyBoss ? Faction.OfEntities : null;
+
+                foreach (IntVec3 bSpot in bossSpots)
+                {
+                    IntVec3 spawnCell = bSpot.InBounds(map) && bSpot.Walkable(map) ? bSpot : new IntVec3(center.x, 0, bossZ - 1);
+                    Pawn boss = PawnGenerator.GeneratePawn(bossKind, faction: bossFaction);
+                    GenSpawn.Spawn(boss, spawnCell, map);
+                    if (mutantDef != null)
+                        boss.health.AddHediff(mutantDef);
+                    if (bossHediffDef != null)
+                    {
+                        var bossHd = boss.health.AddHediff(bossHediffDef) as HediffWithComps;
+                        var bossComp = bossHd?.TryGetComp<HediffComp_AetherBoss>();
+                        if (bossComp != null) bossComp.realmSlot = profile.FluidSlot;
+                    }
+                    AetherSkillUtility.SuppressNeeds(boss);
+                    if (bossFaction == null || !bossFaction.HostileTo(Faction.OfPlayer))
+                    {
+                        boss.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                    }
+                    AetherShaderVfx.SpawnPortalStabilizingPulse(map, profile.FluidSlot, boss.DrawPos, 0.9f);
+                    firstBossPos = spawnCell;
+                }
+            }
+
+            // 3. Ensure any remaining 1-5 stragglers actively converge on the players
+            if (remainingStragglers != null)
+            {
+                for (int i = 0; i < remainingStragglers.Count; i++)
+                {
+                    Pawn s = remainingStragglers[i];
+                    if (s != null && !s.Dead && !s.InAggroMentalState)
+                        s.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                }
+            }
+
+            // 4. Dramatic notification pointing directly to the Northern Sanctuary!
+            string label = isTwinBossRift
+                ? "TM_AR_BossAwakenTwinLabel".Translate(profile.LabelKey.TranslateSimple())
+                : "TM_AR_BossAwakenLabel".Translate(profile.LabelKey.TranslateSimple());
+            string text = isTwinBossRift
+                ? "TM_AR_BossAwakenTwinText".Translate(profile.LabelKey.TranslateSimple())
+                : "TM_AR_BossAwakenText".Translate(profile.LabelKey.TranslateSimple());
+            Find.LetterStack?.ReceiveLetter(label, text, LetterDefOf.ThreatSmall, new TargetInfo(firstBossPos, map));
+        }
+
+        private static bool HasLivingPlayerPawn(Map targetMap)
+        {
+            var pawns = targetMap?.mapPawns?.SpawnedPawnsInFaction(Faction.OfPlayer);
+            if (pawns == null) return false;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p != null && !p.Dead && p.Spawned)
+                    return true;
+            }
+            return false;
+        }
+
+        private void TickSafeZone(int now)
+        {
+            EnsureSafeZoneCenter();
+            int delta = lastSafeZoneCheckTick >= 0 ? Mathf.Clamp(now - lastSafeZoneCheckTick, 1, 60) : 15;
+            lastSafeZoneCheckTick = now;
+
+            var cols = map.mapPawns?.SpawnedPawnsInFaction(Faction.OfPlayer);
+            if (cols == null || cols.Count == 0)
+            {
+                if (!safeZoneActive)
+                    safeZoneRechargeTicks = 0;
+                return;
+            }
+
+            if (!safeZoneInitialized)
+            {
+                safeZoneInitialized = true;
+                safeZoneActive = true;
+                safeZoneRechargeTicks = 0;
+            }
+
+            bool anyLiving = false;
+            bool allInside = true;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                Pawn c = cols[i];
+                if (c == null || c.Dead || !c.Spawned) continue;
+                anyLiving = true;
+                if (!IsInsideSafeZone(c.Position))
+                {
+                    allInside = false;
+                    break;
+                }
+            }
+            if (!anyLiving)
+            {
+                if (!safeZoneActive)
+                    safeZoneRechargeTicks = 0;
+                return;
+            }
+
+            if (safeZoneActive)
+            {
+                if (!allInside)
+                {
+                    safeZoneActive = false;
+                    safeZoneRechargeTicks = 0;
+                    Messages.Message(
+                        "TM_AR_SafeZoneLostMsg".TranslateSimple(),
+                        new TargetInfo(safeZoneCenter, map),
+                        MessageTypeDefOf.CautionInput,
+                        historical: false);
+                }
+                else
+                {
+                    RepelHostilesFromSafeZone();
+                }
+            }
+            else
+            {
+                if (allInside)
+                {
+                    safeZoneRechargeTicks += delta;
+                    if (safeZoneRechargeTicks >= SafeZoneRechargeTicks)
+                    {
+                        safeZoneActive = true;
+                        safeZoneRechargeTicks = 0;
+                        AetherShaderVfx.SpawnPortalStabilizingPulse(map, realmSlot, safeZoneCenter.ToVector3Shifted(), 0.7f);
+                        Messages.Message(
+                            "TM_AR_SafeZoneRestoredMsg".TranslateSimple(),
+                            new TargetInfo(safeZoneCenter, map),
+                            MessageTypeDefOf.PositiveEvent,
+                            historical: false);
+                    }
+                }
+                else if (safeZoneRechargeTicks > 0)
+                {
+                    safeZoneRechargeTicks = 0;
+                }
+            }
+        }
+
+        private void RepelHostilesFromSafeZone()
+        {
+            var pawns = map.mapPawns?.AllPawnsSpawned;
+            if (pawns == null) return;
+            float barrierSq = (SafeZoneRadius + 0.6f) * (SafeZoneRadius + 0.6f);
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Dead || p.Faction == Faction.OfPlayer) continue;
+                bool hostile = p.InAggroMentalState
+                               || (p.Faction?.HostileTo(Faction.OfPlayer) ?? false)
+                               || AetherSkillUtility.HasRealmMutantHediff(p);
+                if (!hostile) continue;
+                if (p.Position.DistanceToSquared(safeZoneCenter) > barrierSq) continue;
+
+                Vector3 dir = (p.Position - safeZoneCenter).ToVector3();
+                if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
+                dir.Normalize();
+                IntVec3 push = safeZoneCenter + new IntVec3(
+                    Mathf.RoundToInt(dir.x * (SafeZoneRadius + 2.2f)),
+                    0,
+                    Mathf.RoundToInt(dir.z * (SafeZoneRadius + 2.2f)));
+                push.ClampInsideMap(map);
+                if (!push.Walkable(map) || push.GetFirstBuilding(map) != null)
+                {
+                    if (!CellFinder.TryFindRandomCellNear(push, map, 3,
+                            c => c.InBounds(map) && c.Walkable(map) && c.DistanceTo(safeZoneCenter) > SafeZoneRadius + 1.0f && c.GetFirstBuilding(map) == null,
+                            out push))
+                        continue;
+                }
+                p.Position = push;
+                p.pather?.StopDead();
+                p.Notify_Teleported(endCurrentJob: true, resetTweenedPos: true);
+                FleckMaker.ThrowDustPuffThick(push.ToVector3Shifted(), map, 0.8f, AetherRealmProfiles.ForSlot(realmSlot).TintColor);
+            }
+        }
+
+        private void TriggerDynamicEvent(AetherRealmProfile prof)
+        {
+            if (Rand.Chance(0.5f))
+            {
+                int maxRad = Mathf.RoundToInt(Mathf.Min(map.Size.x, map.Size.z) * 0.34f);
+                ThingDef crystalDef = DefDatabase<ThingDef>.GetNamedSilentFail(prof.PrimaryCrystalDef);
+                if (crystalDef != null && CellFinder.TryFindRandomCellNear(map.Center, map, maxRad,
+                    c => c.InBounds(map) && c.DistanceTo(map.Center) >= 16f && c.Walkable(map) && c.GetFirstBuilding(map) == null,
+                    out IntVec3 spot))
+                {
+                    Thing st = ThingMaker.MakeThing(crystalDef);
+                    st.stackCount = Rand.RangeInclusive(2, 4);
+                    GenPlace.TryPlaceThing(st, spot, map, ThingPlaceMode.Near);
+                    AetherShaderVfx.SpawnTeleportArrivalBurst(map, prof.FluidSlot, map.Center.ToVector3Shifted(), spot.ToVector3Shifted());
+                    Find.LetterStack?.ReceiveLetter(
+                        "TM_AR_EvtBloomLabel".TranslateSimple(),
+                        "TM_AR_EvtBloomText".Translate(prof.LabelKey.TranslateSimple()),
+                        LetterDefOf.PositiveEvent,
+                        new TargetInfo(spot, map));
+                    return;
+                }
+            }
+
+            var flow = MapComponent_AetherFlow.For(map);
+            if (flow?.Solver != null)
+            {
+                for (int i = 0; i < flow.Solver.CellCount; i += 2)
+                {
+                    flow.Solver.AddDensityImmediate(i, 0.25f);
+                    if (prof.FluidSlot >= 0)
+                        flow.Solver.AddImpurityImmediate(i, prof.FluidSlot, 0.12f);
+                }
+            }
+            Messages.Message(
+                "TM_AR_EvtSurgeMsg".Translate(prof.LabelKey.TranslateSimple()),
+                MessageTypeDefOf.NeutralEvent);
+        }
+
+        private void TriggerRiftEcho(AetherRealmProfile prof)
+        {
+            if (prof.MutantAnimalKinds == null || prof.MutantAnimalKinds.Length == 0) return;
+            HediffDef mutDef = DefDatabase<HediffDef>.GetNamedSilentFail(prof.MutantHediffDef);
+            int spawned = 0;
+            IntVec3 anchor = IntVec3.Invalid;
+            for (int i = 0; i < 2; i++)
+            {
+                if (!Building_AetherRiftGate.TryFindEmergenceCell(map, map.Center + new IntVec3(0, 0, -14), out IntVec3 c))
+                    continue;
+                PawnKindDef kd = DefDatabase<PawnKindDef>.GetNamedSilentFail(prof.MutantAnimalKinds.RandomElement());
+                if (kd == null) continue;
+                Pawn beast = PawnGenerator.GeneratePawn(kd, faction: null);
+                GenSpawn.Spawn(beast, c, map, Rot4.Random, WipeMode.Vanish);
+                if (mutDef != null) beast.health.AddHediff(mutDef);
+                AetherSkillUtility.SuppressNeeds(beast);
+                beast.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                AetherShaderVfx.SpawnTeleportArrivalBurst(map, prof.FluidSlot, map.Center.ToVector3Shifted(), beast.DrawPos);
+                anchor = c;
+                spawned++;
+            }
+            if (spawned > 0)
+            {
+                Messages.Message(
+                    "TM_AR_EvtEchoMsg".Translate(prof.LabelKey.TranslateSimple()),
+                    anchor.IsValid ? new TargetInfo(anchor, map) : TargetInfo.Invalid,
+                    MessageTypeDefOf.ThreatSmall);
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref realmSlot, "TM_ar_evSlot", -1);
+            Scribe_Values.Look(ref dynamicEventTriggered, "TM_ar_evDyn", false);
+            Scribe_Values.Look(ref echoWaveTriggered, "TM_ar_evEcho", false);
+            Scribe_Values.Look(ref safeZoneActive, "TM_ar_szActive", true);
+            Scribe_Values.Look(ref safeZoneRechargeTicks, "TM_ar_szRech", 0);
+            Scribe_Values.Look(ref safeZoneCenter, "TM_ar_szCenter", IntVec3.Invalid);
+            Scribe_Values.Look(ref safeZoneInitialized, "TM_ar_szInit", false);
+            Scribe_Values.Look(ref bossPhaseState, "TM_ar_bossPhase", AetherBossPhase.BossActive);
+            Scribe_Values.Look(ref isTwinBossRift, "TM_ar_evTwin", false);
+            Scribe_Values.Look(ref initialCreatureCount, "TM_ar_initCnt", 0);
+            Scribe_Values.Look(ref requiredKillsForBoss, "TM_ar_reqKills", 0);
+            Scribe_Values.Look(ref currentKilledCount, "TM_ar_curKills", 0);
+            Scribe_Values.Look(ref stragglersAlerted, "TM_ar_stragAlert", false);
+            Scribe_Values.Look(ref enteredTick, "TM_ar_evEntered", -1);
+            Scribe_Values.Look(ref bossClearedTick, "TM_ar_evBossClr", -1);
+            Scribe_Values.Look(ref nextAmbientLightningTick, "TM_ar_evBolt", 0);
+            Scribe_Values.Look(ref lastSafeZoneCheckTick, "TM_ar_szLast", -1);
+        }
+    }
+}

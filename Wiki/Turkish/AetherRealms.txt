@@ -1,0 +1,23 @@
+ID: rwom_ar_overview
+Title: RWoM: Eter Diyarları
+Description: 200x200 cep boyutu keşifleri, 24 sa dengeleme ritüeli, ihlal YZ'si, Güvenli Bölge ve otomatik tahliye.
+
+ENDTAGS
+
+#Basınçlı RWoM Eter boruları veya öz Mana Kristalleriyle (+375 Eter her biri, 500 üretim maliyetinden %25 daha düşük) çalışan 200x200 cep boyutu keşifleri açın.#
+
+#Yarık Kapısı Kuralları: Yüzey haritası başına maks. 1 kapı (yörüngede yasak). 2.000 Eter (2.500 tampon) yükleyin ve 24 saatlik dengeleme ritüelini başlatın. İptal %50 (+1.000 Eter) iade eder. Girilmemiş açık yarıklar 2 gün sonra %0 iade ile çöker ve başka bir ihlal dalgası çıkarır.#
+
+#İhlal ve Yaratık YZ'si: Yerli mutasyonlu yaratıklar (vanilla baskın puanları x Mod Ayarları çarpanı 0.5x-5.0x ile ölçeklenir; boss yok) çevreleyen duvarların 15-30 kare ötesinde, lavdan kaçınarak belirir. İhlalciler duvarların arkasını göremez, görülen piyonları hatırlar, kovalamak için kapıları kırar ve kimseyi görmezken Koloni Kalbine yürür. Tüm diyar mutantları ve boss'ların ihtiyaçları kapalıdır ve soğuğa bağışıklıdır (-200 C).#
+
+#Güvenli Bölge ve Boss Aşaması: Kolonistler 5 karelik Portal Güvenli Bölgesi içinde seferber biçimde varır. Ayrılmak, TÜMÜ dönüp hasarsız 30 dakika tutana kadar korumayı bozar. 1-2 Diyar Boss'u ve Mühürlü Emanetlikler uyandırmak için yaratıkların %85'ini temizleyin (%5 Güçlendirilmiş İkiz Yarık 2 boss + 2 emanetlik çıkarır).#
+
+#Geri Dönüşü Olmayan Nokta ve Tahliye: Çıkış, çökertme ve sökme TÜM boss'lar düşene kadar kilitlidir. Çıkışta veya çöküşte TÜM eşyalar ve cesetler (kazılan majisit, kristaller, emanetlik ganimeti, hayvan, boss ve düşen kolonist cesetleri) evde otomatik fırlatılır — canlı canavarlar asla aktarılmaz.#
+
+@TM_AR_RiftGate@
+@TM_AR_RiftExit@
+@TM_AR_CrystalOutcrop@
+@TM_AR_Reliquary@
+@TM_MineableMagicyte@
+
+~rwom_ar_loot~

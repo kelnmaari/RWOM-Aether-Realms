@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>目的地：{0} | 流体：{1} ({2}/{3}，开启需：{4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>正在稳定裂隙：剩余 {0} 小时（切勿疏于防备！）</TM_AR_StabilizingInspect>
+  <TM_AR_OpenRiftBtn>开启以太裂隙</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>消耗 {0} 以太，开始一场持续 24 小时的稳定仪式以开启 {1}。传送门开启时，该位面的原生生物将会破界涌出！</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>取消（返还 50%）</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>中止稳定仪式，并将 {0} 以太返还至传送门缓冲库。</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>确定中止开启仪式吗？仅 50%（{0} 以太）会返还至传送门缓冲库。</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>装填魔力水晶</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>消耗地图上的一枚对应相性魔力水晶，注入 +{0} 以太（比其 500 制作成本低 25%）。</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>已装填 {0}（+{1} 以太）。裂隙门充能：{2}/{3}。</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>裂隙门中已存有 {0}。装填 {1} 前请先排空缓冲库。</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>相性不符</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>传送门缓冲库已满。</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>地图上未找到匹配的魔力水晶。</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>排空缓冲库</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>清除当前储存的 {0} 以太，以便注入其他相性的流体。</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>确定清除储存的 {0} 单位 {1} 吗？这些流体会永久消失。</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>已从裂隙门排空 {0} 以太。</TM_AR_DrainedMsg>
+  <TM_AR_CollapseRiftBtn>坍缩裂隙</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>安全关闭当前口袋位面（需要击败首领并撤回所有殖民者与动物）。随后进入 2 天冷却。</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>返回殖民地</TM_AR_ExitLabel>
+  <TM_AR_Disabled>以太流系统已禁用。</TM_AR_Disabled>
+  <TM_AR_AlreadyOpen>以太裂隙已经开启。</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>该裂隙门正在稳定中。</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>当前没有正在进行的稳定仪式。</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>裂隙坍缩后正在重新稳定（剩余 {0} 天）。</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>需要 {1} 以太（{0}/{1}）。请连接以太管道或装填魔力水晶。</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>请先点击“开启以太裂隙”（{0}/{1}）。开启需要 24 小时。</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>传送门正在稳定中（剩余 {0} 小时）。</TM_AR_StabilizingEnterBlocked>
+  <TM_AR_NoOpenRift>没有可坍缩的已开启裂隙。</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>尚有 {0} 名单位留存在位面内，无法坍缩裂隙。</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>被存活的位面首领封锁——请先将其击败！</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>位面首领仍然存活！击败它即可解锁返回传送门。</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>不归点警告</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>警告：在击杀 {0} 的守护首领之前，传送门将无法离开、坍缩或拆除。\n\n仍要派遣远征队进入吗？</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>正在稳定通往 {0} 的以太裂隙。传送门将在 24 小时后开启！</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>通往 {0} 的以太裂隙已稳定 50%（剩余 12 小时）。</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>警告：通往 {0} 的以太裂隙将在约 1 小时后撕裂开启！请准备迎击破界生物！</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>稳定仪式已中止。已向裂隙门缓冲库返还 {0} 以太。</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>以太裂隙破界：{0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>通往 {0} 的以太裂隙已撕裂开启！最多 {1} 只该位面的原生变异生物正在传送门旁传送涌出！\n\n清理完毕后即可派遣远征队进入——但请记住：在位面首领死亡前无法撤回。</TM_AR_BreachLetterText>
+  <TM_AR_RiftOpenedMsg>以太裂隙稳定完成——目的地：{0}。</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>以太裂隙已坍缩。拱门将在 2 天内恢复稳定。</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>位面首领</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>{1} 的守护者 {0} 已被斩杀！圣物匣与返回传送门现已解封。</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>被存活的位面首领封印。击败它以破除封印。</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>已解封。</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>{0} 的封印圣物匣轰然开启，显露出星图遗物与宝藏！</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>首领：{0} | 圣物匣：{1} | 魔晶矿：{2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>存活（已锁定）</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>已击败</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>已封印</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>已开启</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort} 踏上了蔚蓝圣所的板岩广场。前方是一条石砌堤道，通往由晶化畸兽守卫的围墙神殿。在它倒下之前，返回之门将被封印。</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort} 步入翠绿林地的苍翠雾霭之中。大理石立柱与狂野林冠环绕着堤道，延伸至草木蔓生的圣所。斩杀其守护者以解封出口与圣物匣。</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort} 在噼啪作响的紫罗兰天幕下进入雷暴裂片。远处的闪电掠过富含魔晶矿脉的花岗岩恶地。击败守护者前绝无退路。</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort} 跨入灰烬圣物匣。幽暗的翡翠瘴气缠绕着倾颓的板岩残垣，剧毒异兽在灰烬中游荡。守护者倒下前，返回传送门将保持封锁。</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort} 降临于绯红微光笼罩的深渊折隙。丰厚的铀矿与星图遗物正静候在吞噬者的黑曜石高墙之后——击败它，否则便将永陷于此。</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>不稳定结晶绽放</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>{0} 内突然爆发的谐振涌动凝结出了一簇全新的相性魔力水晶！</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>一股以太浪潮席卷了 {0}，强化了环境魔流。</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>裂隙回响！更多变异体在 {0} 内部具现——抓紧搜刮战利品并撤离！</TM_AR_EvtEchoMsg>
+
+  <TM_AR_Skill_PrismaticVolley>棱光齐射</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>以太屏障</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>孢子绽放</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>林地共生</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>连锁电涌</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>雷暴突袭</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>瘴气涌浪</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>腐肉收割</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>扭曲脉冲</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>虚空闪烁</TM_AR_Skill_VoidBlink>
+
+  <TM_AR_Realm_Pure>蔚蓝圣所</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>纯净魔力位面：分布均衡的魔晶矿脉、发光浅池，血肉巨兽（Gorehulk）背后封印着远古公理残片与发展手记。</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>翠绿林地</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>仙灵恩泽位面：郁郁葱葱的大理石林地与野生树木，球茎畸体（Bulbfreak）背后封印着认知印记与以太法典。</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>雷暴裂片</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>狂野以太位面：高密度魔晶矿脉与环境雷暴，奇美拉（Chimera）背后封印着远古公理残片与核心碎片。</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>灰烬圣物匣</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>死灵瘴气位面：剧毒板岩废墟与黄金储藏，骇惧融合体（Dreadmeld）背后封印着认知印记与发展手记。</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>深渊折隙</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>虚空迷雾位面：最高危险与最高回报——吞噬兽（Devourer）背后封印着虚空水晶、铀矿、核心碎片、认知印记与以太法典。</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>每张地图最多只能建造一座以太裂隙门。</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>无法在轨道中建造或开启以太裂隙门。</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>强化双生裂隙</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>异象涌动！正在稳定通往 {0} 的强化双生裂隙（2 名首领，2 座圣物匣）——将在 24 小时后开启！</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>警告：检测到强化双生裂隙！两名位面首领守卫着两座封印圣物匣——必须击杀双方首领才能解锁出口。</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>{0} 已倒下！{1} 内仍有 {2} 名位面首领存活——圣物匣与出口仍然处于封印状态。</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>{0} 名存活（已锁定）</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>安全区（5 格）：生效中</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>安全区（5 格）：已失效（让所有殖民者回到圈内并无伤坚守 30 分钟以恢复）</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>安全区（5 格）：充能中（{0}% —— 保持无伤坚守）</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>安全区已失效！将所有殖民者带回出口传送门 5 格范围内并无伤坚守 30 分钟即可恢复保护。</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>传送门安全区已恢复！敌人已被驱逐出 5 格庇护环外。</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>生物威胁倍率：{0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>对用于缩放传送门破界波次以及以太位面内变异野生生物/守护者的原版袭击威胁点数进行倍率调整（0.5x – 5.0x）。</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>重置为默认值 (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>再消灭 {0} 只生物以唤醒位面首领并解锁出口。</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>沉睡中（已清理 {0}/{1}）</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>隐藏</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>位面首领苏醒：{0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>{0} 中已有 85% 的变异生物被消灭，封印以太圣物匣与位面首领已在北方圣所内具现！其余幸存异兽现已开始猎杀你的小队。</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>双生首领苏醒：{0}！</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>{0} 中已有 85% 的变异生物被消灭，两座封印以太圣物匣与两名位面首领已在北方圣所内具现！击败两者才能逃离。</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>裂隙物资回收完成！已在以太裂隙门周围弹出 {0} 堆物品与 {1} 具遗体。</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>未进入：将在 {0} 小时后坍缩（生成另一波破界生物，无返还）</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>以太裂隙已坍缩：{0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>2 天内无人进入 {0} 裂隙。它已剧烈坍缩且未返还任何以太，并在传送门旁喷涌出最多 {1} 只变异生物！</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>尚有 {0} 座休眠魔像工作站留存在位面内，无法坍缩裂隙。请先唤醒并带回魔像。</TM_AR_GolemStationInside>
+</LanguageData>

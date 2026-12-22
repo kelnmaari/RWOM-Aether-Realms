@@ -1,39 +1,119 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
-  <TM_AR_Inspect>Мир: {0} | Эфир: {1} ({2}/{3}, вход: {4})</TM_AR_Inspect>
+  <TM_AR_Inspect>Мир: {0} | Эфир: {1} ({2}/{3}, нужно: {4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>Стабилизация разлома: осталось {0} ч. (подготовьте оборону!)</TM_AR_StabilizingInspect>
   <TM_AR_OpenRiftBtn>Открыть разлом</TM_AR_OpenRiftBtn>
-  <TM_AR_OpenRiftDesc>Потратить 25 ед. накопленного эфира и открыть карманное измерение: {0}.</TM_AR_OpenRiftDesc>
+  <TM_AR_OpenRiftDesc>Потратить {0} ед. эфира и запустить суточный ритуал открытия: {1}. При открытии рядом телепортируются родные существа этого мира!</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>Отменить (возврат 50%)</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>Прервать стабилизацию и вернуть {0} ед. эфира в буфер портала.</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>Прервать ритуал открытия? В буфер вернётся только 50% ({0} ед. эфира).</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>Загрузить кристалл маны</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>Потратить кристалл маны аспекта с карты (+{0} ед. эфира, на 25% меньше стоимости создания в 500 ед.).</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>Загружен {0} (+{1} ед. эфира). Заряд врат: {2}/{3}.</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>Во вратах уже залита жидкость «{0}». Слейте буфер перед загрузкой «{1}».</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>другой аспект</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>Буфер портала уже полон.</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>Подходящих кристаллов маны на карте нет.</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>Слить буфер</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>Сбросить {0} ед. эфира, чтобы залить жидкость другого аспекта.</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>Сбросить {0} ед. жидкости «{1}»? Эфир будет потерян безвозвратно.</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>Из врат разлома сброшено {0} ед. эфира.</TM_AR_DrainedMsg>
   <TM_AR_CollapseRiftBtn>Закрыть разлом</TM_AR_CollapseRiftBtn>
-  <TM_AR_CollapseRiftDesc>Безопасно схлопнуть текущее измерение (все поселенцы и животные должны сначала вернуться). Перезарядка 2 игровых дня.</TM_AR_CollapseRiftDesc>
+  <TM_AR_CollapseRiftDesc>Безопасно схлопнуть измерение (босс должен быть повержен, а все пешки — вернуться). Перезарядка 2 игровых дня.</TM_AR_CollapseRiftDesc>
   <TM_AR_ExitLabel>Вернуться в колонию</TM_AR_ExitLabel>
   <TM_AR_Disabled>Система Aether Flow отключена.</TM_AR_Disabled>
-  <TM_AR_OnCooldown>Стабилизация разлома (осталось {0} дн.).</TM_AR_OnCooldown>
-  <TM_AR_NeedCharge>Нужно {1} ед. эфира ({0}/{1}). Подключите к трубам.</TM_AR_NeedCharge>
+  <TM_AR_AlreadyOpen>Эфирный разлом уже открыт.</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>Врата уже стабилизируются.</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>Ритуал стабилизации не запущен.</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>Перезарядка после закрытия (осталось {0} дн.).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>Нужно {1} ед. эфира ({0}/{1}). Подключите трубы или загрузите кристаллы маны.</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>Сначала нажмите «Открыть разлом» ({0}/{1}). Открытие занимает 24 часа.</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>Портал стабилизируется (осталось {0} ч.).</TM_AR_StabilizingEnterBlocked>
   <TM_AR_NoOpenRift>Нет открытого разлома.</TM_AR_NoOpenRift>
   <TM_AR_ColonistsInside>Нельзя закрыть разлом, пока внутри остаётся пешек: {0}.</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>Удерживается живым боссом мира — сначала победите его!</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>Босс мира ещё жив! Победите его, чтобы открыть обратный портал.</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>Точка невозврата</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>Внимание: пока босс-хранитель мира «{0}» жив, портал НЕЛЬЗЯ покинуть, закрыть или разобрать.\n\nВсё равно отправить отряд?</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>Запущена стабилизация разлома в «{0}». Портал откроется через 24 часа!</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>Разлом в «{0}» стабилизирован на 50% (осталось 12 часов).</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>Внимание: разлом в «{0}» откроется примерно через 1 час! Готовьтесь к прорыву существ!</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>Стабилизация отменена. Возвращено {0} ед. эфира.</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>Прорыв разлома: {0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>Эфирный разлом в «{0}» раскрылся! Рядом с порталом телепортируются родные мутанты этого мира (до {1}).\n\nПосле зачистки можно войти внутрь — но помните: выхода нет, пока босс мира жив.</TM_AR_BreachLetterText>
   <TM_AR_RiftOpenedMsg>Эфирный разлом открыт — измерение: {0}.</TM_AR_RiftOpenedMsg>
   <TM_AR_RiftCollapsedMsg>Разлом закрыт. Арка стабилизируется 2 игровых дня.</TM_AR_RiftCollapsedMsg>
   <TM_AR_BossTag>Босс мира</TM_AR_BossTag>
-  <TM_AR_BossDefeatedMsg>{0}, страж измерения «{1}», повержен и оставил кристаллы аспекта и реликвию Атласа!</TM_AR_BossDefeatedMsg>
+  <TM_AR_BossDefeatedMsg>{0}, страж измерения «{1}», повержен! Реликварий и обратный портал распечатаны.</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>Запечатан живым боссом мира. Победите его, чтобы снять печать.</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>Распечатан.</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>Запечатанный реликварий «{0}» раскалывается, открывая реликвии Атласа и сокровища!</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>Босс: {0} | Реликварий: {1} | Жилы магицита: {2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>Жив (заперто)</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>Повержен</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>Запечатан</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>Открыт</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort} ступает на сланцевую площадь Azure Sanctuary. Впереди мощёная дорога к святилищу с кристальным стражем. Обратный портал запечатан, пока он жив.</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort} выходит в зелёную дымку Verdant Grove. Мраморные колонны и дикие деревья ведут к заросшему святилищу. Победите хранителя, чтобы открыть выход и реликварий.</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort} оказывается в Tempest Shard под фиолетовым грозовым небом. Вдали бьют молнии над богатыми жилами магицита. Возврата нет до гибели босса.</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort} входит в Ashen Reliquary. Токсичная зелёная миазма стелется среди руин. Обратный портал заблокирован, пока жив страж.</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort} спускается в Abyssal Fold под багровыми сумерками. Богатый уран и реликвии Атласа ждут за стенами Пожирателя — победите его или останетесь навсегда.</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>Нестабильный выход кристаллов</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>Резкий всплеск эфира в «{0}» сформировал свежую россыпь кристаллов маны!</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>По «{0}» прокатывается эфирный шторм, усиливая фоновые потоки.</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>Эхо разлома! В «{0}» прорываются дополнительные мутанты — забирайте добычу и отступайте!</TM_AR_EvtEchoMsg>
+
   <TM_AR_Skill_PrismaticVolley>Призматический залп</TM_AR_Skill_PrismaticVolley>
   <TM_AR_Skill_AetherBarrier>Эфирный барьер</TM_AR_Skill_AetherBarrier>
-  <TM_AR_Skill_SporeBloom>Цветение спор</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_SporeBloom>Споровое цветение</TM_AR_Skill_SporeBloom>
   <TM_AR_Skill_GroveSymbiosis>Симбиоз рощи</TM_AR_Skill_GroveSymbiosis>
-  <TM_AR_Skill_ChainSurge>Цепной разряд</TM_AR_Skill_ChainSurge>
-  <TM_AR_Skill_TempestLunge>Рывок бури</TM_AR_Skill_TempestLunge>
-  <TM_AR_Skill_MiasmaWave>Волна миазмов</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_ChainSurge>Цепной всплеск</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>Грозовой выпад</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>Волна миазмы</TM_AR_Skill_MiasmaWave>
   <TM_AR_Skill_CarrionHarvest>Жатва падали</TM_AR_Skill_CarrionHarvest>
-  <TM_AR_Skill_DistortionPulse>Искажающий импульс</TM_AR_Skill_DistortionPulse>
-  <TM_AR_Skill_VoidBlink>Разлом пустоты</TM_AR_Skill_VoidBlink>
+  <TM_AR_Skill_DistortionPulse>Импульс искажения</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>Скачок Бездны</TM_AR_Skill_VoidBlink>
 
-  <TM_AR_Realm_Pure>Лазурное святилище</TM_AR_Realm_Pure>
-  <TM_AR_Realm_PureDesc>Мир чистой маны: жилы магицита, чистые кристаллы, фрагмент аксиомы и заметки разработки.</TM_AR_Realm_PureDesc>
-  <TM_AR_Realm_Anima>Изумрудная роща</TM_AR_Realm_Anima>
-  <TM_AR_Realm_AnimaDesc>Мир Благодати Анимы: кристаллы Анимы, печать знания и кодекс эфира.</TM_AR_Realm_AnimaDesc>
-  <TM_AR_Realm_Wild>Осколок бури</TM_AR_Realm_Wild>
-  <TM_AR_Realm_WildDesc>Мир Дикого всплеска: богатые жилы магицита, дикие кристаллы, осколок ядра и фрагмент аксиомы.</TM_AR_Realm_WildDesc>
-  <TM_AR_Realm_Necrotic>Пепельный реликварий</TM_AR_Realm_Necrotic>
-  <TM_AR_Realm_NecroticDesc>Мир Некротических миазм: некрокристаллы, печать знания, заметки разработки и золото.</TM_AR_Realm_NecroticDesc>
-  <TM_AR_Realm_Void>Складка Пустоты</TM_AR_Realm_Void>
-  <TM_AR_Realm_VoidDesc>Мир Дымки Пустоты: максимум риска и наград — кристаллы Пустоты, осколок ядра, печать и кодекс.</TM_AR_Realm_VoidDesc>
+  <TM_AR_Realm_Pure>Azure Sanctuary</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>Мир чистой маны: ровные жилы магицита, светящиеся озёра, Axiom Fragment и Development Notes в реликварии за Gorehulk.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>Verdant Grove</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>Мир Анимы: мраморная роща, дикие деревья, Knowledge Seal и Aether Codex в реликварии за Bulbfreak.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>Tempest Shard</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>Дикий мир: максимум магицита, грозы, Axiom Fragment и Core Shard в реликварии за Chimera.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>Ashen Reliquary</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>Некротический мир: токсичные руины, золото, Knowledge Seal и Development Notes в реликварии за Dreadmeld.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>Abyssal Fold</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>Мир Бездны: максимальная опасность и награда — кристаллы Бездны, уран, Core Shard, Knowledge Seal и Aether Codex за Devourer.</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>На одной карте можно построить только одни Эфирные врата.</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>Эфирные врата нельзя строить или открывать на орбите.</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>Усиленные врата</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>ВСПЛЕСК АНОМАЛИИ! Стабилизация усиленных врат в «{0}» (2 босса, 2 реликвария) — открытие через 24 часа!</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>Внимание: обнаружены усиленные врата! Два босса охраняют два запечатанных реликвария — для выхода нужно победить ОБОИХ.</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>{0} повержен! В «{1}» осталось живых боссов: {2} — реликварии и выход всё ещё запечатаны.</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>живы: {0} (заперто)</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>Безопасная зона (5 кл.): АКТИВНА</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>Безопасная зона (5 кл.): СОРВАНА (верните ВСЕХ поселенцев и продержитесь 30 мин без урона)</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>Безопасная зона (5 кл.): Восстановление ({0}% — держитесь без урона)</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>Безопасная зона потеряна! Верните ВСЕХ поселенцев в радиус 5 клеток от портала и простойте 30 минут без получения урона.</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>Безопасная зона у портала восстановлена! Враги снова отталкиваются от кольца в 5 клеток.</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>Множитель силы/количества существ: {0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>Умножает ванильные очки угрозы набегов для расчёта прорывов у портала и существ внутри Эфирных миров (0.5x – 5.0x).</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>Сбросить по умолчанию (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>Убейте ещё {0} существ, чтобы пробудить босса и открыть путь к выходу.</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>Спит ({0}/{1} зачищено)</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>Скрыт</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>Босс пробудился: {0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>Зачищено 85% существ «{0}»! В Северном святилище материализовались Запечатанный реликварий и босс измерения. Оставшиеся мутанты перешли в охоту на ваш отряд.</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>Два босса пробудились: {0}!</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>Зачищено 85% существ «{0}»! В Северном святилище материализовались ДВА запечатанных реликвария и ДВА босса. Победите ОБОИХ, чтобы открыть выход.</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>Извлечение из разлома завершено! Вокруг врат выпало {0} стопок добычи и {1} тел/туш.</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>Никто не вошёл: схлопнется через {0} ч (выбросит ещё пачку существ, без возврата)</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>Разлом схлопнулся: {0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>В разлом «{0}» никто не вошёл за 2 суток. Он резко схлопнулся без возврата эфира, выбросив до {1} мутантов рядом с вратами!</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>Нельзя закрыть разлом, пока внутри остаётся спящих станций големов: {0}. Сначала разбудите и выведите их.</TM_AR_GolemStationInside>
 </LanguageData>

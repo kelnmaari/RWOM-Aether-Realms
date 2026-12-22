@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AR_Codex_Overview.label>以太裂隙远征</TM_AR_Codex_Overview.label>
+  <TM_AR_Codex_Overview.text>开启 200×200 口袋位面远征，由 RWoM 加压以太管道或相性魔力水晶供能。</TM_AR_Codex_Overview.text>
+  <TM_AR_Codex_Overview.steps.0.label>2,000 以太 (+375/水晶)</TM_AR_Codex_Overview.steps.0.label>
+  <TM_AR_Codex_Overview.steps.0.arrow>24小时仪式</TM_AR_Codex_Overview.steps.0.arrow>
+  <TM_AR_Codex_Overview.steps.1.label>破界波次（无首领）</TM_AR_Codex_Overview.steps.1.label>
+  <TM_AR_Codex_Overview.steps.1.arrow>清理 85%</TM_AR_Codex_Overview.steps.1.arrow>
+  <TM_AR_Codex_Overview.steps.2.label>首领与圣物匣</TM_AR_Codex_Overview.steps.2.label>
+  <TM_AR_Codex_Overview.steps.2.arrow>撤离</TM_AR_Codex_Overview.steps.2.arrow>
+  <TM_AR_Codex_Overview.points.0.text>每张地表地图最多 1 座裂隙门（轨道禁止）。取消 24 小时仪式返还 50%（+1,000 以太）；未进入的裂隙在 2 天后坍缩，0% 返还并触发额外破界波次。</TM_AR_Codex_Overview.points.0.text>
+  <TM_AR_Codex_Overview.points.1.text>破界波次按原版袭击点数 × 模组设置倍率（0.5x–5.0x）缩放，在墙体外 15–30 格生成（绝不生成在熔岩上），无法穿墙视物，会追击已发现目标并破门，未发现目标时向殖民地之心推进。</TM_AR_Codex_Overview.points.1.text>
+  <TM_AR_Codex_Overview.points.2.text>安全区（出口周围 5 格）：殖民者以征召状态抵达并受保护。离开安全区会打破保护，直到所有殖民者返回并无伤坚守 30 分钟才会恢复。所有首领阵亡前，出口、坍缩与拆除均被锁定。</TM_AR_Codex_Overview.points.2.text>
+  <TM_AR_Codex_Overview.points.3.text>所有位面变异体与首领均无生理需求且免疫严寒（−200 °C）。离开或坍缩时，所有物品与遗体（含阵亡殖民者）自动弹出至家园裂隙门处——活体怪物绝不会转移。</TM_AR_Codex_Overview.points.3.text>
+  <TM_AR_Codex_Overview.tip>强化双生裂隙（开启时 5% 概率）会唤醒 2 名首领与 2 座封印圣物匣——必须击杀双方首领才能解锁出口。</TM_AR_Codex_Overview.tip>
+
+  <TM_AR_Codex_LootTable.label>位面战利品表与掉率</TM_AR_Codex_LootTable.label>
+  <TM_AR_Codex_LootTable.text>全部五座以太位面的保底掉落、首领战利品、圣物匣稀有法术书概率与采矿产出详情。</TM_AR_Codex_LootTable.text>
+  <TM_AR_Codex_LootTable.table.caption>各位面掉落（圣物匣与首领）</TM_AR_Codex_LootTable.table.caption>
+  <TM_AR_Codex_LootTable.table.header.0>位面（相性）</TM_AR_Codex_LootTable.table.header.0>
+  <TM_AR_Codex_LootTable.table.header.1>圣物匣 (100%)</TM_AR_Codex_LootTable.table.header.1>
+  <TM_AR_Codex_LootTable.table.header.2>稀有法术书 (45%)</TM_AR_Codex_LootTable.table.header.2>
+  <TM_AR_Codex_LootTable.table.header.3>首领掉落 (100%)</TM_AR_Codex_LootTable.table.header.3>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.0.text>蔚蓝圣所 (纯净)</TM_AR_Codex_LootTable.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.1.text>远古公理残片、发展手记、25× 翡翠</TM_AR_Codex_LootTable.table.rows.0.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.2.text>各 15%：奥术师、时空法师、附魔师</TM_AR_Codex_LootTable.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.3.text>血肉巨兽 (Gorehulk) — 3× 纯净水晶、远古公理残片</TM_AR_Codex_LootTable.table.rows.0.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.0.text>翠绿林地 (仙灵)</TM_AR_Codex_LootTable.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.1.text>认知印记、以太法典、15× 草药</TM_AR_Codex_LootTable.table.rows.1.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.2.text>各 15%：德鲁伊、萨满、牧师</TM_AR_Codex_LootTable.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.3.text>球茎畸体 (Bulbfreak) — 3× 仙灵水晶、认知印记</TM_AR_Codex_LootTable.table.rows.1.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.0.text>雷暴裂片 (狂野)</TM_AR_Codex_LootTable.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.1.text>远古公理残片、核心碎片、30× 玻璃钢</TM_AR_Codex_LootTable.table.rows.2.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.2.text>各 15%：雷电法师、混沌法师、火焰法师</TM_AR_Codex_LootTable.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.3.text>奇美拉 (Chimera) — 4× 狂野水晶、核心碎片</TM_AR_Codex_LootTable.table.rows.2.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.0.text>灰烬圣物匣 (死灵)</TM_AR_Codex_LootTable.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.1.text>认知印记、发展手记、35× 黄金</TM_AR_Codex_LootTable.table.rows.3.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.2.text>各 15%：死灵法师、鲜血法师、恶魔学派</TM_AR_Codex_LootTable.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.3.text>骇惧融合体 (Dreadmeld) — 4× 死灵水晶、认知印记</TM_AR_Codex_LootTable.table.rows.3.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.0.text>深渊折隙 (虚空)</TM_AR_Codex_LootTable.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.1.text>核心碎片、认知印记、以太法典、35× 铀</TM_AR_Codex_LootTable.table.rows.4.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.2.text>各 11.25%：时空法师、混沌法师、恶魔学派、召唤师</TM_AR_Codex_LootTable.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.3.text>吞噬兽 (Devourer) — 5× 虚空水晶、核心碎片</TM_AR_Codex_LootTable.table.rows.4.cells.3.text>
+  <TM_AR_Codex_LootTable.tabs.0.label>全部掉落来源与概率</TM_AR_Codex_LootTable.tabs.0.label>
+  <TM_AR_Codex_LootTable.tabs.0.table.caption>通用掉率与事件</TM_AR_Codex_LootTable.tabs.0.table.caption>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.0>来源 / 事件</TM_AR_Codex_LootTable.tabs.0.table.header.0>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.1>概率</TM_AR_Codex_LootTable.tabs.0.table.header.1>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.2>结果 / 产出</TM_AR_Codex_LootTable.tabs.0.table.header.2>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>强化双生裂隙（开启时）</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>2 名首领 + 2 座封印圣物匣（双倍首领与宝库战利品）</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>圣物匣额外法术书</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>每座圣物匣随机掉落 1 本对应主题 BookOf* 典籍</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>发光水晶露头</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>20× 原始魔晶 + 1× 对应相性魔力水晶（5 格照明）</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>魔晶矿脉</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>15–100× 原始魔晶 (100%) + 附魔宝石 (1%)</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>不稳定结晶绽放事件</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>位面内生成 2–4× 相性魔力水晶</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>以太浪潮事件</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>+25% 环境密度与 +12% 相性杂质</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>取消 24 小时稳定仪式</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>向裂隙门缓冲库返还 +1,000 以太</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>未进入坍缩（2 天）</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>无返还 + 裂隙门旁触发额外破界波次</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>
+  <TM_AR_Codex_LootTable.tip>未启用《异象》（Anomaly）DLC 时，位面会自动以头目级变异野兽替代首领，同时保持完全相同的战利品表。</TM_AR_Codex_LootTable.tip>
+</LanguageData>

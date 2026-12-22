@@ -170,6 +170,47 @@ namespace TorannMagic.AetherRealms
             {
                 harmony.Patch(spawnTarget, postfix: new HarmonyMethod(spawnPostfix));
             }
+
+            // Prevent Anomaly boss (Faction.OfEntities) from fighting factionless Manhunter realm mutants.
+            var hostileTarget = AccessTools.Method(typeof(GenHostility), nameof(GenHostility.HostileTo), new[] { typeof(Thing), typeof(Thing) });
+            var hostilePostfix = AccessTools.Method(typeof(Patch_GenHostility_AetherMutantAllies), nameof(Patch_GenHostility_AetherMutantAllies.Postfix));
+            if (hostileTarget != null && hostilePostfix != null)
+            {
+                harmony.Patch(hostileTarget, postfix: new HarmonyMethod(hostilePostfix));
+            }
+
+            // Block player Deconstruct orders on a Rift Gate locked by a living Realm Boss.
+            var deconstructTarget = AccessTools.Method(typeof(Designator_Deconstruct), nameof(Designator_Deconstruct.CanDesignateThing), new[] { typeof(Thing) });
+            var deconstructPostfix = AccessTools.Method(typeof(Patch_Designator_Deconstruct_LockedRiftGate), nameof(Patch_Designator_Deconstruct_LockedRiftGate.Postfix));
+            if (deconstructTarget != null && deconstructPostfix != null)
+            {
+                harmony.Patch(deconstructTarget, postfix: new HarmonyMethod(deconstructPostfix));
+            }
+
+            // Portal Safe Zone: absorb hostile hits inside an active safe zone & reset 30m recharge timer when hit!
+            var preDmgTarget = AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage));
+            var preDmgPostfix = AccessTools.Method(typeof(Patch_Pawn_PreApplyDamage_AetherSafeZone), nameof(Patch_Pawn_PreApplyDamage_AetherSafeZone.Postfix));
+            if (preDmgTarget != null && preDmgPostfix != null)
+            {
+                harmony.Patch(preDmgTarget, postfix: new HarmonyMethod(preDmgPostfix));
+            }
+
+            // Mineable Aether Crystal Outcrop: drop +1 matching aspect Mana Crystal alongside Raw Magicyte when mined.
+            var minedTarget = AccessTools.Method(typeof(Mineable), nameof(Mineable.DestroyMined), new[] { typeof(Pawn) });
+            var minedPrefix = AccessTools.Method(typeof(Patch_Mineable_DestroyMined_AetherCrystalOutcrop), nameof(Patch_Mineable_DestroyMined_AetherCrystalOutcrop.Prefix));
+            var minedPostfix = AccessTools.Method(typeof(Patch_Mineable_DestroyMined_AetherCrystalOutcrop), nameof(Patch_Mineable_DestroyMined_AetherCrystalOutcrop.Postfix));
+            if (minedTarget != null && minedPrefix != null && minedPostfix != null)
+            {
+                harmony.Patch(minedTarget, prefix: new HarmonyMethod(minedPrefix), postfix: new HarmonyMethod(minedPostfix));
+            }
+
+            // Disable needs (food, rest, etc.) for realm mutants and bosses so they never starve or sleep during 200x200 expeditions.
+            var needsTarget = AccessTools.Method(typeof(Pawn_NeedsTracker), "NeedsTrackerTickInterval", new[] { typeof(int) });
+            var needsPrefix = AccessTools.Method(typeof(Patch_Pawn_NeedsTracker_DisableForRealmMutants), nameof(Patch_Pawn_NeedsTracker_DisableForRealmMutants.Prefix));
+            if (needsTarget != null && needsPrefix != null)
+            {
+                harmony.Patch(needsTarget, prefix: new HarmonyMethod(needsPrefix));
+            }
         }
 
         public static bool IsSplitFleshbeastKind(string defName)
@@ -320,7 +361,130 @@ namespace TorannMagic.AetherRealms
             if (mutantDef != null && !pawn.health.hediffSet.HasHediff(mutantDef))
             {
                 pawn.health.AddHediff(mutantDef);
+                AetherSkillUtility.SuppressNeeds(pawn);
             }
+        }
+    }
+
+    public static class Patch_GenHostility_AetherMutantAllies
+    {
+        public static void Postfix(Thing a, Thing b, ref bool __result)
+        {
+            if (!__result) return;
+            if (a is Pawn pa && b is Pawn pb && pa != pb && !pa.Dead && !pb.Dead)
+            {
+                // 1. Keep Anomaly boss & realm guardians allied
+                if (pa.RaceProps != null && !pa.RaceProps.Humanlike
+                    && pb.RaceProps != null && !pb.RaceProps.Humanlike
+                    && AetherSkillUtility.HasRealmMutantHediff(pa) && AetherSkillUtility.HasRealmMutantHediff(pb))
+                {
+                    __result = false;
+                    return;
+                }
+                // 2. Active Portal Safe Zone: enemies ignore player pawns standing inside the 5-cell ring
+                var ev = pa.Map != null && pa.Map == pb.Map ? MapComponent_AetherRealmEvents.For(pa.Map) : null;
+                if (ev != null && ev.safeZoneActive && ev.IsRealmMap)
+                {
+                    bool paSafe = ev.IsPawnProtectedBySafeZone(pa);
+                    bool pbSafe = ev.IsPawnProtectedBySafeZone(pb);
+                    if ((paSafe && pb.Faction != Faction.OfPlayer) || (pbSafe && pa.Faction != Faction.OfPlayer))
+                    {
+                        __result = false;
+                    }
+                }
+            }
+        }
+    }
+
+    public static class Patch_Designator_Deconstruct_LockedRiftGate
+    {
+        public static void Postfix(Thing t, ref AcceptanceReport __result)
+        {
+            if (!__result.Accepted) return;
+            if (t is Building_AetherRiftGate gate && gate.IsLockedByLivingBoss)
+            {
+                __result = new AcceptanceReport("TM_AR_BossLocksRift".TranslateSimple());
+            }
+            else if (t is Building_AetherReliquary rel && !rel.Opened)
+            {
+                __result = new AcceptanceReport("TM_AR_ReliquarySealed".TranslateSimple());
+            }
+        }
+    }
+
+    public static class Patch_Pawn_PreApplyDamage_AetherSafeZone
+    {
+        public static void Postfix(Pawn __instance, ref DamageInfo dinfo, ref bool absorbed)
+        {
+            if (__instance == null || !__instance.Spawned || __instance.Faction != Faction.OfPlayer) return;
+            var ev = MapComponent_AetherRealmEvents.For(__instance.Map);
+            if (ev == null || !ev.IsRealmMap) return;
+
+            if (ev.IsPawnProtectedBySafeZone(__instance))
+            {
+                // Active 5-cell Portal Safe Zone absorbs hostile attacks inside the ring.
+                if (dinfo.Instigator == null || dinfo.Instigator.Faction != Faction.OfPlayer)
+                {
+                    absorbed = true;
+                    return;
+                }
+            }
+            else if (!absorbed && dinfo.Amount > 0.01f)
+            {
+                // Any damage taken while recharging resets the 30-minute timer!
+                ev.OnColonistDamaged(__instance);
+            }
+        }
+    }
+
+    public static class Patch_Mineable_DestroyMined_AetherCrystalOutcrop
+    {
+        public struct MinedState
+        {
+            public bool Valid;
+            public Map Map;
+            public IntVec3 Pos;
+            public int Slot;
+        }
+
+        public static void Prefix(Mineable __instance, out MinedState __state)
+        {
+            if (__instance is Building_AetherCrystalOutcrop oc && oc.Spawned && oc.Map != null)
+            {
+                __state = new MinedState
+                {
+                    Valid = true,
+                    Map = oc.Map,
+                    Pos = oc.Position,
+                    Slot = oc.realmSlot
+                };
+            }
+            else
+            {
+                __state = default;
+            }
+        }
+
+        public static void Postfix(MinedState __state)
+        {
+            if (__state.Valid)
+            {
+                Building_AetherCrystalOutcrop.SpawnBonusAspectCrystal(__state.Map, __state.Pos, __state.Slot);
+            }
+        }
+    }
+
+    public static class Patch_Pawn_NeedsTracker_DisableForRealmMutants
+    {
+        public static bool Prefix(Pawn ___pawn)
+        {
+            if (___pawn == null || ___pawn.RaceProps == null || ___pawn.RaceProps.Humanlike)
+                return true;
+            if (___pawn.Faction == Faction.OfPlayer)
+                return true;
+            if (AetherSkillUtility.HasRealmMutantHediff(___pawn))
+                return false;
+            return true;
         }
     }
 }

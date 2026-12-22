@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AR_Codex_Overview.label>Eter Yarığı Keşifleri</TM_AR_Codex_Overview.label>
+  <TM_AR_Codex_Overview.text>Basınçlı RWoM Eter boruları veya öz Mana Kristalleriyle çalışan 200×200 cep boyutu keşifleri açın.</TM_AR_Codex_Overview.text>
+  <TM_AR_Codex_Overview.steps.0.label>2.000 Eter (+375/kristal)</TM_AR_Codex_Overview.steps.0.label>
+  <TM_AR_Codex_Overview.steps.0.arrow>24 sa ritüel</TM_AR_Codex_Overview.steps.0.arrow>
+  <TM_AR_Codex_Overview.steps.1.label>İhlal dalgası (boss yok)</TM_AR_Codex_Overview.steps.1.label>
+  <TM_AR_Codex_Overview.steps.1.arrow>%85 temizle</TM_AR_Codex_Overview.steps.1.arrow>
+  <TM_AR_Codex_Overview.steps.2.label>Boss ve Emanetlik</TM_AR_Codex_Overview.steps.2.label>
+  <TM_AR_Codex_Overview.steps.2.arrow>çıkış</TM_AR_Codex_Overview.steps.2.arrow>
+  <TM_AR_Codex_Overview.points.0.text>Yüzey haritası başına maks. 1 kapı (yörüngede yasak). 24 sa ritüeli iptal etmek %50 (+1.000 Eter) iade eder; girilmeyen yarıklar 2 gün sonra %0 iade ve ekstra ihlal dalgasıyla çöker.</TM_AR_Codex_Overview.points.0.text>
+  <TM_AR_Codex_Overview.points.1.text>İhlal dalgaları vanilla baskın puanları × Mod Ayarları çarpanıyla (0.5x–5.0x) ölçeklenir, duvarların 15–30 kare ötesinde belirir (lavda değil), duvarların arkasını göremez, gördüğü piyonları kapıları kırarak kovalar ve kimseyi görmezse Koloni Kalbine yürür.</TM_AR_Codex_Overview.points.1.text>
+  <TM_AR_Codex_Overview.points.2.text>Güvenli Bölge (çıkış çevresinde 5 kare): kolonistler seferber ve korumalı gelir. Ayrılmak, TÜMÜ dönüp hasarsız 30 dakika tutana kadar korumayı bozar. Çıkış, çökertme ve sökme TÜM boss'lar düşene kadar kilitlidir.</TM_AR_Codex_Overview.points.2.text>
+  <TM_AR_Codex_Overview.points.3.text>Tüm diyar mutantları ve boss'ların ihtiyaçları kapalıdır ve soğuğa bağışıklıdır (−200 °C). Çıkışta veya çöküşte TÜM eşyalar ve cesetler (düşen kolonistler dâhil) evde otomatik fırlatılır — canlı canavarlar asla aktarılmaz.</TM_AR_Codex_Overview.points.3.text>
+  <TM_AR_Codex_Overview.tip>Güçlendirilmiş İkiz Yarıklar (açılışta %5 şans) 2 boss ve 2 Mühürlü Emanetlik uyandırır — çıkışı açmak için HER İKİ boss da düşmelidir.</TM_AR_Codex_Overview.tip>
+
+  <TM_AR_Codex_LootTable.label>Diyar Ganimet Tablosu ve Düşme Oranları</TM_AR_Codex_LootTable.label>
+  <TM_AR_Codex_LootTable.text>Beş Eter Diyarının tamamında kesin garantili düşüşler, boss ganimetleri, emanetlik büyü kitabı olasılıkları ve madencilik verimleri.</TM_AR_Codex_LootTable.text>
+  <TM_AR_Codex_LootTable.table.caption>Diyarlara Göre Düşüşler (Emanetlik ve Boss)</TM_AR_Codex_LootTable.table.caption>
+  <TM_AR_Codex_LootTable.table.header.0>Diyar (Öz)</TM_AR_Codex_LootTable.table.header.0>
+  <TM_AR_Codex_LootTable.table.header.1>Emanetlik (%100)</TM_AR_Codex_LootTable.table.header.1>
+  <TM_AR_Codex_LootTable.table.header.2>Nadir Büyü Kitabı (%45)</TM_AR_Codex_LootTable.table.header.2>
+  <TM_AR_Codex_LootTable.table.header.3>Boss Ganimeti (%100)</TM_AR_Codex_LootTable.table.header.3>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.0.text>Lacivert Mabet (Saf)</TM_AR_Codex_LootTable.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.1.text>Aksiyom Parçası, Gelişim Notları, 25× Yeşim</TM_AR_Codex_LootTable.table.rows.0.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.2.text>Her biri %15: Arkanist, Zaman Büyücüsü, Efsuncu</TM_AR_Codex_LootTable.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.3.text>Gorehulk — 3× Saf Kristal, Aksiyom Parçası</TM_AR_Codex_LootTable.table.rows.0.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.0.text>Yeşil Koru (Anima)</TM_AR_Codex_LootTable.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.1.text>Bilgi Mührü, Eter Kodeksi, 15× Şifalı Bitki</TM_AR_Codex_LootTable.table.rows.1.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.2.text>Her biri %15: Druid, Şamanizm, Rahip</TM_AR_Codex_LootTable.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.3.text>Bulbfreak — 3× Anima Kristali, Bilgi Mührü</TM_AR_Codex_LootTable.table.rows.1.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.0.text>Fırtına Parçası (Vahşi)</TM_AR_Codex_LootTable.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.1.text>Aksiyom Parçası, Çekirdek Parçası, 30× Plasteel</TM_AR_Codex_LootTable.table.rows.2.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.2.text>Her biri %15: Fırtına Doğan, Kaos, İç Ateş</TM_AR_Codex_LootTable.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.3.text>Chimera — 4× Vahşi Kristal, Çekirdek Parçası</TM_AR_Codex_LootTable.table.rows.2.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.0.text>Kül Emanetliği (Nekrotik)</TM_AR_Codex_LootTable.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.1.text>Bilgi Mührü, Gelişim Notları, 35× Altın</TM_AR_Codex_LootTable.table.rows.3.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.2.text>Her biri %15: Nekromanser, Kan Büyüsü, İblisler</TM_AR_Codex_LootTable.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.3.text>Dreadmeld — 4× Nekrotik Kristal, Bilgi Mührü</TM_AR_Codex_LootTable.table.rows.3.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.0.text>Uçurum Kıvrımı (Hiçlik)</TM_AR_Codex_LootTable.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.1.text>Çekirdek Parçası, Bilgi Mührü, Eter Kodeksi, 35× Uranyum</TM_AR_Codex_LootTable.table.rows.4.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.2.text>Her biri %11.25: Zaman Büyücüsü, Kaos, İblisler, Çağrıcı</TM_AR_Codex_LootTable.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.3.text>Devourer — 5× Hiçlik Kristali, Çekirdek Parçası</TM_AR_Codex_LootTable.table.rows.4.cells.3.text>
+  <TM_AR_Codex_LootTable.tabs.0.label>Tüm Kaynaklar ve %</TM_AR_Codex_LootTable.tabs.0.label>
+  <TM_AR_Codex_LootTable.tabs.0.table.caption>Ortak Düşme Oranları ve Olaylar</TM_AR_Codex_LootTable.tabs.0.table.caption>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.0>Kaynak / Olay</TM_AR_Codex_LootTable.tabs.0.table.header.0>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.1>Şans</TM_AR_Codex_LootTable.tabs.0.table.header.1>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.2>Sonuç / Verim</TM_AR_Codex_LootTable.tabs.0.table.header.2>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>Güçlendirilmiş İkiz Yarık (açılışta)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>2 boss + 2 Mühürlü Emanetlik (çift boss ve mahzen ganimeti)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>Emanetlik bonus büyü kitabı</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>Emanetlik başına 1 rastgele temalı BookOf*</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>Parlayan Kristal Çıkıntısı</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>20× Ham Majisit + 1× öz Mana Kristali (5 kare parıltı)</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>Majisit Cevheri Damarı</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>15–100× Ham Majisit (%100) + Efsun Taşı (%1)</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>Kararsız Kristal Patlaması olayı</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>Diyarda beliren 2–4× öz Mana Kristali</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>Eter Dalgası olayı</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>+%25 ortam yoğunluğu ve +%12 öz safsızlığı</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>24 sa dengelemeyi iptal et</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>Kapı tamponuna +1.000 Eter iade eder</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>Girilmeden çöküş (2 gün)</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>İade yok + kapı yanında ekstra ihlal dalgası</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>
+  <TM_AR_Codex_LootTable.tip>Anomaly DLC olmadan diyarlar, aynı ganimet tablolarını koruyarak boss olarak otomatik biçimde alfa mutasyonlu yaratıklar yerleştirir.</TM_AR_Codex_LootTable.tip>
+</LanguageData>

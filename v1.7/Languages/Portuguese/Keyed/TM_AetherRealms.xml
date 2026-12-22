@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>Destino: {0} | Fluido: {1} ({2}/{3}, abrir: {4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>A estabilizar fenda: faltam {0} h (não deixes sem defesa!)</TM_AR_StabilizingInspect>
+  <TM_AR_OpenRiftBtn>Abrir Fenda de Éter</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>Gastar {0} de Éter para iniciar um ritual de estabilização de 24 horas que abre {1}. Criaturas nativas irão irromper pelo portal quando ele abrir!</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>Cancelar (reembolso de 50%)</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>Abortar o ritual de estabilização e recuperar {0} de Éter para a reserva do portal.</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>Abortar o ritual de abertura? Apenas 50% ({0} de Éter) serão devolvidos à reserva do portal.</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>Carregar Cristal de Mana</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>Consumir um Cristal de Mana de aspeto do teu mapa para adicionar +{0} de Éter (25% abaixo do seu custo de fabrico de 500).</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>Carregado {0} (+{1} de Éter). Carga do portal: {2}/{3}.</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>O portal contém {0}. Drena-o antes de carregar {1}.</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>aspeto errado</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>A reserva do portal já está cheia.</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>Não foram encontrados Cristais de Mana compatíveis no mapa.</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>Drenar Reserva</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>Purgar {0} de Éter armazenado para poderes alimentar outro aspeto de fluido.</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>Purgar {0} de {1} armazenado? Este fluido perder-se-á permanentemente.</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>Purgados {0} de Éter do portal da fenda.</TM_AR_DrainedMsg>
+  <TM_AR_CollapseRiftBtn>Colapsar Fenda</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>Fechar em segurança a dimensão de bolso atual (requer o chefe derrotado e todos os colonos/animais de regresso). Inicia um arrefecimento de 2 dias.</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>Regressar à colónia</TM_AR_ExitLabel>
+  <TM_AR_Disabled>O sistema de Fluxo de Éter está desativado.</TM_AR_Disabled>
+  <TM_AR_AlreadyOpen>Já existe uma Fenda de Éter aberta.</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>Este portal da fenda já está a estabilizar.</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>Nenhum ritual de estabilização em curso.</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>Fenda a estabilizar após colapso (faltam {0} dias).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>Requer {1} de Éter ({0}/{1}). Liga condutas de Éter ou carrega Cristais de Mana.</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>Clica primeiro em Abrir Fenda de Éter ({0}/{1}). A abertura demora 24 horas.</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>O portal está a estabilizar (faltam {0} h).</TM_AR_StabilizingEnterBlocked>
+  <TM_AR_NoOpenRift>Nenhuma fenda aberta para colapsar.</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>Não é possível colapsar enquanto {0} peão(ões) permanecerem dentro do reino.</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>Bloqueado pelo Chefe do Reino vivo — derrota-o primeiro!</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>O Chefe do Reino ainda vive! Derrota-o para desbloquear o portal de regresso.</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>Ponto Sem Retorno</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>Aviso: Enquanto o chefe guardião de {0} não for abatido, o portal NÃO PODE ser abandonado, colapsado ou desmontado.\n\nEnviar o teu grupo de expedição mesmo assim?</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>A estabilizar Fenda de Éter para {0}. O portal abrirá dentro de 24 horas!</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>A Fenda de Éter para {0} está 50% estabilizada (faltam 12 horas).</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>Aviso: A Fenda de Éter para {0} rasga-se em ~1 hora! Prepara-te para as criaturas invasoras!</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>Estabilização abortada. Devolvidos {0} de Éter à reserva do portal.</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>Invasão da Fenda de Éter: {0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>A Fenda de Éter para {0} rasgou-se! Até {1} criaturas mutadas nativas desta dimensão estão a teleportar-se junto ao portal!\n\nDepois de limpas, podes enviar uma expedição lá para dentro — mas lembra-te: NÃO há regresso até que o Chefe do Reino morra.</TM_AR_BreachLetterText>
+  <TM_AR_RiftOpenedMsg>Fenda de Éter estabilizada — destino: {0}.</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>Fenda de Éter colapsada. O arco ficará a estabilizar durante 2 dias.</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>Chefe do Reino</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>{0}, guardião de {1}, foi abatido! O relicário e o portal de regresso estão agora desselados.</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>Selado pelo Chefe do Reino vivo. Derrota-o para quebrar o selo.</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>Desselado.</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>O Relicário Selado de {0} estilhaça-se ao abrir, revelando relíquias do Atlas e tesouros!</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>Chefe: {0} | Relicário: {1} | Minério de magicita: {2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>Vivo (bloqueado)</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>Derrotado</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>Selado</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>Aberto</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort} pisa a praça de ardósia do Santuário Lazúli. À frente estende-se um passadiço de pedra até um santuário murado guardado por um horror cristalino. O portal de regresso mantém-se selado até ele cair.</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort} emerge na bruma verdejante do Bosque Verdejante. Colunas de mármore e copas selvagens rodeiam o caminho até um santuário tomado pela vegetação. Abate o seu guardião para desselar a saída e o relicário.</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort} entra no Fragmento da Tempestade sob céus violeta crepitantes. Relâmpagos distantes riscam terras áridas de granito repletas de veios de magicita. Sem retirada até o guardião ser derrotado.</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort} atravessa para o Relicário Cinzento. Um miasma esmeralda mudo agarra-se a muralhas de ardósia em ruínas e feras tóxicas rondam as cinzas. O portal de regresso permanece bloqueado até o guardião cair.</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort} desce à Dobra Abissal sob um crepúsculo carmesim-rosado. Ricos veios de urânio e relíquias do Atlas aguardam atrás das muralhas de obsidiana do Devourer — derrota-o ou fica preso para sempre.</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>Florescimento Cristalino Instável</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>Um súbito surto harmónico dentro de {0} cristalizou um novo conjunto de Cristais de Mana de aspeto!</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>Um Surto de Éter varre {0}, intensificando as correntes ambientais.</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>Eco da Fenda! Mutantes adicionais materializam-se dentro de {0} — recolhe o espólio e evacua!</TM_AR_EvtEchoMsg>
+
+  <TM_AR_Skill_PrismaticVolley>Salva Prismática</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>Barreira de Éter</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>Florescimento de Esporos</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>Simbiose do Bosque</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>Surto em Cadeia</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>Investida da Tempestade</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>Onda de Miasma</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>Colheita de Carniça</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>Pulso de Distorção</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>Salto do Vazio</TM_AR_Skill_VoidBlink>
+
+  <TM_AR_Realm_Pure>Santuário Lazúli</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>Reino de Mana Puro: veios equilibrados de magicita, lagos pouco fundos luminosos, Fragmento de Axioma e Notas de Desenvolvimento selados atrás do Gorehulk.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>Bosque Verdejante</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>Reino de Graça de Anima: bosque exuberante em mármore, árvores selvagens, Selo do Conhecimento e Códice Etéreo selados atrás do Bulbfreak.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>Fragmento da Tempestade</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>Reino de Surto Selvagem: veios densos de magicita, relâmpagos ambientais, Fragmento de Axioma e Estilhaço de Núcleo selados atrás da Chimera.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>Relicário Cinzento</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>Reino de Miasma Necrótico: ruínas tóxicas de ardósia, reserva de ouro, Selo do Conhecimento e Notas de Desenvolvimento selados atrás do Dreadmeld.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>Dobra Abissal</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>Reino de Névoa do Vazio: maior perigo e recompensas — Cristais do Vazio, Urânio, Estilhaço de Núcleo, Selo do Conhecimento e Códice Etéreo selados atrás do Devourer.</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>Apenas é permitido um Portal de Fenda de Éter por mapa.</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>Portais de Fenda de Éter não podem ser construídos nem abertos em órbita.</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>Fenda Gémea Aprimorada</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>SURTO ANÓMALO! A estabilizar Fenda Gémea Aprimorada para {0} (2 chefes, 2 relicários) — abre dentro de 24 horas!</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>Aviso: Fenda Gémea Aprimorada detetada! Dois Chefes do Reino guardam dois Relicários Selados — AMBOS os chefes devem cair para desbloquear a saída.</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>{0} caiu! Ainda vivem {2} Chefe(s) do Reino dentro de {1} — os relicários e a saída permanecem selados.</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>{0} vivo(s) (bloqueado)</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>Zona segura (5 células): ATIVA</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>Zona segura (5 células): QUEBRADA (regressa com TODOS os colonos ao interior e aguenta 30m sem dano para restaurar)</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>Zona segura (5 células): A recarregar ({0}% — aguenta sem sofrer dano)</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>Zona segura quebrada! Regressa com TODOS os colonos para dentro de 5 células do portal de saída e aguenta durante 30 minutos sem sofrer dano para restaurar a proteção.</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>Zona segura do portal restaurada! Os inimigos são repelidos do anel santuário de 5 células.</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>Multiplicador de ameaça das criaturas: {0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>Multiplica os pontos base de ameaça de assaltos usados para escalar tanto as vagas de invasão do portal como a fauna mutada e os guardiões dentro dos Reinos de Éter (0.5x – 5.0x).</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>Repor predefinição (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>Elimina mais {0} criatura(s) para despertar o Chefe do Reino e desbloquear a saída.</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>Adormecido ({0}/{1} eliminados)</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>Oculto</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>Chefe do Reino Desperto: {0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>Com 85% das criaturas mutadas de {0} abatidas, o Relicário de Éter Selado e o Chefe do Reino materializam-se no interior do Santuário Norte! Quaisquer feras sobreviventes passam agora a caçar o teu esquadrão.</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>Chefes Gémeos Despertos: {0}!</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>Com 85% das criaturas mutadas de {0} abatidas, DOIS Relicários de Éter Selados e DOIS Chefes do Reino materializam-se no interior do Santuário Norte! Derrota AMBOS para escapar.</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>Extração da fenda concluída! Recuperadas {0} pilha(s) de itens e {1} cadáver(es) em redor do Portal de Fenda de Éter.</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>Sem entrada: colapsa em {0} h (gera nova vaga de invasão, sem reembolso)</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>Fenda de Éter Colapsada: {0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>Ninguém entrou na fenda de {0} no prazo de 2 dias. Esta colapsou violentamente sem devolver Éter, ejetando até {1} criaturas mutadas junto ao portal!</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>Não é possível colapsar enquanto {0} estação(ões) de golem adormecido permanecerem dentro do reino. Acorde-os e retire-os primeiro.</TM_AR_GolemStationInside>
+</LanguageData>

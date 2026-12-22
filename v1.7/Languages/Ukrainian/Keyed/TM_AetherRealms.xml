@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>Світ: {0} | Рідина: {1} ({2}/{3}, відкриття: {4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>Стабілізація розлому: залишилося {0} год (не залишайте без захисту!)</TM_AR_StabilizingInspect>
+  <TM_AR_OpenRiftBtn>Відкрити ефірний розлом</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>Витратити {0} ефіру, щоб розпочати 24-годинний ритуал стабілізації, що відкриє {1}. Коли портал розкриється, крізь нього прорвуться місцеві істоти!</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>Скасувати (повернення 50%)</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>Перервати ритуал стабілізації та повернути {0} ефіру до буфера порталу.</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>Перервати ритуал відкриття? До буфера порталу повернеться лише 50% ({0} ефіру).</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>Завантажити кристал мани</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>Витратити кристал мани аспекта з мапи, щоб додати +{0} ефіру (на 25% менше за вартість створення 500).</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>Завантажено {0} (+{1} ефіру). Заряд брами: {2}/{3}.</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>У брамі вже міститься {0}. Злийте буфер перед завантаженням {1}.</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>інший аспект</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>Буфер порталу вже заповнений.</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>На мапі немає відповідних кристалів мани.</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>Злити буфер</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>Скинути {0} накопиченого ефіру, щоб подати рідину іншого аспекта.</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>Скинути {0} накопиченої рідини «{1}»? Ця рідина буде втрачена назавжди.</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>Зібраний ефір ({0}) скинуто з брами розлому.</TM_AR_DrainedMsg>
+  <TM_AR_CollapseRiftBtn>Згорнути розлом</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>Безпечно закрити поточний кишеньковий вимір (потрібно здолати боса та повернути всіх колоністів і тварин). Починає 2-денне перезаряджання.</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>Повернутися до колонії</TM_AR_ExitLabel>
+  <TM_AR_Disabled>Систему Aether Flow вимкнено.</TM_AR_Disabled>
+  <TM_AR_AlreadyOpen>Ефірний розлом уже відкрито.</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>Ця брама розлому вже стабілізується.</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>Ритуал стабілізації не триває.</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>Розлом стабілізується після згортання (залишилося {0} дн.).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>Потрібно {1} ефіру ({0}/{1}). Підключіть ефірні труби або завантажте кристали мани.</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>Спочатку натисніть «Відкрити ефірний розлом» ({0}/{1}). Відкриття триває 24 години.</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>Портал стабілізується (залишилося {0} год).</TM_AR_StabilizingEnterBlocked>
+  <TM_AR_NoOpenRift>Немає відкритого розлому для згортання.</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>Неможливо згорнути, доки всередині світу залишаються пішаки ({0}).</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>Заблоковано живим Босом світу — спочатку здолайте його!</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>Бос світу досі живий! Здолайте його, щоб розблокувати зворотний портал.</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>Точка неповернення</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>Увага: доки бос-охоронець світу «{0}» не буде вбитий, портал НЕМОЖЛИВО покинути, згорнути чи розібрати.\n\nУсе одно відправити експедицію?</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>Стабілізація ефірного розлому до «{0}». Портал відкриється через 24 години!</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>Ефірний розлом до «{0}» стабілізовано на 50% (залишилося 12 годин).</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>Увага: ефірний розлом до «{0}» розірветься приблизно за 1 годину! Готуйтеся до прориву істот!</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>Стабілізацію скасовано. Повернуто {0} ефіру до буфера брами.</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>Прорив ефірного розлому: {0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>Ефірний розлом до «{0}» розірвався! До {1} мутованих істот, що походять із цього виміру, телепортуються просто біля порталу!\n\nПісля зачистки ви зможете відправити експедицію всередину — але пам’ятайте: повернення НЕМАЄ, доки Бос світу не загине.</TM_AR_BreachLetterText>
+  <TM_AR_RiftOpenedMsg>Ефірний розлом стабілізовано — призначення: {0}.</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>Ефірний розлом згорнуто. Арка стабілізується протягом 2 днів.</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>Бос світу</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>{0}, охоронець світу «{1}», переможений! Релікварій та зворотний портал тепер розпечатані.</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>Запечатано живим Босом світу. Здолайте його, щоб зняти печатку.</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>Розпечатано.</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>Запечатаний релікварій світу «{0}» розлітається, відкриваючи реліквії Атласу та скарби!</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>Бос: {0} | Релікварій: {1} | Руда магіциту: {2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>Живий (заблоковано)</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>Переможений</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>Запечатано</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>Відкрито</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort} ступає на сланцеву площу Лазурового святилища. Попереду тягнеться кам’яна дорога до огородженого муром святилища, яке охороняє кристальний жах. Зворотну браму запечатано, доки він не впаде.</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort} виходить у смарагдовий серпанок Зеленого гаю. Мармурові колони й дикі крони оточують дорогу до зарослого святилища. Убийте його охоронця, щоб розпечатати вихід і релікварій.</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort} входить в Уламок бурі під потріскуючим фіолетовим небом. Далекі блискавки б’ють над гранітними пустками, вкритими жилами магіциту. Відступу немає, доки охоронець не переможений.</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort} перетинає поріг Попелястого релікварію. Глухі смарагдові міазми стеляться по зруйнованих сланцевих мурах, а в попелі рискають токсичні звірі. Зворотний портал лишається заблокованим, доки охоронець не впаде.</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort} спускається у Складку безодні під багряно-трояндовими сутінками. Багаті поклади урану та реліквії Атласу чекають за обсидіановими стінами Пожирача — здолайте його або залишитеся в пастці назавжди.</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>Нестабільне цвітіння кристалів</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>Раптовий гармонічний сплеск усередині «{0}» кристалізував свіже скупчення кристалів мани аспекта!</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>Потужний Сплеск ефіру прокочується крізь «{0}», посилюючи навколишні потоки.</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>Відлуння розлому! Усередині «{0}» матеріалізуються додаткові мутанти — хапайте здобич і евакуюйтеся!</TM_AR_EvtEchoMsg>
+
+  <TM_AR_Skill_PrismaticVolley>Призматичний залп</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>Ефірний бар’єр</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>Спорове цвітіння</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>Симбіоз гаю</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>Ланцюговий сплеск</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>Штормовий випад</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>Хвиля міазми</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>Жнива падалі</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>Імпульс викривлення</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>Стрибок Порожнечі</TM_AR_Skill_VoidBlink>
+
+  <TM_AR_Realm_Pure>Лазурове святилище</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>Світ Чистої мани: збалансовані жили магіциту, мілкі світні озера, Фрагмент аксіоми та Нотатки про розвиток запечатані за Gorehulk.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>Зелений гай</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>Світ Благодаті Аніми: буйний мармуровий гай, дикі дерева, Печатка пізнання та Ефірна скрижаль запечатані за Bulbfreak.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>Уламок бурі</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>Світ Дикого ефіру: щільні жили магіциту, розряди блискавок, Фрагмент аксіоми та Уламок ядра запечатані за Chimera.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>Попелястий релікварій</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>Світ Некротичних міазм: токсичні сланцеві руїни, схованка золота, Печатка пізнання та Нотатки про розвиток запечатані за Dreadmeld.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>Складка безодні</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>Світ Серпанку Порожнечі: найвища небезпека та нагороди — кристали Порожнечі, уран, Уламок ядра, Печатка пізнання та Ефірна скрижаль запечатані за Devourer.</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>На одній мапі дозволено лише одну Браму ефірного розлому.</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>Брами ефірного розлому не можна будувати або відкривати на орбіті.</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>Посилений подвійний розлом</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>СПЛЕСК АНОМАЛІЇ! Стабілізація Посиленого подвійного розлому до «{0}» (2 боси, 2 релікварії) — відкриється за 24 години!</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>Увага: виявлено Посилений подвійний розлом! Два Боси світу охороняють два Запечатані релікварії — щоб розблокувати вихід, мають загинути ОБИДВА боси.</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>{0} загинув! У «{1}» усе ще живі боси: {2} — релікварії та вихід досі запечатані.</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>живі: {0} (заблоковано)</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>Безпечна зона (5 кл.): АКТИВНА</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>Безпечна зона (5 кл.): ЗЛАМАНА (поверніть УСІХ колоністів і втримайтеся 30 хв без шкоди)</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>Безпечна зона (5 кл.): Перезаряджання ({0}% — тримайтеся без отримання шкоди)</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>Безпечну зону втрачено! Поверніть УСІХ колоністів у межі 5 клітинок від вихідного порталу й тримайтеся 30 хвилин без шкоди, щоб відновити захист.</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>Безпечну зону порталу відновлено! Вороги відкидаються від 5-клітинного кільця святилища.</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>Множник загрози істот: {0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>Множить ванільні очки загрози рейдів, що використовуються для масштабування хвиль прориву біля порталу та мутованої фауни й охоронців усередині Ефірних світів (0.5x – 5.0x).</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>Скинути до типового (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>Знищте ще {0} істот(и), щоб пробудити Боса світу та розблокувати вихід.</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>Сплячий ({0}/{1} зачищено)</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>Прихований</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>Бос світу пробудився: {0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>Знищено 85% мутованих істот світу «{0}» — у Північному святилищі матеріалізувалися Запечатаний ефірний релікварій та Бос світу! Усі вцілілі звірі тепер полюють на ваш загін.</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>Два боси пробудилися: {0}!</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>Знищено 85% мутованих істот світу «{0}» — у Північному святилищі матеріалізувалися ДВА Запечатані ефірні релікварії та ДВА Боси світу! Здолайте ОБОХ, щоб вибратися.</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>Евакуацію з розлому завершено! Навколо Брами ефірного розлому викинуто {0} стопок предметів і {1} тіл(о)/туш.</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>Ніхто не увійшов: згорнеться за {0} год (створить ще одну хвилю прориву, без повернення)</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>Ефірний розлом згорнувся: {0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>Протягом 2 днів ніхто не увійшов у розлом «{0}». Він раптово згорнувся без повернення ефіру, викинувши до {1} мутованих істот просто біля порталу!</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>Неможливо згорнути, доки всередині світу залишаються сплячі станції големів ({0}). Спочатку розбудіть і виведіть їх.</TM_AR_GolemStationInside>
+</LanguageData>

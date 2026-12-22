@@ -46,14 +46,16 @@ namespace TorannMagic.AetherRealms
 
         public static Pawn FindNearestColonist(Pawn caster, float maxRange, bool requireLos = false)
         {
-            var colonists = caster?.Map?.mapPawns?.FreeColonistsSpawned;
-            if (colonists == null || colonists.Count == 0) return null;
+            var targets = caster?.Map?.mapPawns?.SpawnedPawnsInFaction(Faction.OfPlayer);
+            if (targets == null || targets.Count == 0) return null;
             float bestDistSq = maxRange * maxRange;
             Pawn best = null;
-            for (int i = 0; i < colonists.Count; i++)
+            var ev = MapComponent_AetherRealmEvents.For(caster.Map);
+            for (int i = 0; i < targets.Count; i++)
             {
-                Pawn c = colonists[i];
+                Pawn c = targets[i];
                 if (c == null || c.Dead || c.Downed || !c.Spawned) continue;
+                if (ev != null && ev.IsPawnProtectedBySafeZone(c)) continue;
                 float dSq = c.Position.DistanceToSquared(caster.Position);
                 if (dSq > bestDistSq) continue;
                 if (requireLos && !HasLineOfSight(caster, c.Position)) continue;
@@ -65,16 +67,18 @@ namespace TorannMagic.AetherRealms
 
         public static Pawn FindFurthestColonistInRange(Pawn caster, float minRange, float maxRange, bool requireLos = true)
         {
-            var colonists = caster?.Map?.mapPawns?.FreeColonistsSpawned;
-            if (colonists == null || colonists.Count == 0) return null;
+            var targets = caster?.Map?.mapPawns?.SpawnedPawnsInFaction(Faction.OfPlayer);
+            if (targets == null || targets.Count == 0) return null;
             float minSq = minRange * minRange;
             float maxSq = maxRange * maxRange;
             float bestDistSq = -1f;
             Pawn best = null;
-            for (int i = 0; i < colonists.Count; i++)
+            var ev = MapComponent_AetherRealmEvents.For(caster.Map);
+            for (int i = 0; i < targets.Count; i++)
             {
-                Pawn c = colonists[i];
+                Pawn c = targets[i];
                 if (c == null || c.Dead || c.Downed || !c.Spawned) continue;
+                if (ev != null && ev.IsPawnProtectedBySafeZone(c)) continue;
                 float dSq = c.Position.DistanceToSquared(caster.Position);
                 if (dSq < minSq || dSq > maxSq || dSq <= bestDistSq) continue;
                 if (requireLos && !HasLineOfSight(caster, c.Position)) continue;
@@ -87,18 +91,32 @@ namespace TorannMagic.AetherRealms
         public static List<Pawn> FindColonistsInRadius(Map map, IntVec3 origin, float radius, Pawn losSource = null)
         {
             var result = new List<Pawn>();
-            var colonists = map?.mapPawns?.FreeColonistsSpawned;
-            if (colonists == null || colonists.Count == 0) return result;
+            var targets = map?.mapPawns?.SpawnedPawnsInFaction(Faction.OfPlayer);
+            if (targets == null || targets.Count == 0) return result;
             float rSq = radius * radius;
-            for (int i = 0; i < colonists.Count; i++)
+            var ev = MapComponent_AetherRealmEvents.For(map);
+            for (int i = 0; i < targets.Count; i++)
             {
-                Pawn c = colonists[i];
+                Pawn c = targets[i];
                 if (c == null || c.Dead || c.Downed || !c.Spawned) continue;
+                if (ev != null && ev.IsPawnProtectedBySafeZone(c)) continue;
                 if (c.Position.DistanceToSquared(origin) > rSq) continue;
                 if (losSource != null && !HasLineOfSight(losSource, c.Position)) continue;
                 result.Add(c);
             }
             return result;
+        }
+
+        public static void SuppressNeeds(Pawn pawn)
+        {
+            var list = pawn?.needs?.AllNeeds;
+            if (list == null) return;
+            for (int i = 0; i < list.Count; i++)
+            {
+                Need n = list[i];
+                if (n != null && n.MaxLevel > 0f)
+                    n.CurLevel = n.MaxLevel;
+            }
         }
 
         public static void ApplyHediff(Pawn target, string defName, float severity)

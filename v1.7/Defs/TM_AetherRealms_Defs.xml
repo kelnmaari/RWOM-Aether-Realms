@@ -66,6 +66,7 @@
     <thingClass>TorannMagic.AetherRealms.Building_AetherRiftGate</thingClass>
     <category>Building</category>
     <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
     <selectable>true</selectable>
     <useHitPoints>true</useHitPoints>
     <rotatable>false</rotatable>
@@ -106,19 +107,20 @@
     <portal>
       <pocketMapGenerator>TM_AR_RealmMapGenerator</pocketMapGenerator>
       <exitDef>TM_AR_RiftExit</exitDef>
-      <pocketMapSize>100</pocketMapSize>
-      <enteredLetterLabel>Aether Realm entered</enteredLetterLabel>
-      <enteredLetterText>{PAWN_labelShort} has stepped through the Aether Rift into a pocket dimension rich in magicyte and Atlas relics.</enteredLetterText>
-      <enteredLetterDef>NeutralEvent</enteredLetterDef>
+      <pocketMapSize>200</pocketMapSize>
     </portal>
+    <placeWorkers>
+      <li>TorannMagic.AetherRealms.PlaceWorker_SingleRiftGatePerMap</li>
+    </placeWorkers>
     <comps>
       <li Class="CompProperties_Glower">
         <glowRadius>10</glowRadius>
         <glowColor>(100,210,255,0)</glowColor>
       </li>
       <li Class="TorannMagic.AetherRealms.CompProperties_AetherRiftFeed">
-        <maxBufferUnits>60</maxBufferUnits>
-        <unitsToOpenRift>25</unitsToOpenRift>
+        <maxBufferUnits>2500</maxBufferUnits>
+        <unitsToOpenRift>2000</unitsToOpenRift>
+        <unitsPerCrystal>375</unitsPerCrystal>
       </li>
     </comps>
     <researchPrerequisites>
@@ -133,6 +135,7 @@
     <thingClass>TorannMagic.AetherRealms.Building_AetherRiftExit</thingClass>
     <category>Building</category>
     <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
     <selectable>true</selectable>
     <useHitPoints>false</useHitPoints>
     <rotatable>false</rotatable>
@@ -160,10 +163,11 @@
   <ThingDef>
     <defName>TM_AR_CrystalOutcrop</defName>
     <label>aether crystal outcrop</label>
-    <description>A natural cluster of luminous magicyte crystals formed by dense pocket-realm currents.</description>
-    <thingClass>Building</thingClass>
+    <description>A luminous cluster of magicyte crystals saturated with this Realm's aspect. Glows in a 5-cell radius and yields raw magicyte plus one aspect mana crystal when mined.</description>
+    <thingClass>TorannMagic.AetherRealms.Building_AetherCrystalOutcrop</thingClass>
     <category>Building</category>
     <drawerType>MapMeshOnly</drawerType>
+    <saveCompressible>false</saveCompressible>
     <selectable>true</selectable>
     <useHitPoints>true</useHitPoints>
     <altitudeLayer>Building</altitudeLayer>
@@ -179,10 +183,57 @@
       <Beauty>14</Beauty>
       <Flammability>0</Flammability>
     </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RawMagicyte</mineableThing>
+      <mineableYield>20</mineableYield>
+      <mineableYieldWasteable>false</mineableYieldWasteable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
     <comps>
       <li Class="CompProperties_Glower">
-        <glowRadius>4</glowRadius>
+        <glowRadius>5</glowRadius>
         <glowColor>(94,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 3b. Boss-Locked Aether Reliquary ==================== -->
+
+  <ThingDef>
+    <defName>TM_AR_Reliquary</defName>
+    <label>sealed aether reliquary</label>
+    <description>An arcane vault bound to the life force of this Realm's guardian boss. Shatters open once the boss is slain, spilling guaranteed Colony Atlas relics and rare treasures.</description>
+    <thingClass>TorannMagic.AetherRealms.Building_AetherReliquary</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Rare</tickerType>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <size>(2,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <graphicData>
+      <texPath>Buildings/AetherRealms/AetherCrystalOutcrop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.1,1.5)</drawSize>
+      <color>(255,214,110)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>22</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,212,96,0)</glowColor>
       </li>
     </comps>
   </ThingDef>
@@ -214,6 +265,9 @@
         <capMods>
           <li><capacity>Moving</capacity><offset>0.10</offset></li>
         </capMods>
+        <statOffsets>
+          <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+        </statOffsets>
       </li>
     </stages>
     <comps>
@@ -242,6 +296,7 @@
         </capMods>
         <statOffsets>
           <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+          <ComfyTemperatureMin>-200</ComfyTemperatureMin>
         </statOffsets>
       </li>
     </stages>
@@ -269,6 +324,9 @@
         <capMods>
           <li><capacity>Moving</capacity><offset>0.18</offset></li>
         </capMods>
+        <statOffsets>
+          <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+        </statOffsets>
       </li>
     </stages>
     <comps>
@@ -295,6 +353,7 @@
         <statOffsets>
           <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
           <ToxicResistance>1.0</ToxicResistance>
+          <ComfyTemperatureMin>-200</ComfyTemperatureMin>
         </statOffsets>
       </li>
     </stages>
@@ -325,6 +384,7 @@
         <statOffsets>
           <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
           <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+          <ComfyTemperatureMin>-200</ComfyTemperatureMin>
         </statOffsets>
       </li>
     </stages>

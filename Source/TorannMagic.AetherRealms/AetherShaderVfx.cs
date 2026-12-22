@@ -263,5 +263,72 @@ namespace TorannMagic.AetherRealms
                     break;
             }
         }
+
+        public static void SpawnPortalStabilizingPulse(Map map, int fluidSlot, Vector3 portalPos, float progress)
+        {
+            if (map == null || !UseGpu) return;
+            ResolvePalette(fluidSlot, out _, out Color primary, out Color glow);
+            float radius = Mathf.Lerp(2.1f, 3.8f, Mathf.Clamp01(progress));
+            TM_GpuSkillVfxDirector.SpawnPersistentZone(
+                map, portalPos, radius, 1.6f, TM_GpuZoneMode.DimensionalPortalVortex,
+                1.4f + progress * 1.2f, primary, glow, Mathf.Lerp(0.45f, 0.88f, progress), underPawns: true);
+        }
+
+        public static void SpawnTeleportTelegraph(Map map, int fluidSlot, Vector3 destPos)
+        {
+            if (map == null) return;
+            ResolvePalette(fluidSlot, out TM_VisualSchool school, out Color primary, out Color glow);
+            if (UseGpu)
+            {
+                TM_GpuSkillVfxDirector.SpawnPersistentZone(
+                    map, destPos, 1.25f, 0.60f, TM_GpuZoneMode.DimensionalPortalVortex,
+                    2.2f, primary, glow, 0.62f, underPawns: true);
+                TM_GpuSkillVfxDirector.SpawnPlume(
+                    map, destPos, 1.15f, 0.50f, school, primary, glow, 0.65f,
+                    false, TM_GpuImpactMode.DimensionalRift, 0f, 4f, -0.9f);
+            }
+            if (destPos.ToIntVec3().InBounds(map))
+            {
+                FleckMaker.ThrowDustPuffThick(destPos, map, 0.9f, primary);
+            }
+        }
+
+        public static void SpawnTeleportArrivalBurst(Map map, int fluidSlot, Vector3 portalPos, Vector3 destPos)
+        {
+            if (map == null) return;
+            ResolvePalette(fluidSlot, out TM_VisualSchool school, out Color primary, out Color glow);
+            if (UseGpu)
+            {
+                TM_GpuSkillVfxDirector.SpawnBeam(map, portalPos, destPos, 0.28f, 0.26f, school, 1, primary, glow, soulTether: true);
+                TM_GpuSkillVfxDirector.SpawnPlume(
+                    map, destPos, 1.45f, 0.78f, school, primary, glow, 0.78f,
+                    false, TM_GpuImpactMode.DimensionalRift, 0f, 4f, 1.1f);
+                TM_GpuSkillVfxDirector.SpawnPlume(
+                    map, destPos, 1.75f, 0.72f, school, primary, glow, 0.65f,
+                    false, TM_GpuImpactMode.TemporalSonicRipple, 0f, 8f, 1.0f);
+            }
+            if (destPos.ToIntVec3().InBounds(map))
+            {
+                FleckMaker.ThrowLightningGlow(destPos, map, 1.05f);
+                FleckMaker.ThrowMicroSparks(destPos, map);
+                FleckMaker.ThrowDustPuffThick(destPos, map, 1.2f, primary);
+            }
+        }
+
+        public static void SpawnReliquaryUnlockBurst(Map map, int fluidSlot, Vector3 pos)
+        {
+            if (map == null) return;
+            ResolvePalette(fluidSlot, out TM_VisualSchool school, out Color primary, out Color glow);
+            if (UseGpu)
+            {
+                TM_GpuSkillVfxDirector.SpawnPlume(map, pos, 3.6f, 1.4f, school, new Color(1f, 0.82f, 0.32f), glow, 1.15f, true, TM_GpuImpactMode.RadiantLotusBloom, 0f, 8f, 1.2f);
+                TM_GpuSkillVfxDirector.SpawnPlume(map, pos, 4.0f, 1.1f, school, primary, glow, 1.0f, false, TM_GpuImpactMode.TemporalSonicRipple, 0f, 10f, 1.0f);
+            }
+            if (pos.ToIntVec3().InBounds(map))
+            {
+                FleckMaker.ThrowLightningGlow(pos, map, 2.4f);
+                FleckMaker.ThrowDustPuffThick(pos, map, 1.8f, new Color(1f, 0.86f, 0.42f));
+            }
+        }
     }
 }

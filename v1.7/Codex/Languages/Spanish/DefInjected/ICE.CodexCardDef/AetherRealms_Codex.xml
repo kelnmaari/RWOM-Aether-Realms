@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AR_Codex_Overview.label>Expediciones a Fisuras de Éter</TM_AR_Codex_Overview.label>
+  <TM_AR_Codex_Overview.text>Abre expediciones a dimensiones de bolsillo de 200×200 alimentadas por tuberías de éter presurizado de RWoM o cristales de maná de aspecto.</TM_AR_Codex_Overview.text>
+  <TM_AR_Codex_Overview.steps.0.label>2,000 Éter (+375/cristal)</TM_AR_Codex_Overview.steps.0.label>
+  <TM_AR_Codex_Overview.steps.0.arrow>ritual 24 h</TM_AR_Codex_Overview.steps.0.arrow>
+  <TM_AR_Codex_Overview.steps.1.label>Oleada de irrupción (sin jefe)</TM_AR_Codex_Overview.steps.1.label>
+  <TM_AR_Codex_Overview.steps.1.arrow>despejar 85%</TM_AR_Codex_Overview.steps.1.arrow>
+  <TM_AR_Codex_Overview.steps.2.label>Jefe y Relicario</TM_AR_Codex_Overview.steps.2.label>
+  <TM_AR_Codex_Overview.steps.2.arrow>salir</TM_AR_Codex_Overview.steps.2.arrow>
+  <TM_AR_Codex_Overview.points.0.text>Máx. 1 portal por mapa superficial (prohibido en órbita). Cancelar el ritual de 24 h reembolsa el 50% (+1,000 éter); las fisuras sin incursión colapsan a los 2 días con 0% de reembolso y una oleada extra.</TM_AR_Codex_Overview.points.0.text>
+  <TM_AR_Codex_Overview.points.1.text>Las oleadas escalan con puntos de asalto vanilla × multiplicador de Ajustes del Mod (0.5x–5.0x), aparecen 15–30 casillas tras muros (nunca en lava), no ven a través de muros, persiguen peones vistos derribando puertas y atacan el Corazón de la Colonia si no ven objetivos.</TM_AR_Codex_Overview.points.1.text>
+  <TM_AR_Codex_Overview.points.2.text>Zona segura (5 casillas en la salida): los colonos llegan reclutados y protegidos. Salir rompe la protección hasta que TODOS regresen y aguanten 30 minutos sin daño. Salir, colapsar y desmantelar están bloqueados hasta que caigan TODOS los jefes.</TM_AR_Codex_Overview.points.2.text>
+  <TM_AR_Codex_Overview.points.3.text>Todos los mutantes y jefes tienen las necesidades desactivadas e inmunidad al frío (−200 °C). Al salir o colapsar, TODOS los objetos y cadáveres (incl. colonos caídos) se expulsan junto al portal de casa — los monstruos vivos nunca se transfieren.</TM_AR_Codex_Overview.points.3.text>
+  <TM_AR_Codex_Overview.tip>Las Fisuras Gemelas Potenciadas (5% de probabilidad al abrir) despiertan 2 jefes y 2 Relicarios Sellados — AMBOS jefes deben caer para desbloquear la salida.</TM_AR_Codex_Overview.tip>
+
+  <TM_AR_Codex_LootTable.label>Tabla de botín y tasas de aparición</TM_AR_Codex_LootTable.label>
+  <TM_AR_Codex_LootTable.text>Recompensas garantizadas exactas, trofeos de jefes, probabilidades de libros de hechizos del relicario y rendimientos mineros en los cinco Reinos de Éter.</TM_AR_Codex_LootTable.text>
+  <TM_AR_Codex_LootTable.table.caption>Botín por reino (Relicario y Jefe)</TM_AR_Codex_LootTable.table.caption>
+  <TM_AR_Codex_LootTable.table.header.0>Reino (Aspecto)</TM_AR_Codex_LootTable.table.header.0>
+  <TM_AR_Codex_LootTable.table.header.1>Relicario (100%)</TM_AR_Codex_LootTable.table.header.1>
+  <TM_AR_Codex_LootTable.table.header.2>Libro raro (45%)</TM_AR_Codex_LootTable.table.header.2>
+  <TM_AR_Codex_LootTable.table.header.3>Botín de jefe (100%)</TM_AR_Codex_LootTable.table.header.3>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.0.text>Santuario Azur (Puro)</TM_AR_Codex_LootTable.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.1.text>Fragmento de Axioma, Notas de Des., 25× Jade</TM_AR_Codex_LootTable.table.rows.0.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.2.text>15% c/u: Arcanista, Cronomante, Encantador</TM_AR_Codex_LootTable.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.3.text>Gorehulk — 3× Cristal Puro, Fragmento de Axioma</TM_AR_Codex_LootTable.table.rows.0.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.0.text>Arboleda Verdosa (Ánima)</TM_AR_Codex_LootTable.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.1.text>Sello del Conocimiento, Códice Etéreo, 15× Med. herbal</TM_AR_Codex_LootTable.table.rows.1.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.2.text>15% c/u: Druida, Chamanismo, Sacerdote</TM_AR_Codex_LootTable.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.3.text>Bulbfreak — 3× Cristal de Ánima, Sello del Conoc.</TM_AR_Codex_LootTable.table.rows.1.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.0.text>Fragmento de Tempestad (Salvaje)</TM_AR_Codex_LootTable.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.1.text>Fragmento de Axioma, Frag. de Núcleo, 30× Plastiacero</TM_AR_Codex_LootTable.table.rows.2.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.2.text>15% c/u: Nacido de la Tormenta, Caos, Fuego Interior</TM_AR_Codex_LootTable.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.3.text>Chimera — 4× Cristal Salvaje, Fragmento de Núcleo</TM_AR_Codex_LootTable.table.rows.2.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.0.text>Relicario de Ceniza (Necrótico)</TM_AR_Codex_LootTable.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.1.text>Sello del Conocimiento, Notas de Des., 35× Oro</TM_AR_Codex_LootTable.table.rows.3.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.2.text>15% c/u: Nigromante, Hemomancia, Demonología</TM_AR_Codex_LootTable.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.3.text>Dreadmeld — 4× Cristal Necrótico, Sello del Conoc.</TM_AR_Codex_LootTable.table.rows.3.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.0.text>Pliegue Abisal (Vacío)</TM_AR_Codex_LootTable.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.1.text>Frag. de Núcleo, Sello del Conoc., Códice Etéreo, 35× Uranio</TM_AR_Codex_LootTable.table.rows.4.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.2.text>11.25% c/u: Cronomante, Caos, Demonología, Invocador</TM_AR_Codex_LootTable.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.3.text>Devourer — 5× Cristal del Vacío, Fragmento de Núcleo</TM_AR_Codex_LootTable.table.rows.4.cells.3.text>
+  <TM_AR_Codex_LootTable.tabs.0.label>Todas las fuentes y %</TM_AR_Codex_LootTable.tabs.0.label>
+  <TM_AR_Codex_LootTable.tabs.0.table.caption>Tasas de botín y eventos compartidos</TM_AR_Codex_LootTable.tabs.0.table.caption>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.0>Fuente / Evento</TM_AR_Codex_LootTable.tabs.0.table.header.0>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.1>Prob.</TM_AR_Codex_LootTable.tabs.0.table.header.1>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.2>Resultado / Rendimiento</TM_AR_Codex_LootTable.tabs.0.table.header.2>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>Fisura Gemela Potenciada (al abrir)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>2 jefes + 2 Relicarios Sellados (doble botín de jefe y cámara)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>Libro de hechizos extra del relicario</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>1 tomo BookOf* temático aleatorio por relicario</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>Afloramiento de cristal brillante</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>20× Magicita cruda + 1× Cristal de maná de aspecto (brillo 5 cas.)</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>Veta de mineral de magicita</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>15–100× Magicita cruda (100%) + Gema de encantamiento (1%)</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>Evento Brote cristalino inestable</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>2–4× Cristales de maná de aspecto generados en el reino</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>Evento Oleada de éter</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>+25% densidad ambiental y +12% impureza de aspecto</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>Cancelar estabilización de 24 h</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>Reembolsa +1,000 de éter al búfer del portal</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>Colapso sin incursión (2 días)</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>Sin reembolso + oleada extra de irrupción junto al portal</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>
+  <TM_AR_Codex_LootTable.tip>Sin el DLC Anomaly, los reinos sustituyen automáticamente a los jefes por bestias mutadas alfa manteniendo tablas de botín idénticas.</TM_AR_Codex_LootTable.tip>
+</LanguageData>

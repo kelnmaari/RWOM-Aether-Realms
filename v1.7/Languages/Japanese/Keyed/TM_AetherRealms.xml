@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>行き先: {0} | 流体: {1} ({2}/{3}, 開放: {4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>裂け目を安定化中: 残り {0} 時間（無防備にしないでください！）</TM_AR_StabilizingInspect>
+  <TM_AR_OpenRiftBtn>エーテルの裂け目を開く</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>{0} エーテルを消費して、{1} を開く24時間の安定化儀式を開始します。ポータルが開くと現地の生物が突破して出現します！</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>中止（50% 返還）</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>安定化儀式を中断し、{0} エーテルをポータルバッファに回収します。</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>開放儀式を中断しますか？50%（{0} エーテル）のみがポータルバッファに返還されます。</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>マナ結晶を装填</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>マップ上の対応属性のマナ結晶を消費して +{0} エーテルを追加します（製作コスト 500 より 25% 少なくなります）。</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>{0} を装填しました（+{1} エーテル）。ゲート充填量: {2}/{3}。</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>ゲートには {0} が入っています。{1} を装填する前に排出してください。</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>属性不一致</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>ポータルバッファはすでに満タンです。</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>マップ上に一致するマナ結晶が見つかりません。</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>バッファを排出</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>貯蔵されている {0} エーテルを排出し、別の属性流体を供給できるようにします。</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>貯蔵されている {0} の {1} を排出しますか？この流体は永久に失われます。</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>リフトゲートから {0} エーテルを排出しました。</TM_AR_DrainedMsg>
+  <TM_AR_CollapseRiftBtn>裂け目を閉じる</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>現在のポケット次元を安全に閉じます（ボスの撃破および全入植者・動物の帰還が必要）。2日間のクールダウンに入ります。</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>コロニーへ帰還</TM_AR_ExitLabel>
+  <TM_AR_Disabled>エーテル流システムが無効です。</TM_AR_Disabled>
+  <TM_AR_AlreadyOpen>エーテルの裂け目はすでに開いています。</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>このリフトゲートはすでに安定化中です。</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>安定化儀式は進行していません。</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>崩壊後の安定化待機中（残り {0} 日）。</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>{1} エーテルが必要です（{0}/{1}）。エーテル導管を接続するかマナ結晶を装填してください。</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>先に「エーテルの裂け目を開く」をクリックしてください（{0}/{1}）。開放には24時間かかります。</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>ポータルを安定化中です（残り {0} 時間）。</TM_AR_StabilizingEnterBlocked>
+  <TM_AR_NoOpenRift>閉じられる開いた裂け目がありません。</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>次元内に {0} 体のポーンが残っているため閉じられません。</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>生存している領域ボスによって封鎖中 — 先に撃破してください！</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>領域ボスがまだ生きています！撃破して帰還ポータルの封印を解いてください。</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>帰還不能点</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>警告：{0} の守護ボスを倒すまで、ポータルからの退出・閉鎖・解体は一切できません。\n\nそれでも遠征隊を送り込みますか？</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>{0} へのエーテルの裂け目を安定化中。ポータルは24時間後に開きます！</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>{0} へのエーテルの裂け目が 50% 安定化しました（残り 12 時間）。</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>警告：{0} へのエーテルの裂け目が約1時間後に引き裂かれます！突破してくる生物に備えてください！</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>安定化を中止しました。ゲートバッファに {0} エーテルを返還しました。</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>エーテル裂け目突破: {0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>{0} へのエーテルの裂け目が引き裂かれました！この次元に棲む最大 {1} 体の変異生物がポータルの脇へ転移してきます！\n\n掃討後は内部へ遠征隊を送れますが、領域ボスを倒すまで戻ることはできない点にご注意ください。</TM_AR_BreachLetterText>
+  <TM_AR_RiftOpenedMsg>エーテルの裂け目が安定化しました — 行き先: {0}。</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>エーテルの裂け目を閉じました。アーチは2日間安定化待機に入ります。</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>領域ボス</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>{1} の守護者 {0} を討伐しました！聖骨箱と帰還ポータルの封印が解かれました。</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>生存している領域ボスによって封印されています。撃破して封印を解いてください。</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>開封済み。</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>{0} の封印された聖骨箱が砕け開き、アトラスの遺物と財宝が姿を現しました！</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>ボス: {0} | 聖骨箱: {1} | マジサイト鉱脈: {2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>生存（封鎖中）</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>撃破済み</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>封印中</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>開封済み</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort} は蒼穹の聖域のスレート広場に降り立った。前方には結晶の怪異が守る城壁付き聖堂へと続く石畳の道が伸びている。それを倒すまで帰還門は封じられている。</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort} は翠緑の林の緑霧へと足を踏み入れた。大理石の柱と野生の樹冠が草木に覆われた聖堂への道を囲んでいる。守護者を倒して出口と聖骨箱の封印を解こう。</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort} は紫電が走る空の下、嵐の欠片へと入った。遠くで稲妻が走り、マジサイト鉱脈が密集した花崗岩の荒野を照らす。守護者を倒すまで退路はない。</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort} は灰塵の聖骨箱へと渡った。くすんだ翠の瘴気が崩れたスレート壁にまとわりつき、毒を帯びた獣が灰の中を徘徊している。守護者が倒れるまで帰還ポータルは閉ざされたままだ。</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort} は深紅と薔薇色の薄明に沈む深淵の褶曲へ降り立った。豊富なウランとアトラスの遺物がデバウラーの黒曜石の壁の奥で待っている——倒すか、永遠に閉じ込められるかだ。</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>不安定結晶の開花</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>{0} 内部で突発的な共鳴急増が起き、属性マナ結晶の新たな群生が結晶化しました！</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>{0} 全域にエーテルの奔流が押し寄せ、環境気流が強まっています。</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>裂け目の残響！{0} 内に追加の変異体が具現しました — 戦利品を回収して撤退してください！</TM_AR_EvtEchoMsg>
+
+  <TM_AR_Skill_PrismaticVolley>プリズム斉射</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>エーテル障壁</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>胞子開花</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>樹林共生</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>チェインサージ</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>テンペスト突撃</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>瘴気波</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>腐肉収穫</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>歪曲パルス</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>ヴォイドブリンク</TM_AR_Skill_VoidBlink>
+
+  <TM_AR_Realm_Pure>蒼穹の聖域</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>純粋マナ領域: 均衡の取れたマジサイト鉱脈、浅く輝く池。ゴアハルクの奥に古代公理の断片と発展の手記が封印されています。</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>翠緑の林</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>アニマの恩寵領域: 緑豊かな大理石の林と野生の木々。バルブフリークの奥に知識の印章とエーテル聖典が封印されています。</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>嵐の欠片</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>野生エーテル領域: 高密度のマジサイト鉱脈と環境落雷。キメラの奥に古代公理の断片とコアの欠片が封印されています。</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>灰塵の聖骨箱</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>死霊瘴気領域: 毒性のスレート遺跡、金の秘蔵。ドレッドメルドの奥に知識の印章と発展の手記が封印されています。</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>深淵の褶曲</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>虚空霞領域: 最高の危険と報酬 — デバウラーの奥に虚空結晶・ウラン・コアの欠片・知識の印章・エーテル聖典が封印されています。</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>1つのマップに設置できるエーテルの裂け目ゲートは1基のみです。</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>軌道上ではエーテルの裂け目ゲートを建設・開放できません。</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>強化双子裂け目</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>アノマリー急増！{0} への強化双子裂け目を安定化中（ボス2体・聖骨箱2基）— 24時間後に開放！</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>警告：強化双子裂け目を検知！2体の領域ボスが2基の封印された聖骨箱を守護しています — 出口を開くには両方のボスを倒す必要があります。</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>{0} が倒れました！{1} 内にはまだ {2} 体の領域ボスが生存しています — 聖骨箱と出口は依然として封印中です。</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>{0} 体生存（封鎖中）</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>安全地帯（5セル）: 有効</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>安全地帯（5セル）: 崩壊（全入植者を戻し無傷で30分維持して復旧）</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>安全地帯（5セル）: 再充電中（{0}% — ダメージを受けず維持）</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>安全地帯が崩壊しました！全入植者を帰還ポータルから5セル以内に戻し、30分間ダメージを受けずに維持して保護を復旧してください。</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>ポータル安全地帯が復旧しました！5セルの聖域リングから敵が押し返されます。</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>生物脅威倍率: {0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>ポータル突破ウェーブおよびエーテル領域内の変異野生生物・守護者のスケーリングに使われるバニラ襲撃脅威ポイントに乗算します（0.5x – 5.0x）。</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>初期値にリセット (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>領域ボスを覚醒させ出口を開くには、あと {0} 体の生物を討伐してください。</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>休眠中（{0}/{1} 掃討済み）</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>非表示</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>領域ボス覚醒: {0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>{0} の変異生物が 85% 討伐され、北の聖域内に封印されたエーテル聖骨箱と領域ボスが具現化しました！残存する獣はすべて部隊の狩猟に移ります。</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>双子ボス覚醒: {0}！</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>{0} の変異生物が 85% 討伐され、北の聖域内に2基の封印されたエーテル聖骨箱と2体の領域ボスが具現化しました！脱出するには両方を撃破してください。</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>裂け目回収完了！エーテルの裂け目ゲート周辺に {0} スタックのアイテムと {1} 体の遺体を回収しました。</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>未侵入: {0} 時間後に崩壊（追加の突破ウェーブが発生・返還なし）</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>エーテル裂け目崩壊: {0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>2日間誰も {0} の裂け目に侵入しませんでした。エーテルの返還なしに激しく崩壊し、ポータルの脇へ最大 {1} 体の変異生物を放出しました！</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>次元内に休眠中のゴーレム作業台が {0} 基残っているため閉じられません。先に起動して回収してください。</TM_AR_GolemStationInside>
+</LanguageData>

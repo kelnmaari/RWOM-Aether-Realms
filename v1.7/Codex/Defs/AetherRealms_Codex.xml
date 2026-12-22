@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ICE.CodexFolderDef>
+    <defName>TM_AR_Codex_Folder</defName>
+    <label>Aether Realms</label>
+    <glyph>Planet</glyph>
+    <order>10</order>
+  </ICE.CodexFolderDef>
+
+  <ICE.CodexCardDef>
+    <defName>TM_AR_Codex_Overview</defName>
+    <label>Aether Rift Expeditions</label>
+    <folder>TM_AR_Codex_Folder</folder>
+    <order>10</order>
+    <icon>TM_AR_RiftGate</icon>
+    <about>
+      <li>TM_AR_RiftExit</li>
+      <li>TM_AR_CrystalOutcrop</li>
+      <li>TM_AR_Reliquary</li>
+    </about>
+    <text>Open 200×200 pocket-dimension expeditions powered by pressurized RWoM Aether pipes or aspect Mana Crystals.</text>
+    <steps>
+      <li>
+        <things><li><thing>TM_ManaCrystal_Pure</thing><count>6</count></li></things>
+        <label>2,000 Aether (+375/crystal)</label>
+        <arrow>24h ritual</arrow>
+        <at>TM_AR_RiftGate</at>
+      </li>
+      <li>
+        <things><li>TM_AR_RiftGate</li></things>
+        <label>Breach wave (no boss)</label>
+        <arrow>clear 85%</arrow>
+      </li>
+      <li>
+        <things><li>TM_AR_Reliquary</li></things>
+        <label>Boss &amp; Reliquary</label>
+        <arrow>exit</arrow>
+        <at>TM_AR_RiftExit</at>
+      </li>
+    </steps>
+    <points>
+      <li><glyph>Attention</glyph><text>Max 1 gate per surface map (banned in orbit). Canceling the 24h ritual refunds 50% (+1,000 Aether); unentered rifts collapse after 2 days with 0% refund and an extra breach wave.</text></li>
+      <li><glyph>Swords</glyph><text>Breach waves scale with vanilla raid points × Mod Settings multiplier (0.5x–5.0x), spawn 15–30 cells past walls (never on lava), cannot see through walls, chase seen pawns bashing doors, and target the Colony Heart when unseen.</text></li>
+      <li><glyph>Lock</glyph><text>Safe Zone (5 cells around exit): colonists arrive drafted and protected. Leaving breaks it until ALL return and hold 30 minutes undamaged. Exiting, collapsing, and deconstructing are locked until ALL bosses fall.</text></li>
+      <li><glyph>Check</glyph><text>All realm mutants and bosses have needs disabled and cold immunity (−200 °C). On exit or collapse, ALL items and corpses (incl. fallen colonists) auto-eject at home — living monsters never transfer.</text></li>
+    </points>
+    <tip>Enhanced Twin Rifts (5% chance on opening) awaken 2 bosses and 2 Sealed Reliquaries — BOTH bosses must fall to unlock the exit.</tip>
+    <research>
+      <li>TM_AetherEngineering</li>
+    </research>
+    <seeAlso>
+      <li>TM_AR_Codex_LootTable</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>TM_AR_Codex_LootTable</defName>
+    <label>Realm Loot Table &amp; Drop Rates</label>
+    <folder>TM_AR_Codex_Folder</folder>
+    <order>20</order>
+    <glyph>Chest</glyph>
+    <text>Exact guaranteed drops, boss trophies, reliquary spell book odds, and mining yields across all five Aether Realms.</text>
+    <table>
+      <caption>Per-Realm Drops (Reliquary &amp; Boss)</caption>
+      <sortable>true</sortable>
+      <header>
+        <li>Realm (Aspect)</li>
+        <li>Reliquary (100%)</li>
+        <li>Rare Spell Book (45%)</li>
+        <li>Boss Drop (100%)</li>
+      </header>
+      <rows>
+        <li>
+          <li><thing>TM_ManaCrystal_Pure</thing><text>Azure Sanctuary (Pure)</text></li>
+          <li>Axiom Fragment, Dev Notes, 25× Jade</li>
+          <li>15% each: Arcanist, Chronomancer, Enchanter</li>
+          <li>Gorehulk — 3× Pure Crystal, Axiom Fragment</li>
+        </li>
+        <li>
+          <li><thing>TM_ManaCrystal_Anima</thing><text>Verdant Grove (Anima)</text></li>
+          <li>Knowledge Seal, Aether Codex, 15× Herbal Med</li>
+          <li>15% each: Druid, Shamanism, Priest</li>
+          <li>Bulbfreak — 3× Anima Crystal, Knowledge Seal</li>
+        </li>
+        <li>
+          <li><thing>TM_ManaCrystal_Wild</thing><text>Tempest Shard (Wild)</text></li>
+          <li>Axiom Fragment, Core Shard, 30× Plasteel</li>
+          <li>15% each: Storm Born, Chaos, Inner Fire</li>
+          <li>Chimera — 4× Wild Crystal, Core Shard</li>
+        </li>
+        <li>
+          <li><thing>TM_ManaCrystal_Necrotic</thing><text>Ashen Reliquary (Necrotic)</text></li>
+          <li>Knowledge Seal, Dev Notes, 35× Gold</li>
+          <li>15% each: Necromancer, Hemomancy, Demons</li>
+          <li>Dreadmeld — 4× Necrotic Crystal, Knowledge Seal</li>
+        </li>
+        <li>
+          <li><thing>TM_ManaCrystal_Void</thing><text>Abyssal Fold (Void)</text></li>
+          <li>Core Shard, Knowledge Seal, Aether Codex, 35× Uranium</li>
+          <li>11.25% each: Chronomancer, Chaos, Demons, Summoner</li>
+          <li>Devourer — 5× Void Crystal, Core Shard</li>
+        </li>
+      </rows>
+    </table>
+    <tabs>
+      <li>
+        <label>All Drop Sources &amp; %</label>
+        <table>
+          <caption>Shared Drop Rates &amp; Events</caption>
+          <sortable>true</sortable>
+          <header>
+            <li>Source / Event</li>
+            <li>Chance</li>
+            <li>Result / Yield</li>
+          </header>
+          <rows>
+            <li><li>Enhanced Twin Rift (on open)</li><li>5%</li><li>2 bosses + 2 Sealed Reliquaries (double boss &amp; vault loot)</li></li>
+            <li><li>Reliquary bonus spell book</li><li>45%</li><li>1 random thematic BookOf* per reliquary</li></li>
+            <li><li><thing>TM_AR_CrystalOutcrop</thing><text>Glowing Crystal Outcrop</text></li><li>100%</li><li>20× Raw Magicyte + 1× aspect Mana Crystal (5-cell glow)</li></li>
+            <li><li><thing>TM_MineableMagicyte</thing><text>Magicyte Ore Vein</text></li><li>100% / 1%</li><li>15–100× Raw Magicyte (100%) + Enchantment Gem (1%)</li></li>
+            <li><li>Unstable Crystal Bloom event</li><li>50%</li><li>2–4× aspect Mana Crystals spawned in the realm</li></li>
+            <li><li>Aether Surge event</li><li>50%</li><li>+25% ambient density &amp; +12% aspect impurity</li></li>
+            <li><li>Cancel 24h stabilization</li><li>50%</li><li>Refunds +1,000 Aether to gate buffer</li></li>
+            <li><li>Unentered collapse (2 days)</li><li>0%</li><li>No refund + extra breach wave beside gate</li></li>
+          </rows>
+        </table>
+      </li>
+    </tabs>
+    <tip>Without Anomaly DLC, realms automatically substitute alpha mutated beasts as bosses while keeping identical loot tables.</tip>
+    <seeAlso>
+      <li>TM_AR_Codex_Overview</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+</Defs>

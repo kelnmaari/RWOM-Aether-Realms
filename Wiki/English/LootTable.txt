@@ -1,0 +1,34 @@
+ID: rwom_ar_loot
+Title: Aether Realms Loot Table & Drop Rates
+Description: Guaranteed Reliquary rewards, rare spell book odds (45%), Boss drops, Twin Rifts (5%), and mining yields.
+
+ENDTAGS
+
+#Per-Realm Reliquary (100%), Rare Spell Books (45%), and Boss Drops (100%):#
+
+#Azure Sanctuary (Pure) — Reliquary 100%: Axiom Fragment, Dev Notes, 25x Jade. Books 45% (15% each): Arcanist, Chronomancer, Enchanter. Boss Gorehulk 100%: 3x Pure Crystal, Axiom Fragment.#
+
+#Verdant Grove (Anima) — Reliquary 100%: Knowledge Seal, Aether Codex, 15x Herbal Med. Books 45% (15% each): Druid, Shamanism, Priest. Boss Bulbfreak 100%: 3x Anima Crystal, Knowledge Seal.#
+
+#Tempest Shard (Wild) — Reliquary 100%: Axiom Fragment, Core Shard, 30x Plasteel. Books 45% (15% each): Storm Born, Chaos, Inner Fire. Boss Chimera 100%: 4x Wild Crystal, Core Shard.#
+
+#Ashen Reliquary (Necrotic) — Reliquary 100%: Knowledge Seal, Dev Notes, 35x Gold. Books 45% (15% each): Necromancer, Hemomancy, Demons. Boss Dreadmeld 100%: 4x Necrotic Crystal, Knowledge Seal.#
+
+#Abyssal Fold (Void) — Reliquary 100%: Core Shard, Knowledge Seal, Aether Codex, 35x Uranium. Books 45% (11.25% each): Chronomancer, Chaos, Demons, Summoner. Boss Devourer 100%: 5x Void Crystal, Core Shard.#
+
+#All Shared Chances:#
+#Enhanced Twin Rift (on open): 5% — 2 bosses + 2 Sealed Reliquaries (double boss & vault loot).#
+#Glowing Crystal Outcrop (mined): 100% — 20x Raw Magicyte + 1x matching aspect Mana Crystal (5-cell glow).#
+#Magicyte Ore vein (mined): 100% 15-100x Raw Magicyte + 1% Enchantment Gem.#
+#Dynamic Realm Event: 50% Unstable Crystal Bloom (2-4x aspect crystals) / 50% Aether Surge (+25% density, +12% impurity).#
+#Cancel 24h stabilization: 50% refund (+1,000 Aether). Unentered collapse (2 days): 0% refund + extra breach wave.#
+
+@TM_AR_Reliquary@
+@TM_AR_CrystalOutcrop@
+@TM_AtlasAxiomFragment@
+@TM_AtlasKnowledgeSeal@
+@TM_AtlasCoreShard@
+@TM_AetherCodex@
+@TM_DevelopmentNotes@
+
+~rwom_ar_overview~

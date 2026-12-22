@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AR_Inspect>Destino: {0} | Fluido: {1} ({2}/{3}, abrir: {4})</TM_AR_Inspect>
+  <TM_AR_StabilizingInspect>Estabilizando fisura: {0} h restantes (¡no la dejes sin defensa!)</TM_AR_StabilizingInspect>
+  <TM_AR_OpenRiftBtn>Abrir fisura de éter</TM_AR_OpenRiftBtn>
+  <TM_AR_OpenRiftDesc>Gasta {0} de éter para iniciar un ritual de estabilización de 24 horas que abre {1}. ¡Criaturas nativas irrumpirán por el portal al abrirse!</TM_AR_OpenRiftDesc>
+  <TM_AR_CancelStabilizeBtn>Cancelar (reembolso 50%)</TM_AR_CancelStabilizeBtn>
+  <TM_AR_CancelStabilizeDesc>Aborta el ritual de estabilización y recupera {0} de éter en el búfer del portal.</TM_AR_CancelStabilizeDesc>
+  <TM_AR_CancelStabilizeConfirm>¿Abortar el ritual de apertura? Solo se reembolsará el 50% ({0} de éter) al búfer del portal.</TM_AR_CancelStabilizeConfirm>
+  <TM_AR_LoadCrystalBtn>Cargar cristal de maná</TM_AR_LoadCrystalBtn>
+  <TM_AR_LoadCrystalDesc>Consume un cristal de maná de aspecto de tu mapa para añadir +{0} de éter (25% menos que su costo de creación de 500).</TM_AR_LoadCrystalDesc>
+  <TM_AR_CrystalLoadedMsg>Cargado {0} (+{1} de éter). Carga del portal: {2}/{3}.</TM_AR_CrystalLoadedMsg>
+  <TM_AR_CrystalMismatch>El portal contiene {0}. Vacíalo antes de cargar {1}.</TM_AR_CrystalMismatch>
+  <TM_AR_CrystalLockedShort>aspecto incorrecto</TM_AR_CrystalLockedShort>
+  <TM_AR_BufferFull>El búfer del portal ya está lleno.</TM_AR_BufferFull>
+  <TM_AR_NoCrystals>No se encontraron cristales de maná compatibles en el mapa.</TM_AR_NoCrystals>
+  <TM_AR_DrainBtn>Vaciar búfer</TM_AR_DrainBtn>
+  <TM_AR_DrainDesc>Purga {0} de éter almacenado para poder alimentar otro aspecto de fluido.</TM_AR_DrainDesc>
+  <TM_AR_DrainConfirm>¿Purgar {0} de {1} almacenado? Este fluido se perderá permanentemente.</TM_AR_DrainConfirm>
+  <TM_AR_DrainedMsg>Se purgaron {0} de éter del portal de fisura.</TM_AR_DrainedMsg>
+  <TM_AR_CollapseRiftBtn>Colapsar fisura</TM_AR_CollapseRiftBtn>
+  <TM_AR_CollapseRiftDesc>Cierra de forma segura la dimensión de bolsillo actual (requiere derrotar al jefe y que hayan regresado todos los colonos y animales). Inicia un enfriamiento de 2 días.</TM_AR_CollapseRiftDesc>
+  <TM_AR_ExitLabel>Volver a la colonia</TM_AR_ExitLabel>
+  <TM_AR_Disabled>El sistema Flujo de éter está desactivado.</TM_AR_Disabled>
+  <TM_AR_AlreadyOpen>Ya hay una fisura de éter abierta.</TM_AR_AlreadyOpen>
+  <TM_AR_AlreadyStabilizing>Este portal de fisura ya se está estabilizando.</TM_AR_AlreadyStabilizing>
+  <TM_AR_NotStabilizing>No hay ningún ritual de estabilización en curso.</TM_AR_NotStabilizing>
+  <TM_AR_OnCooldown>Fisura estabilizándose tras el colapso ({0} días restantes).</TM_AR_OnCooldown>
+  <TM_AR_NeedCharge>Requiere {1} de éter ({0}/{1}). Conecta tuberías de éter o carga cristales de maná.</TM_AR_NeedCharge>
+  <TM_AR_MustOpenFirst>Pulsa primero Abrir fisura de éter ({0}/{1}). La apertura tarda 24 horas.</TM_AR_MustOpenFirst>
+  <TM_AR_StabilizingEnterBlocked>El portal se está estabilizando ({0} h restantes).</TM_AR_StabilizingEnterBlocked>
+  <TM_AR_NoOpenRift>No hay ninguna fisura abierta para colapsar.</TM_AR_NoOpenRift>
+  <TM_AR_ColonistsInside>No se puede colapsar mientras queden {0} peones dentro del reino.</TM_AR_ColonistsInside>
+  <TM_AR_BossLocksRift>Bloqueado por el Jefe del Reino vivo — ¡derrótalo primero!</TM_AR_BossLocksRift>
+  <TM_AR_ExitLockedBoss>¡El Jefe del Reino aún vive! Derrótalo para desbloquear el portal de regreso.</TM_AR_ExitLockedBoss>
+  <TM_AR_EnterWarningTitle>Punto de no retorno</TM_AR_EnterWarningTitle>
+  <TM_AR_EnterWarningBody>Advertencia: hasta que el jefe guardián de {0} sea abatido, NO SE PUEDE salir, colapsar ni desmantelar el portal.\n\n¿Enviar igualmente a tu grupo de expedición?</TM_AR_EnterWarningBody>
+  <TM_AR_StabilizeStartedMsg>Estabilizando fisura de éter hacia {0}. ¡El portal se abrirá en 24 horas!</TM_AR_StabilizeStartedMsg>
+  <TM_AR_StabilizeHalfMsg>La fisura de éter hacia {0} está estabilizada al 50% (12 horas restantes).</TM_AR_StabilizeHalfMsg>
+  <TM_AR_StabilizeImminentMsg>Advertencia: ¡la fisura de éter hacia {0} se abrirá en ~1 hora! ¡Prepárate para la irrupción de criaturas!</TM_AR_StabilizeImminentMsg>
+  <TM_AR_StabilizeCancelledMsg>Estabilización abortada. Se reembolsaron {0} de éter al búfer del portal.</TM_AR_StabilizeCancelledMsg>
+  <TM_AR_BreachLetterLabel>Irrupción de fisura de éter: {0}</TM_AR_BreachLetterLabel>
+  <TM_AR_BreachLetterText>¡La fisura de éter hacia {0} se ha desgarrado! ¡Hasta {1} criaturas mutadas nativas de esta dimensión se están teletransportando junto al portal!\n\nUna vez despejado, podrás enviar una expedición al interior — pero recuerda: NO hay retorno hasta que muera el Jefe del Reino.</TM_AR_BreachLetterText>
+  <TM_AR_RiftOpenedMsg>Fisura de éter estabilizada — destino: {0}.</TM_AR_RiftOpenedMsg>
+  <TM_AR_RiftCollapsedMsg>Fisura de éter colapsada. El arco se está estabilizando durante 2 días.</TM_AR_RiftCollapsedMsg>
+  <TM_AR_BossTag>Jefe del Reino</TM_AR_BossTag>
+  <TM_AR_BossDefeatedMsg>¡{0}, guardián de {1}, ha sido abatido! El relicario y el portal de regreso han quedado desbloqueados.</TM_AR_BossDefeatedMsg>
+  <TM_AR_ReliquarySealed>Sellado por el Jefe del Reino vivo. Derrótalo para romper el sello.</TM_AR_ReliquarySealed>
+  <TM_AR_ReliquaryOpen>Desbloqueado.</TM_AR_ReliquaryOpen>
+  <TM_AR_ReliquaryUnlockedMsg>¡El Relicario Sellado de {0} se abre en pedazos, revelando reliquias del Atlas y tesoros!</TM_AR_ReliquaryUnlockedMsg>
+  <TM_AR_RealmStatusInspect>Jefe: {0} | Relicario: {1} | Vetas de magicita: {2}</TM_AR_RealmStatusInspect>
+  <TM_AR_StatusAlive>Vivo (bloqueado)</TM_AR_StatusAlive>
+  <TM_AR_StatusDefeated>Derrotado</TM_AR_StatusDefeated>
+  <TM_AR_StatusSealed>Sellado</TM_AR_StatusSealed>
+  <TM_AR_StatusOpened>Abierto</TM_AR_StatusOpened>
+
+  <TM_AR_Arrival_Pure>{PAWN_labelShort} pisa la plaza de pizarra del Santuario Azur. Adelante se extiende una calzada de piedra hacia un santuario amurallado custodiado por un horror cristalino. El portal de regreso permanece sellado hasta que caiga.</TM_AR_Arrival_Pure>
+  <TM_AR_Arrival_Anima>{PAWN_labelShort} emerge en la bruma verdosa de la Arboleda Verdosa. Columnas de mármol y fronda salvaje rodean el camino hacia un santuario cubierto de maleza. Abate a su guardián para desbloquear la salida y el relicario.</TM_AR_Arrival_Anima>
+  <TM_AR_Arrival_Wild>{PAWN_labelShort} entra en el Fragmento de Tempestad bajo cielos violetas crepitantes. Relámpagos lejanos cruzan páramos de granito repletos de vetas de magicita. Sin retirada hasta derrotar al guardián.</TM_AR_Arrival_Wild>
+  <TM_AR_Arrival_Necrotic>{PAWN_labelShort} cruza hacia el Relicario de Ceniza. Un miasma esmeralda silencioso se aferra a ruinas de pizarra mientras bestias tóxicas merodean entre las cenizas. El portal de regreso sigue bloqueado hasta que caiga el guardián.</TM_AR_Arrival_Necrotic>
+  <TM_AR_Arrival_Void>{PAWN_labelShort} desciende al Pliegue Abisal bajo un crepúsculo carmesí. Rico uranio y reliquias del Atlas aguardan tras las murallas de obsidiana del Devourer: derrótalo o queda atrapado para siempre.</TM_AR_Arrival_Void>
+
+  <TM_AR_EvtBloomLabel>Brote cristalino inestable</TM_AR_EvtBloomLabel>
+  <TM_AR_EvtBloomText>¡Una repentina oleada armónica dentro de {0} cristalizó un nuevo grupo de cristales de maná de aspecto!</TM_AR_EvtBloomText>
+  <TM_AR_EvtSurgeMsg>Una oleada de éter barre {0}, intensificando las corrientes ambientales.</TM_AR_EvtSurgeMsg>
+  <TM_AR_EvtEchoMsg>¡Eco de fisura! ¡Mutantes adicionales se materializan dentro de {0}: recoge el botín y evacúa!</TM_AR_EvtEchoMsg>
+
+  <TM_AR_Skill_PrismaticVolley>Descarga prismática</TM_AR_Skill_PrismaticVolley>
+  <TM_AR_Skill_AetherBarrier>Barrera de éter</TM_AR_Skill_AetherBarrier>
+  <TM_AR_Skill_SporeBloom>Brote de esporas</TM_AR_Skill_SporeBloom>
+  <TM_AR_Skill_GroveSymbiosis>Simbiosis de la arboleda</TM_AR_Skill_GroveSymbiosis>
+  <TM_AR_Skill_ChainSurge>Oleada en cadena</TM_AR_Skill_ChainSurge>
+  <TM_AR_Skill_TempestLunge>Embestida de tempestad</TM_AR_Skill_TempestLunge>
+  <TM_AR_Skill_MiasmaWave>Onda de miasma</TM_AR_Skill_MiasmaWave>
+  <TM_AR_Skill_CarrionHarvest>Cosecha de carroña</TM_AR_Skill_CarrionHarvest>
+  <TM_AR_Skill_DistortionPulse>Pulso de distorsión</TM_AR_Skill_DistortionPulse>
+  <TM_AR_Skill_VoidBlink>Destello del vacío</TM_AR_Skill_VoidBlink>
+
+  <TM_AR_Realm_Pure>Santuario Azur</TM_AR_Realm_Pure>
+  <TM_AR_Realm_PureDesc>Reino de Maná puro: vetas equilibradas de magicita, estanques luminosos poco profundos, Fragmento de Axioma y Notas de Desarrollo sellados tras el Gorehulk.</TM_AR_Realm_PureDesc>
+  <TM_AR_Realm_Anima>Arboleda Verdosa</TM_AR_Realm_Anima>
+  <TM_AR_Realm_AnimaDesc>Reino de Gracia de Ánima: exuberante arboleda de mármol, árboles salvajes, Sello del Conocimiento y Códice Etéreo sellados tras el Bulbfreak.</TM_AR_Realm_AnimaDesc>
+  <TM_AR_Realm_Wild>Fragmento de Tempestad</TM_AR_Realm_Wild>
+  <TM_AR_Realm_WildDesc>Reino de Éter salvaje: densas vetas de magicita, relámpagos ambientales, Fragmento de Axioma y Fragmento de Núcleo sellados tras el Chimera.</TM_AR_Realm_WildDesc>
+  <TM_AR_Realm_Necrotic>Relicario de Ceniza</TM_AR_Realm_Necrotic>
+  <TM_AR_Realm_NecroticDesc>Reino de Miasma necrótico: ruinas tóxicas de pizarra, alijo de oro, Sello del Conocimiento y Notas de Desarrollo sellados tras el Dreadmeld.</TM_AR_Realm_NecroticDesc>
+  <TM_AR_Realm_Void>Pliegue Abisal</TM_AR_Realm_Void>
+  <TM_AR_Realm_VoidDesc>Reino de Bruma del vacío: máximo peligro y recompensas — Cristales del Vacío, Uranio, Fragmento de Núcleo, Sello del Conocimiento y Códice Etéreo sellados tras el Devourer.</TM_AR_Realm_VoidDesc>
+
+  <TM_AR_OnlyOneGatePerMap>Solo se permite un Portal de fisura de éter por mapa.</TM_AR_OnlyOneGatePerMap>
+  <TM_AR_NoGateInOrbit>Los Portales de fisura de éter no pueden construirse ni abrirse en órbita.</TM_AR_NoGateInOrbit>
+  <TM_AR_TwinRiftTag>Fisura gemela potenciada</TM_AR_TwinRiftTag>
+  <TM_AR_StabilizeTwinStartedMsg>¡OLEADA DE ANOMALÍA! Estabilizando Fisura gemela potenciada hacia {0} (2 jefes, 2 relicarios) — ¡se abre en 24 horas!</TM_AR_StabilizeTwinStartedMsg>
+  <TM_AR_TwinBossWarning>Advertencia: ¡Fisura gemela potenciada detectada! Dos Jefes del Reino custodian dos Relicarios Sellados — AMBOS jefes deben caer para desbloquear la salida.</TM_AR_TwinBossWarning>
+  <TM_AR_BossDefeatedRemainingMsg>¡{0} ha caído! Aún quedan {2} Jefe(s) del Reino vivos en {1} — los relicarios y la salida siguen sellados.</TM_AR_BossDefeatedRemainingMsg>
+  <TM_AR_StatusAliveCount>{0} vivos (bloqueado)</TM_AR_StatusAliveCount>
+  <TM_AR_SafeZoneActive>Zona segura (5 casillas): ACTIVA</TM_AR_SafeZoneActive>
+  <TM_AR_SafeZoneInactive>Zona segura (5 casillas): ROTA (devuelve a TODOS los colonos al interior y resiste 30 m sin daño para restaurarla)</TM_AR_SafeZoneInactive>
+  <TM_AR_SafeZoneRecharging>Zona segura (5 casillas): Recargando ({0}% — resiste sin recibir daño)</TM_AR_SafeZoneRecharging>
+  <TM_AR_SafeZoneLostMsg>¡Zona segura rota! Devuelve a TODOS los colonos a menos de 5 casillas del portal de salida y resiste 30 minutos sin recibir daño para restaurar la protección.</TM_AR_SafeZoneLostMsg>
+  <TM_AR_SafeZoneRestoredMsg>¡Zona segura del portal restaurada! Los enemigos son repelidos del anillo santuario de 5 casillas.</TM_AR_SafeZoneRestoredMsg>
+
+  <TM_AR_SettingsThreatMultLabel>Multiplicador de amenaza de criaturas: {0}x</TM_AR_SettingsThreatMultLabel>
+  <TM_AR_SettingsThreatMultDesc>Multiplica los puntos de amenaza de asalto vanilla usados para escalar las oleadas de irrupción del portal y la fauna/guardianes mutados dentro de los Reinos de Éter (0.5x – 5.0x).</TM_AR_SettingsThreatMultDesc>
+  <TM_AR_SettingsReset>Restablecer por defecto (1.0x)</TM_AR_SettingsReset>
+
+  <TM_AR_ExitLockedClear>Elimina {0} criatura(s) más para despertar al Jefe del Reino y desbloquear la salida.</TM_AR_ExitLockedClear>
+  <TM_AR_StatusDormant>Latente ({0}/{1} eliminadas)</TM_AR_StatusDormant>
+  <TM_AR_StatusHidden>Oculto</TM_AR_StatusHidden>
+  <TM_AR_BossAwakenLabel>Jefe del Reino despertado: {0}</TM_AR_BossAwakenLabel>
+  <TM_AR_BossAwakenText>¡Con el 85% de las criaturas mutadas de {0} abatidas, el Relicario Sellado y el Jefe del Reino se materializan dentro del Santuario Norte! Las bestias supervivientes ahora cazan a tu escuadrón.</TM_AR_BossAwakenText>
+  <TM_AR_BossAwakenTwinLabel>¡Jefes gemelos despertados: {0}!</TM_AR_BossAwakenTwinLabel>
+  <TM_AR_BossAwakenTwinText>¡Con el 85% de las criaturas mutadas de {0} abatidas, DOS Relicarios Sellados y DOS Jefes del Reino se materializan dentro del Santuario Norte! Derrota a AMBOS para escapar.</TM_AR_BossAwakenTwinText>
+  <TM_AR_LootExtractedMsg>¡Extracción de fisura completada! Recuperadas {0} pila(s) de objetos y {1} cadáver(es) alrededor del Portal de fisura de éter.</TM_AR_LootExtractedMsg>
+  <TM_AR_UnenteredTimerInspect>Sin incursión: colapsa en {0} h (genera otra oleada de irrupción, sin reembolso)</TM_AR_UnenteredTimerInspect>
+  <TM_AR_ExpiredUnenteredLabel>Fisura de éter colapsada: {0}</TM_AR_ExpiredUnenteredLabel>
+  <TM_AR_ExpiredUnenteredText>Nadie entró en la fisura de {0} en 2 días. Ha colapsado violentamente sin reembolsar éter, ¡expulsando hasta {1} criaturas mutadas junto al portal!</TM_AR_ExpiredUnenteredText>
+  <TM_AR_GolemStationInside>No se puede colapsar mientras queden {0} estaciones de gólem dormidas dentro del reino. Despiértalas y sácalas primero.</TM_AR_GolemStationInside>
+</LanguageData>

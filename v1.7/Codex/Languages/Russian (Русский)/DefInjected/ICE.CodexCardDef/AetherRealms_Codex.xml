@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AR_Codex_Overview.label>Экспедиции в эфирные разломы</TM_AR_Codex_Overview.label>
+  <TM_AR_Codex_Overview.text>Открывайте экспедиции в карманные измерения 200×200 от труб сжатого эфира RWoM или кристаллов маны аспекта.</TM_AR_Codex_Overview.text>
+  <TM_AR_Codex_Overview.steps.0.label>2 000 эфира (+375/кристалл)</TM_AR_Codex_Overview.steps.0.label>
+  <TM_AR_Codex_Overview.steps.0.arrow>ритуал 24 ч</TM_AR_Codex_Overview.steps.0.arrow>
+  <TM_AR_Codex_Overview.steps.1.label>Волна прорыва (без босса)</TM_AR_Codex_Overview.steps.1.label>
+  <TM_AR_Codex_Overview.steps.1.arrow>зачистить 85%</TM_AR_Codex_Overview.steps.1.arrow>
+  <TM_AR_Codex_Overview.steps.2.label>Босс и Реликварий</TM_AR_Codex_Overview.steps.2.label>
+  <TM_AR_Codex_Overview.steps.2.arrow>выход</TM_AR_Codex_Overview.steps.2.arrow>
+  <TM_AR_Codex_Overview.points.0.text>Макс. 1 врата на карту поверхности (запрещено на орбите). Отмена 24ч ритуала возвращает 50% (+1 000 эфира); невостребованные врата схлопываются через 2 дня без возврата и с новой волной прорыва.</TM_AR_Codex_Overview.points.0.text>
+  <TM_AR_Codex_Overview.points.1.text>Волны прорыва масштабируются от ванильных очков набегов × множитель в настройках мода (0.5x–5.0x), спавнятся в 15–30 клетках за стенами (не на лаве), не видят сквозь стены, ломают двери в погоне и идут бить Ядро колонии.</TM_AR_Codex_Overview.points.1.text>
+  <TM_AR_Codex_Overview.points.2.text>Безопасная зона (5 клеток у выхода): пешки входят призванными и защищены. Уход ломает защиту до возвращения ВСЕХ и 30 мин без урона. Выход, закрытие и разборка заблокированы до гибели ВСЕХ боссов.</TM_AR_Codex_Overview.points.2.text>
+  <TM_AR_Codex_Overview.points.3.text>У всех мутантов и боссов отключены потребности и есть иммунитет к холоду (−200 °C). При выходе или схлопывании ВСЕ предметы и трупы (вкл. павших колонистов) выбрасываются у домашних врат — живые монстры не переносятся.</TM_AR_Codex_Overview.points.3.text>
+  <TM_AR_Codex_Overview.tip>Усиленные двойные врата (шанс 5% при открытии) призывают 2 боссов и 2 реликвария — нужно убить ОБОИХ.</TM_AR_Codex_Overview.tip>
+
+  <TM_AR_Codex_LootTable.label>Таблица лута и шансов дропа</TM_AR_Codex_LootTable.label>
+  <TM_AR_Codex_LootTable.text>Точный гарантированный лут, трофеи боссов, вероятности книг из реликвария и добыча по всем пяти мирам.</TM_AR_Codex_LootTable.text>
+  <TM_AR_Codex_LootTable.table.caption>Дроп по мирам (Реликварий и Босс)</TM_AR_Codex_LootTable.table.caption>
+  <TM_AR_Codex_LootTable.table.header.0>Мир (аспект)</TM_AR_Codex_LootTable.table.header.0>
+  <TM_AR_Codex_LootTable.table.header.1>Реликварий (100%)</TM_AR_Codex_LootTable.table.header.1>
+  <TM_AR_Codex_LootTable.table.header.2>Редкая книга (45%)</TM_AR_Codex_LootTable.table.header.2>
+  <TM_AR_Codex_LootTable.table.header.3>Дроп с босса (100%)</TM_AR_Codex_LootTable.table.header.3>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.0.text>Лазурное святилище (Чистый)</TM_AR_Codex_LootTable.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.1.text>Фрагмент аксиомы, Записи развития, 25× Нефрит</TM_AR_Codex_LootTable.table.rows.0.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.2.text>По 15%: Арканист, Хрономант, Чародей</TM_AR_Codex_LootTable.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.0.cells.3.text>Gorehulk — 3× Чистый кристалл, Фрагмент аксиомы</TM_AR_Codex_LootTable.table.rows.0.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.0.text>Зелёная роща (Анима)</TM_AR_Codex_LootTable.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.1.text>Печать знания, Эфирный кодекс, 15× Лечебные травы</TM_AR_Codex_LootTable.table.rows.1.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.2.text>По 15%: Друид, Шаманизм, Жрец</TM_AR_Codex_LootTable.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.1.cells.3.text>Bulbfreak — 3× Кристалл Анимы, Печать знания</TM_AR_Codex_LootTable.table.rows.1.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.0.text>Осколок бури (Дикий)</TM_AR_Codex_LootTable.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.1.text>Фрагмент аксиомы, Осколок ядра, 30× Пласталь</TM_AR_Codex_LootTable.table.rows.2.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.2.text>По 15%: Громовержец, Хаос, Внутр. огонь</TM_AR_Codex_LootTable.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.2.cells.3.text>Chimera — 4× Дикий кристалл, Осколок ядра</TM_AR_Codex_LootTable.table.rows.2.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.0.text>Пепельный реликварий (Некро)</TM_AR_Codex_LootTable.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.1.text>Печать знания, Записи развития, 35× Золото</TM_AR_Codex_LootTable.table.rows.3.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.2.text>По 15%: Некромант, Гемомантия, Демонология</TM_AR_Codex_LootTable.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.3.cells.3.text>Dreadmeld — 4× Некрокристалл, Печать знания</TM_AR_Codex_LootTable.table.rows.3.cells.3.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.0.text>Складка бездны (Пустота)</TM_AR_Codex_LootTable.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.1.text>Осколок ядра, Печать знания, Эфирный кодекс, 35× Уран</TM_AR_Codex_LootTable.table.rows.4.cells.1.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.2.text>По 11.25%: Хрономант, Хаос, Демонология, Призыватель</TM_AR_Codex_LootTable.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.table.rows.4.cells.3.text>Devourer — 5× Кристалл Пустоты, Осколок ядра</TM_AR_Codex_LootTable.table.rows.4.cells.3.text>
+  <TM_AR_Codex_LootTable.tabs.0.label>Все источники и %</TM_AR_Codex_LootTable.tabs.0.label>
+  <TM_AR_Codex_LootTable.tabs.0.table.caption>Общие шансы дропа и событий</TM_AR_Codex_LootTable.tabs.0.table.caption>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.0>Источник / событие</TM_AR_Codex_LootTable.tabs.0.table.header.0>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.1>Шанс</TM_AR_Codex_LootTable.tabs.0.table.header.1>
+  <TM_AR_Codex_LootTable.tabs.0.table.header.2>Награда / выход</TM_AR_Codex_LootTable.tabs.0.table.header.2>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>Усиленные двойные врата (при открытии)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>2 босса + 2 реликвария (двойной лут боссов и хранилищ)</TM_AR_Codex_LootTable.tabs.0.table.rows.0.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>Бонусная книга из реликвария</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>1 случайный том BookOf* с каждого реликвария</TM_AR_Codex_LootTable.tabs.0.table.rows.1.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>Светящийся кристальный узел</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>20× Сырой магицит + 1× кристалл аспекта (свечение 5 клеток)</TM_AR_Codex_LootTable.tabs.0.table.rows.2.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>Жила руды магицита</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>15–100× Сырой магицит (100%) + Самоцвет зачарования (1%)</TM_AR_Codex_LootTable.tabs.0.table.rows.3.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>Событие «Вспышка кристаллов»</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>2–4× кристалла маны аспекта внутри измерения</TM_AR_Codex_LootTable.tabs.0.table.rows.4.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>Событие «Всплеск эфира»</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>+25% фоновой плотности и +12% примеси аспекта</TM_AR_Codex_LootTable.tabs.0.table.rows.5.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>Отмена 24ч стабилизации</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>Возврат +1 000 эфира в буфер врат</TM_AR_Codex_LootTable.tabs.0.table.rows.6.cells.2.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>Схлопывание без входа (2 дня)</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.0.text>
+  <TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>Без возврата + дополнительная волна прорыва у врат</TM_AR_Codex_LootTable.tabs.0.table.rows.7.cells.2.text>
+  <TM_AR_Codex_LootTable.tip>Без DLC Anomaly в качестве боссов автоматически появляются альфа-мутанты с теми же таблицами лута.</TM_AR_Codex_LootTable.tip>
+</LanguageData>

@@ -1,0 +1,23 @@
+ID: rwom_ar_overview
+Title: RWoM: Reinos de Éter
+Description: Expedições a dimensões de bolso 200x200, ritual de estabilização de 24h, IA de invasão, Zona Segura e extração automática.
+
+ENDTAGS
+
+#Abre expedições em dimensões de bolso 200x200 alimentadas por condutas de Éter pressurizado de RWoM ou Cristais de Mana de aspeto (+375 Éter cada, 25% abaixo do custo de fabrico de 500).#
+
+#Regras do Portal da Fenda: Máx. 1 portal por mapa de superfície (proibido em órbita). Carrega 2,000 Éter (reserva de 2,500) e inicia um ritual de estabilização de 24 horas. Cancelar reembolsa 50% (+1,000 Éter). Fendas abertas sem entrada colapsam após 2 dias com 0% de reembolso e geram outra vaga de invasão.#
+
+#IA de Invasão e Criaturas: Criaturas mutadas nativas (escaladas pelos pontos base de assalto x multiplicador nas Definições do Mod 0.5x-5.0x; sem chefe) emergem a 15-30 células além das muralhas delimitadoras, evitando lava. Os invasores não veem através de paredes, recordam-se de peões avistados, derrubam portas para os perseguir e marcham sobre o Coração da Colónia quando sem alvos visíveis. Todos os mutantes e chefes dos reinos têm necessidades desativadas e imunidade ao frio (-200 C).#
+
+#Zona Segura e Fase do Chefe: Os colonos chegam mobilizados dentro de uma Zona Segura do Portal de 5 células. Sair quebra a proteção até TODOS regressarem e aguentarem 30 minutos sem sofrer dano. Elimina 85% das criaturas para despertar 1-2 Chefes do Reino e Relicários Selados (5% de Fenda Gémea Aprimorada gera 2 chefes + 2 relicários).#
+
+#Ponto Sem Retorno e Extração: Sair, colapsar e desmontar estão bloqueados até TODOS os chefes caírem. Ao sair ou colapsar, TODOS os itens e cadáveres (magicita minerada, cristais, espólio do relicário, cadáveres de animais, chefes e colonos caídos) são ejetados automaticamente em casa — monstros vivos nunca são transferidos.#
+
+@TM_AR_RiftGate@
+@TM_AR_RiftExit@
+@TM_AR_CrystalOutcrop@
+@TM_AR_Reliquary@
+@TM_MineableMagicyte@
+
+~rwom_ar_loot~

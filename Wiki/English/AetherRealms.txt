@@ -1,0 +1,23 @@
+ID: rwom_ar_overview
+Title: RWoM: Aether Realms
+Description: 200x200 pocket-dimension expeditions, 24h stabilization ritual, breach AI, Safe Zone, and auto-extraction.
+
+ENDTAGS
+
+#Open 200x200 pocket-dimension expeditions powered by pressurized RWoM Aether pipes or aspect Mana Crystals (+375 Aether each, 25% below crafting cost 500).#
+
+#Rift Gate Rules: Max 1 gate per surface map (banned in orbit). Charge 2,000 Aether (2,500 buffer) and begin a 24-hour stabilization ritual. Canceling refunds 50% (+1,000 Aether). Unentered open rifts collapse after 2 days with 0% refund and spawn another breach wave.#
+
+#Breach & Creature AI: Native mutated creatures (scaled by vanilla raid points x Mod Settings multiplier 0.5x-5.0x; no boss) emerge 15-30 cells past enclosing walls, avoiding lava. Breachers cannot see through walls, remember spotted pawns, bash doors to chase them, and march on the Colony Heart when unseen. All realm mutants and bosses have needs disabled and cold immunity (-200 C).#
+
+#Safe Zone & Boss Phase: Colonists arrive drafted inside a 5-cell Portal Safe Zone. Leaving breaks protection until ALL return and hold 30 minutes undamaged. Clear 85% of creatures to awaken 1-2 Realm Bosses and Sealed Reliquaries (5% Enhanced Twin Rift spawns 2 bosses + 2 reliquaries).#
+
+#Point of No Return & Extraction: Exiting, collapsing, and deconstructing are locked until ALL bosses fall. On exit or collapse, ALL items and corpses (mined magicyte, crystals, reliquary loot, animal, boss, and fallen colonist corpses) automatically eject at home — living monsters never transfer.#
+
+@TM_AR_RiftGate@
+@TM_AR_RiftExit@
+@TM_AR_CrystalOutcrop@
+@TM_AR_Reliquary@
+@TM_MineableMagicyte@
+
+~rwom_ar_loot~
