@@ -24,20 +24,51 @@
     <li>huginn.rwom.core</li>
     <li>Torann.ARimworldOfMagic</li>
   </loadAfter>
-  <description>Pocket-dimension expedition realms powered by RWoM's pressurized Aether network, built on native RimWorld 1.7 PocketMapUtility and MapPortal (no Anomaly or Biomes! dependency required).
+  <description>[h1][b]WORK IN PROGRESS[/b][/h1]
+[i]This addon is under active development - balance, visuals, loot tables, and realm encounters may change as testing continues.[/i]
 
-FEATURES
-- Limited to one Fractured Crystal Aether Rift Gate (3x3) per surface colony map (cannot be built or opened in orbit). Charge it with 2,000 Aether via pressurized Aether pipes or aspect Mana Crystals (+375 each, 25% below crafting cost).
-- Click Open Aether Rift to start a 24-hour stabilization ritual (cancelable for a 50% refund). When it tears open, mutated creatures native to that Realm (scaled by vanilla raid threat points, no boss) teleport out around the portal!
-- Clear 85% of a Realm's mutated creatures (all with needs disabled so none starve or sleep) to awaken 1-2 Realm Bosses and Sealed Aether Reliquaries inside the Northern Sanctuary. Remaining stragglers then hunt your squad.
-- 5% chance on opening to roll an Enhanced Twin Rift with TWO Realm Bosses guarding TWO Sealed Reliquaries — both bosses must fall to unlock the return gate.
-- The fluid or crystal aspect determines the Realm — Pure Mana (Azure Sanctuary), Anima Grace (Verdant Grove), Wild Surge (Tempest Shard), Necrotic Miasma (Ashen Reliquary), or Void Haze (Abyssal Fold).
-- Each 200x200 pocket map features biome landmarks, tactical cover, a walled Northern Sanctuary, mineable Magicyte veins, glowing 5-cell realm-tinted crystal outcrops (yielding raw magicyte + 1 aspect mana crystal), dynamic expedition events, and Sealed Aether Reliquaries holding guaranteed Atlas relics plus a chance for rare RWoM spell books.
-- Portal Safe Zone (5-cell radius): colonists arrive drafted and protected while inside. If ANY colonist leaves, protection breaks until ALL colonists return and hold for 30 in-game minutes without taking damage.
-- When the last colonist exits (or when collapsing the rift), all ground items and corpses inside — mined magicyte, aspect crystals, reliquary loot, animal, boss, and fallen colonist corpses — automatically eject around the home gate!
-- If nobody enters an opened rift within 2 days, it collapses violently with no Aether refund and ejects another breach wave beside the gate!
-- Breaching monsters cannot see through walls, but remember spotted colonists and bash doors to chase them; when no pawn is seen, they march on the Colony Heart (or wander around the portal if none exists).
-- Point of No Return: until all Realm Bosses are slain, the portal cannot be exited, collapsed, or deconstructed (with a confirmation warning before entering).
-- Includes 25 custom-drawn 4-view mutated RimWorld creatures (5 per aspect), optional Anomaly DLC integration (5 mini-bosses + 6 fleshbeast split forms), and Waylith GLSL 450 shader telegraphs and teleport VFX.
-- Respects RWoM's enableAetherFlow setting.</description>
+[b]RWoM: Aether Realms[/b] is an official addon for [b]A RimWorld of Magic: Aetheric[/b] that adds [b]5 pocket-dimension expedition realms[/b] powered by your pressurized Aether pipe network. Built on native RimWorld 1.7 [i]PocketMapUtility[/i] and [i]MapPortal[/i] - [b]no Anomaly or Biomes! dependency required[/b].
+
+[hr][/hr]
+
+[h2]How It Works[/h2]
+[list]
+[*] Limited to [b]one Fractured Crystal Aether Rift Gate (3x3)[/b] per surface colony map (cannot be built or opened in orbit).
+[*] Charge it with [b]2,000 Aether[/b] via pressurized Aether pipes or aspect Mana Crystals ([b]+375[/b] each, 25% below crafting cost).
+[*] Click Open Aether Rift to start a [b]24-hour stabilization ritual[/b] (cancelable for a 50% refund). On opening, mutated creatures native to that Realm (scaled by vanilla raid points + configurable difficulty multiplier, no boss) teleport out around the portal.
+[*] If nobody enters an opened rift within [b]2 days[/b], it collapses violently with no Aether refund and ejects another breach wave.
+[*] Clear [b]85%[/b] of a Realm's creatures (needs disabled) to awaken 1-2 Realm Bosses and Sealed Aether Reliquaries in the Northern Sanctuary. [b]5% chance[/b] for an Enhanced Twin Rift with TWO bosses and TWO chests.
+[*] [b]Point of No Return[/b]: until all Realm Bosses are slain, the portal cannot be exited, collapsed, or deconstructed (warning shown before entry).
+[*] [b]Portal Safe Zone (5-cell radius)[/b]: squad arrives drafted and protected. If ANY friendly pawn leaves, protection breaks until ALL friendly pawns return and hold for 30 in-game minutes without taking damage.
+[*] [b]Auto-Extraction[/b]: on exit/collapse, all ground items and corpses (magicyte, crystals, reliquary loot, animal, boss, and fallen colonist corpses) eject around the home gate.
+[*] [b]Breach AI[/b]: escaped monsters cannot see through walls, chase spotted pawns through doors, and march on the Colony Heart when idle.
+[*] [b]Golem Support[/b]: targeting, AoE, Safe Zone, and entry checks cover all player-faction pawns (golems, animals, mechs). Collapsing is blocked while a dormant golem workstation remains inside.
+[*] Respects RWoM's [i]enableAetherFlow[/i] setting.
+[/list]
+
+[h2]The 5 Pocket Realms (200x200)[/h2]
+[list]
+[*] [b]Azure Sanctuary (Pure Mana)[/b] - balanced first expedition. Boss: [b]Gorehulk[/b].
+[*] [b]Verdant Grove (Anima Grace)[/b] - overgrown marble ruins. Boss: [b]Bulbfreak[/b].
+[*] [b]Tempest Shard (Wild Surge)[/b] - high-energy badlands, richest magicyte. Boss: [b]Chimera[/b].
+[*] [b]Ashen Reliquary (Necrotic Miasma)[/b] - toxic slate tomb-world. Boss: [b]Dreadmeld[/b].
+[*] [b]Abyssal Fold (Void Haze)[/b] - endgame high-risk dimension. Boss: [b]Devourer[/b].
+[/list]
+Each 200x200 map includes biome cover, a walled Northern Sanctuary, mineable Magicyte veins, glowing 5-cell crystal outcrops (raw magicyte + 1 aspect mana crystal), dynamic events, and Sealed Reliquaries holding guaranteed Atlas relics plus a chance for rare RWoM spell books.
+
+[h2]Creatures, Bosses and Shader VFX[/h2]
+[list]
+[*] [b]25 custom-drawn 4-view mutated RimWorld creatures[/b] (5 per aspect) with aggressive AI and dodgeable line-of-sight aspect abilities.
+[*] [b]Optional Anomaly DLC integration[/b]: 5 aspect-mutated Sanctuary bosses and 6 split Fleshbeast forms (alpha-mutant fallback when Anomaly is inactive).
+[*] Signature boss skills with Biotech-style locked ground telegraphs and [b]Waylith GLSL 450 GPU shader VFX[/b] (respects RWoM's Classic / Enhanced / Ultra graphics setting).
+[/list]
+
+[h2]Requirements, Wiki and Languages[/h2]
+[list]
+[*] RimWorld 1.7, [b]Harmony[/b], and [b]A RimWorld of Magic: Aetheric[/b].
+[*] Load order: Harmony -&gt; RWoM Core -&gt; A RimWorld of Magic: Aetheric -&gt; RWoM: Aether Realms.
+[*] Optional: [b]Anomaly DLC[/b], [b]ICE: Codex[/b], [b]In-game wiki[/b]. Includes RWoM Grimoire Wiki integration with % loot tables.
+[*] Languages (9): English, Russian, Chinese (Simplified), Japanese, Portuguese, Portuguese (Brazilian), Spanish, Turkish, Ukrainian.
+[*] Author: [b]HUGINN[/b] (original RWoM author: Torann).
+[/list]</description>
 </ModMetaData>
