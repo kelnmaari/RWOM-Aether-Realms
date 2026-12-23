@@ -267,6 +267,7 @@
         </capMods>
         <statOffsets>
           <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+          <TM_ArcaneResistance>0.15</TM_ArcaneResistance>
         </statOffsets>
       </li>
     </stages>
@@ -297,6 +298,7 @@
         <statOffsets>
           <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
           <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+          <TM_ArcaneResistance>0.12</TM_ArcaneResistance>
         </statOffsets>
       </li>
     </stages>
@@ -326,6 +328,7 @@
         </capMods>
         <statOffsets>
           <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+          <TM_ArcaneResistance>0.18</TM_ArcaneResistance>
         </statOffsets>
       </li>
     </stages>
@@ -354,6 +357,7 @@
           <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
           <ToxicResistance>1.0</ToxicResistance>
           <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+          <TM_ArcaneResistance>0.15</TM_ArcaneResistance>
         </statOffsets>
       </li>
     </stages>
@@ -385,6 +389,7 @@
           <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
           <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
           <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+          <TM_ArcaneResistance>0.25</TM_ArcaneResistance>
         </statOffsets>
       </li>
     </stages>
@@ -440,6 +445,7 @@
         <statOffsets>
           <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
           <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <TM_ArcaneResistance>0.25</TM_ArcaneResistance>
         </statOffsets>
       </li>
     </stages>
