@@ -250,12 +250,14 @@ namespace TorannMagic.AetherRealms
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
             base.CompPostPostAdd(dinfo);
+            AetherSkillUtility.RegisterMutant(Pawn);
             Pawn?.Drawer?.renderer?.SetAllGraphicsDirty();
         }
 
         public override void CompPostPostRemoved()
         {
             base.CompPostPostRemoved();
+            AetherSkillUtility.UnregisterMutant(Pawn);
             ClearPendingCast();
             Pawn?.Drawer?.renderer?.SetAllGraphicsDirty();
         }
@@ -394,6 +396,10 @@ namespace TorannMagic.AetherRealms
             Scribe_Values.Look(ref lastSeenCell, "TM_ar_lastSeenCell", IntVec3.Invalid);
             Scribe_Values.Look(ref lastSeenExpireTick, "TM_ar_lastSeenExp", 0);
             Scribe_Values.Look(ref nextBreachAiTick, "TM_ar_nextBreachAi", 0);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                AetherSkillUtility.RegisterMutant(Pawn);
+            }
         }
     }
 }

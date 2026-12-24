@@ -44,6 +44,8 @@ namespace TorannMagic.AetherRealms
         private int bossClearedTick = -1;
         private int nextAmbientLightningTick;
         private int lastSafeZoneCheckTick = -1;
+        private bool cachedIsRealmMap;
+        private int isRealmMapCheckedTick = -99999;
         private readonly List<Pawn> remainingPawnsBuf = new List<Pawn>(32);
 
         public MapComponent_AetherRealmEvents(Map map) : base(map)
@@ -53,8 +55,25 @@ namespace TorannMagic.AetherRealms
         public static MapComponent_AetherRealmEvents For(Map map) =>
             map?.GetComponent<MapComponent_AetherRealmEvents>();
 
-        public bool IsRealmMap =>
-            map?.gameConditionManager?.GetActiveCondition<GameCondition_AetherRealmAtmosphere>() != null;
+        public bool IsRealmMap
+        {
+            get
+            {
+                if (map?.gameConditionManager == null) return false;
+                int now = Find.TickManager?.TicksGame ?? 0;
+                if (isRealmMapCheckedTick < 0 || now < isRealmMapCheckedTick || now - isRealmMapCheckedTick >= 250)
+                {
+                    isRealmMapCheckedTick = now;
+                    cachedIsRealmMap = map.gameConditionManager.GetActiveCondition<GameCondition_AetherRealmAtmosphere>() != null;
+                }
+                return cachedIsRealmMap;
+            }
+        }
+
+        internal void InvalidateRealmMapCache()
+        {
+            isRealmMapCheckedTick = -99999;
+        }
 
         public bool IsAwaitingBossSpawn => bossPhaseState == AetherBossPhase.AwaitingClear;
         public int RemainingKillsToSpawnBoss => Mathf.Max(0, requiredKillsForBoss - currentKilledCount);
@@ -64,6 +83,7 @@ namespace TorannMagic.AetherRealms
 
         public void InitializeBossPhase(int slot, bool twinBoss, int totalInitialCreatures)
         {
+            InvalidateRealmMapCache();
             realmSlot = slot;
             isTwinBossRift = twinBoss;
             initialCreatureCount = Mathf.Max(1, totalInitialCreatures);
@@ -125,17 +145,22 @@ namespace TorannMagic.AetherRealms
         public override void MapComponentTick()
         {
             if (map == null) return;
-            var atmos = map.gameConditionManager?.GetActiveCondition<GameCondition_AetherRealmAtmosphere>();
-            if (atmos == null) return;
-
             int now = Find.TickManager?.TicksGame ?? 0;
+            // Fast exit on non-check ticks (zero condition scan on every tick of normal colony maps).
+            if (now % 15 != 0) return;
+            if (!IsRealmMap) return;
+
+            var atmos = map.gameConditionManager?.GetActiveCondition<GameCondition_AetherRealmAtmosphere>();
+            if (atmos == null)
+            {
+                cachedIsRealmMap = false;
+                return;
+            }
+
             realmSlot = atmos.realmSlot;
 
             // 1. Safe Zone check every 15 ticks (cheap: only iterates player colonists inside active pocket map)
-            if (now % 15 == 0)
-            {
-                TickSafeZone(now);
-            }
+            TickSafeZone(now);
 
             // 2. Boss clear threshold check every 30 ticks while awaiting boss spawn
             if (bossPhaseState == AetherBossPhase.AwaitingClear && now % 30 == 0)

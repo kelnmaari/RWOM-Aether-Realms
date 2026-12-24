@@ -11,6 +11,8 @@ namespace TorannMagic.AetherRealms
     internal static class AetherRealmsDefCache
     {
         private static HediffDef bossHd;
+        private static HediffDef bossBarrierHd;
+        private static bool bossBarrierChecked;
         private static ThingDef reliquaryDef;
         private static ThingDef riftExitDef;
         private static ThingDef riftGateDef;
@@ -21,6 +23,19 @@ namespace TorannMagic.AetherRealms
         private static readonly Dictionary<int, Material> RingMaterialCache = new Dictionary<int, Material>();
 
         public static HediffDef BossHd => bossHd ??= DefDatabase<HediffDef>.GetNamedSilentFail("TM_AR_BossHD");
+
+        public static HediffDef BossBarrierHd
+        {
+            get
+            {
+                if (!bossBarrierChecked)
+                {
+                    bossBarrierChecked = true;
+                    bossBarrierHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AR_BossBarrierHD");
+                }
+                return bossBarrierHd;
+            }
+        }
         public static ThingDef ReliquaryDef => reliquaryDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_Reliquary");
         public static ThingDef RiftExitDef => riftExitDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_RiftExit");
         public static ThingDef RiftGateDef => riftGateDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_RiftGate");

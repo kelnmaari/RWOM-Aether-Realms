@@ -176,15 +176,47 @@ namespace TorannMagic.AetherRealms
             }
         }
 
+        private static Game lastMutantGame;
+        private static readonly HashSet<int> activeMutantPawnIds = new HashSet<int>();
+
+        private static void EnsureMutantGame()
+        {
+            Game cur = Current.Game;
+            if (!ReferenceEquals(cur, lastMutantGame))
+            {
+                activeMutantPawnIds.Clear();
+                lastMutantGame = cur;
+            }
+        }
+
+        public static void RegisterMutant(Pawn pawn)
+        {
+            if (pawn == null) return;
+            EnsureMutantGame();
+            activeMutantPawnIds.Add(pawn.thingIDNumber);
+        }
+
+        public static void UnregisterMutant(Pawn pawn)
+        {
+            if (pawn == null) return;
+            EnsureMutantGame();
+            activeMutantPawnIds.Remove(pawn.thingIDNumber);
+        }
+
         public static bool HasRealmMutantHediff(Pawn pawn)
         {
-            var hediffs = pawn?.health?.hediffSet?.hediffs;
+            if (pawn == null) return false;
+            EnsureMutantGame();
+            if (activeMutantPawnIds.Count == 0 || !activeMutantPawnIds.Contains(pawn.thingIDNumber))
+                return false;
+            var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs == null) return false;
             for (int i = 0; i < hediffs.Count; i++)
             {
                 if (hediffs[i] is HediffWithComps hwc && hwc.TryGetComp<HediffComp_AetherMutant>() != null)
                     return true;
             }
+            activeMutantPawnIds.Remove(pawn.thingIDNumber);
             return false;
         }
 

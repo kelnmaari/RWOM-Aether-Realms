@@ -44,6 +44,7 @@ namespace TorannMagic.AetherRealms
         private readonly List<object> staleKeys = new List<object>();
         private readonly Dictionary<int, Material> lineMats = new Dictionary<int, Material>();
         private readonly List<IntVec3> tempTileList = new List<IntVec3> { IntVec3.Invalid };
+        private MapComponent_AetherRealmEvents cachedEvents;
 
         public MapComponent_AetherTelegraphs(Map map) : base(map)
         {
@@ -263,7 +264,9 @@ namespace TorannMagic.AetherRealms
 
         private void DrawActiveBossBarrierDomes()
         {
-            HediffDef barrierDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AR_BossBarrierHD");
+            cachedEvents ??= MapComponent_AetherRealmEvents.For(map);
+            if (cachedEvents == null || !cachedEvents.IsRealmMap) return;
+            HediffDef barrierDef = AetherRealmsDefCache.BossBarrierHd;
             if (barrierDef == null) return;
             var pawns = map?.mapPawns?.AllPawnsSpawned;
             if (pawns == null) return;
