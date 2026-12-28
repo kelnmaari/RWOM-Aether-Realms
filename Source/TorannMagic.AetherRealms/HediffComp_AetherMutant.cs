@@ -175,6 +175,8 @@ namespace TorannMagic.AetherRealms
         {
             Map map = caster.Map;
             float dmgScale = isSplit ? 0.65f : 1.0f;
+            float realmScale = MapComponent_AetherRealmEvents.For(map)?.powerScale ?? 1.0f;
+            dmgScale *= AetherRealmScaling.MutantDamageMultiplier(realmScale);
             float debuffScale = isSplit ? 0.65f : 1.0f;
             Color aspectColor = AetherRealmProfiles.ForSlot(Props.fluidSlot).TintColor;
             Vector3 targetPos = targetCell.ToVector3Shifted();

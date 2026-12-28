@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>Eter Yarığı Çöktü: {0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>2 gün içinde kimse {0} yarığına girmedi. Eter iadesi olmadan şiddetle çöktü ve portalın yanına en fazla {1} mutasyonlu yaratık fırlattı!</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>Diyar içinde {0} uykudaki golem istasyonu kalmışken çökertilemez. Önce onları uyandırıp geri çekin.</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>Diyar Bossu · T{0} ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>Diyar kademesi: T{0} ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

@@ -13,6 +13,7 @@ namespace TorannMagic.AetherRealms
     public sealed class Building_AetherReliquary : Building
     {
         public int realmSlot = -1;
+        public float powerScale = 1.0f;
         public bool Opened;
 
         public static int CountLivingBossesOnMap(Map map)
@@ -52,8 +53,9 @@ namespace TorannMagic.AetherRealms
             Map map = Map;
             IntVec3 pos = Position;
             AetherRealmProfile profile = AetherRealmProfiles.ForSlot(realmSlot);
+            float rewardMult = AetherRealmScaling.RewardMultiplier(powerScale);
 
-            // 1. Guaranteed Colony Atlas progress loot
+            // 1. Guaranteed Colony Atlas progress loot (+ extra codex/notes on higher tiers)
             if (profile.GuaranteedAtlasDefs != null)
             {
                 for (int i = 0; i < profile.GuaranteedAtlasDefs.Length; i++)
@@ -63,26 +65,72 @@ namespace TorannMagic.AetherRealms
                         GenPlace.TryPlaceThing(ThingMaker.MakeThing(itemDef), pos, map, ThingPlaceMode.Near);
                 }
             }
-
-            // 2. Bonus valuable resource cache
-            if (!profile.BonusResourceDef.NullOrEmpty() && profile.BonusResourceCount > 0)
+            if (powerScale >= 2.5f)
             {
-                ThingDef bonusDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.BonusResourceDef);
-                if (bonusDef != null)
-                {
-                    Thing stack = ThingMaker.MakeThing(bonusDef);
-                    stack.stackCount = Mathf.Min(bonusDef.stackLimit, profile.BonusResourceCount);
-                    GenPlace.TryPlaceThing(stack, pos, map, ThingPlaceMode.Near);
-                }
+                ThingDef notes = DefDatabase<ThingDef>.GetNamedSilentFail("TM_DevelopmentNotes");
+                if (notes != null) AetherRealmScaling.SpawnStacked(notes, powerScale >= 4.5f ? 2 : 1, pos, map);
+            }
+            if (powerScale >= 4.5f)
+            {
+                ThingDef codex = DefDatabase<ThingDef>.GetNamedSilentFail("TM_AetherCodex");
+                if (codex != null) AetherRealmScaling.SpawnStacked(codex, 1, pos, map);
             }
 
-            // 3. Replayability reward: 45% chance for a thematic RWoM Spell Book!
-            if (profile.RareBookDefs != null && profile.RareBookDefs.Length > 0 && Rand.Chance(0.45f))
+            // 2. Primary Aether rewards scaled with colony wealth / tier
+            ThingDef crystalDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.PrimaryCrystalDef);
+            if (crystalDef != null && profile.PrimaryCrystalCount > 0)
             {
-                string bookName = profile.RareBookDefs.RandomElement();
-                ThingDef bookDef = DefDatabase<ThingDef>.GetNamedSilentFail(bookName);
-                if (bookDef != null)
-                    GenPlace.TryPlaceThing(ThingMaker.MakeThing(bookDef), pos, map, ThingPlaceMode.Near);
+                AetherRealmScaling.SpawnStacked(crystalDef, Mathf.RoundToInt(profile.PrimaryCrystalCount * rewardMult), pos, map);
+            }
+
+            ThingDef magicyteDef = DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte");
+            if (magicyteDef != null)
+            {
+                AetherRealmScaling.SpawnStacked(magicyteDef, Mathf.RoundToInt(55f * rewardMult), pos, map);
+            }
+
+            ThingDef manaweaveDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_Manaweave");
+            ThingDef arcalleumDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_Arcalleum");
+            if (manaweaveDef != null || arcalleumDef != null)
+            {
+                if (manaweaveDef != null)
+                    AetherRealmScaling.SpawnStacked(manaweaveDef, Mathf.RoundToInt(15f * rewardMult), pos, map);
+                if (arcalleumDef != null)
+                    AetherRealmScaling.SpawnStacked(arcalleumDef, Mathf.RoundToInt(10f * rewardMult), pos, map);
+            }
+            else if (!profile.BonusResourceDef.NullOrEmpty() && profile.BonusResourceCount > 0)
+            {
+                ThingDef bonusDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.BonusResourceDef);
+                AetherRealmScaling.SpawnStacked(bonusDef, Mathf.RoundToInt(profile.BonusResourceCount * rewardMult), pos, map);
+            }
+
+            // 3. Optional cross-addon Aether drops (zero hard dependencies)
+            ThingDef unknownAspect = DefDatabase<ThingDef>.GetNamedSilentFail("TM_MM_UnknownAspect");
+            if (unknownAspect != null && powerScale >= 1.5f)
+            {
+                AetherRealmScaling.SpawnStacked(unknownAspect, powerScale >= 4.0f ? 2 : 1, pos, map);
+            }
+            ThingDef sealedRelic = DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_SealedRelic");
+            if (sealedRelic != null && (powerScale >= 3.0f || Rand.Chance(0.45f)))
+            {
+                AetherRealmScaling.SpawnStacked(sealedRelic, 1, pos, map);
+            }
+
+            // 4. Thematic RWoM Spell Books (guaranteed at Tier III+ / >= 2.0x; chance for 2nd at >= 4.0x)
+            if (profile.RareBookDefs != null && profile.RareBookDefs.Length > 0)
+            {
+                if (powerScale >= 2.0f || Rand.Chance(0.45f))
+                {
+                    ThingDef bookDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.RareBookDefs.RandomElement());
+                    if (bookDef != null)
+                        GenPlace.TryPlaceThing(ThingMaker.MakeThing(bookDef), pos, map, ThingPlaceMode.Near);
+                }
+                if (powerScale >= 4.0f && Rand.Chance(0.50f))
+                {
+                    ThingDef bookDef2 = DefDatabase<ThingDef>.GetNamedSilentFail(profile.RareBookDefs.RandomElement());
+                    if (bookDef2 != null)
+                        GenPlace.TryPlaceThing(ThingMaker.MakeThing(bookDef2), pos, map, ThingPlaceMode.Near);
+                }
             }
 
             AetherShaderVfx.SpawnReliquaryUnlockBurst(map, realmSlot, DrawPos);
@@ -116,6 +164,8 @@ namespace TorannMagic.AetherRealms
             string line = Opened
                 ? "TM_AR_ReliquaryOpen".TranslateSimple()
                 : "TM_AR_ReliquarySealed".TranslateSimple();
+            if (powerScale > 1.05f)
+                line += "\n" + "TM_AR_ReliquaryTier".Translate(AetherRealmScaling.TierForScale(powerScale), powerScale.ToString("0.0"));
             return b.NullOrEmpty() ? line : b + "\n" + line;
         }
 
@@ -123,6 +173,7 @@ namespace TorannMagic.AetherRealms
         {
             base.ExposeData();
             Scribe_Values.Look(ref realmSlot, "TM_ar_relSlot", -1);
+            Scribe_Values.Look(ref powerScale, "TM_ar_relPowerScale", 1.0f);
             Scribe_Values.Look(ref Opened, "TM_ar_relOpened", false);
         }
     }

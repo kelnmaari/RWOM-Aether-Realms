@@ -406,15 +406,18 @@ namespace TorannMagic.AetherRealms
             }
 
             int totalSpawned = 0;
+            float homeWealth = AetherRealmScaling.GetHomeWealth(gate?.Map);
+            float powerScale = AetherRealmScaling.ComputeEffectiveScale(homeWealth);
             if (validKinds.Count > 0)
             {
                 float threatPts = Building_AetherRiftGate.GetVanillaThreatPoints(gate?.Map ?? map);
-                float capMult = Mathf.Clamp(AetherRealmsMod.ThreatPointsMultiplier, 1f, 2.5f);
+                float mult = AetherRealmsMod.ThreatPointsMultiplier;
+                float extraScale = Mathf.Max(0f, powerScale - 1f);
 
-                // 7a. Sanctuary guardians scaled by vanilla raid threat points (+ mod multiplier)
-                float guardBudget = Mathf.Clamp(threatPts * 0.55f, 140f, 2400f * capMult);
+                // 7a. Sanctuary guardians scaled by real colony wealth + vanilla threat points + full mod slider
+                float guardBudget = Mathf.Clamp(threatPts * 0.55f * (1f + 0.25f * extraScale), 140f, 6500f * Mathf.Max(0.5f, mult));
                 int minGuardians = profile.GuardianCount + (twinBoss ? 2 : 0);
-                int maxGuardians = Mathf.RoundToInt((twinBoss ? 14 : 12) * capMult);
+                int maxGuardians = Mathf.RoundToInt(Mathf.Clamp((twinBoss ? 14 : 12) + extraScale * 1.6f, 4, 24) * Mathf.Clamp(mult, 0.5f, 2.0f));
                 var guardPack = Building_AetherRiftGate.BuildScaledMutantPack(profile, guardBudget, minGuardians, maxGuardians, preferLarge: false);
                 for (int g = 0; g < guardPack.Count; g++)
                 {
@@ -432,10 +435,10 @@ namespace TorannMagic.AetherRealms
                     totalSpawned++;
                 }
 
-                // 7b. Roaming mutated wildlife scaled by vanilla raid threat points (+ mod multiplier) across the 200x200 basin!
-                float roamBudget = Mathf.Clamp(threatPts * 1.15f, 280f, 5200f * capMult);
+                // 7b. Roaming mutated wildlife scaled by real colony wealth + vanilla threat points across the 200x200 basin
+                float roamBudget = Mathf.Clamp(threatPts * 1.15f * (1f + 0.20f * extraScale), 280f, 12000f * Mathf.Max(0.5f, mult));
                 int minRoam = Mathf.RoundToInt(profile.RoamingMutantCount * scale);
-                int maxRoam = Mathf.RoundToInt(32 * capMult);
+                int maxRoam = Mathf.RoundToInt(Mathf.Clamp(28f + extraScale * 3.5f, 10f, 52f) * Mathf.Clamp(mult, 0.5f, 1.8f));
                 var roamPack = Building_AetherRiftGate.BuildScaledMutantPack(profile, roamBudget, minRoam, maxRoam, preferLarge: false);
                 int spawnedRoaming = 0;
                 for (int attempt = 0; attempt < roamPack.Count * 25 && spawnedRoaming < roamPack.Count; attempt++)
@@ -454,7 +457,7 @@ namespace TorannMagic.AetherRealms
                 }
             }
 
-            ev?.InitializeBossPhase(profile.FluidSlot, twinBoss, totalSpawned);
+            ev?.InitializeBossPhase(profile.FluidSlot, twinBoss, totalSpawned, homeWealth);
         }
 
         private static void SpawnRuinedWall(Map map, IntVec3 cell, ThingDef wallDef, ThingDef stuffDef)

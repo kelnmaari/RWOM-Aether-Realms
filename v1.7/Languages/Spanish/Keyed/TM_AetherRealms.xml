@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>Fisura de éter colapsada: {0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>Nadie entró en la fisura de {0} en 2 días. Ha colapsado violentamente sin reembolsar éter, ¡expulsando hasta {1} criaturas mutadas junto al portal!</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>No se puede colapsar mientras queden {0} estaciones de gólem dormidas dentro del reino. Despiértalas y sácalas primero.</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>Jefe del Reino · T{0} ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>Nivel del reino: T{0} ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

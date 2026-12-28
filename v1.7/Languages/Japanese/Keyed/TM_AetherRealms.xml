@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>エーテル裂け目崩壊: {0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>2日間誰も {0} の裂け目に侵入しませんでした。エーテルの返還なしに激しく崩壊し、ポータルの脇へ最大 {1} 体の変異生物を放出しました！</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>次元内に休眠中のゴーレム作業台が {0} 基残っているため閉じられません。先に起動して回収してください。</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>界域ボス · T{0} ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>界域ティア: T{0} ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

@@ -36,6 +36,7 @@ namespace TorannMagic.AetherRealms
             {
                 harmony = new Harmony("huginn.rwom.aetherrealms");
                 MutantVisualRegistry.ApplyPatches(harmony);
+                AetherBossDamagePatch.Apply(harmony);
             }
             catch (Exception ex)
             {

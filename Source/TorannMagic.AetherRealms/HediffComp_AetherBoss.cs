@@ -26,8 +26,32 @@ namespace TorannMagic.AetherRealms
         private const int SkillPrimary = 1;
         private const int SkillSecondary = 2;
 
+        private static int activeBossCount;
+        private static int activeGameHash;
+
+        internal static int ActiveBossCount
+        {
+            get
+            {
+                EnsureCurrentGame();
+                return activeBossCount;
+            }
+        }
+
+        private static void EnsureCurrentGame()
+        {
+            int hash = Current.Game != null ? System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(Current.Game) : 0;
+            if (hash != activeGameHash)
+            {
+                activeGameHash = hash;
+                activeBossCount = 0;
+            }
+        }
+
         public int realmSlot = -1;
+        public float powerScale = 1.0f;
         private bool droppedLoot;
+        private bool countedActive;
 
         // Combat skill timers & locked telegraphed cast
         private int nextPrimaryTick;
@@ -41,7 +65,37 @@ namespace TorannMagic.AetherRealms
         private bool usedPhaseTrigger;
         private List<IntVec3> pendingFanCells = new List<IntVec3>();
 
-        public override string CompLabelInBracketsExtra => "TM_AR_BossTag".Translate();
+        public override string CompLabelInBracketsExtra
+        {
+            get
+            {
+                int tier = AetherRealmScaling.TierForScale(powerScale);
+                if (powerScale <= 1.05f) return "TM_AR_BossTag".Translate();
+                return "TM_AR_BossTagTier".Translate(tier, powerScale.ToString("0.0"));
+            }
+        }
+
+        private void RegisterActiveBoss()
+        {
+            EnsureCurrentGame();
+            if (countedActive || Pawn == null || Pawn.Dead) return;
+            countedActive = true;
+            activeBossCount++;
+        }
+
+        private void UnregisterActiveBoss()
+        {
+            EnsureCurrentGame();
+            if (!countedActive) return;
+            countedActive = false;
+            if (activeBossCount > 0) activeBossCount--;
+        }
+
+        public override void CompPostPostAdd(DamageInfo? dinfo)
+        {
+            base.CompPostPostAdd(dinfo);
+            RegisterActiveBoss();
+        }
 
         public override void CompPostTick(ref float severityAdjustment)
         {
@@ -336,33 +390,35 @@ namespace TorannMagic.AetherRealms
         {
             Map map = caster.Map;
             Color tint = AetherRealmProfiles.ForSlot(realmSlot).TintColor;
+            float dmgMult = AetherRealmScaling.BossSkillDamageMultiplier(powerScale);
+            float healMult = AetherRealmScaling.BossHealMultiplier(powerScale);
 
             if (skill == SkillPrimary)
             {
                 switch (realmSlot)
                 {
                     case TMAetherImpurityRegistry.SlotAnimaGrace:
-                        ResolveSporeBloom(caster, map, cell, tint);
+                        ResolveSporeBloom(caster, map, cell, tint, dmgMult);
                         nextPrimaryTick = now + 780;
                         break;
 
                     case TMAetherImpurityRegistry.SlotWildSurge:
-                        ResolveChainSurge(caster, map, cell, tint);
+                        ResolveChainSurge(caster, map, cell, tint, dmgMult);
                         nextPrimaryTick = now + 690;
                         break;
 
                     case TMAetherImpurityRegistry.SlotNecrotic:
-                        ResolveMiasmaWave(caster, map, cell, tint);
+                        ResolveMiasmaWave(caster, map, cell, tint, dmgMult);
                         nextPrimaryTick = now + 750;
                         break;
 
                     case TMAetherImpurityRegistry.SlotVoidHaze:
-                        ResolveDistortionPulse(caster, map, tint);
+                        ResolveDistortionPulse(caster, map, tint, dmgMult);
                         nextPrimaryTick = now + 720;
                         break;
 
                     default:
-                        ResolvePrismaticVolley(caster, map, cell, fanCells, tint);
+                        ResolvePrismaticVolley(caster, map, cell, fanCells, tint, dmgMult);
                         nextPrimaryTick = now + 720;
                         break;
                 }
@@ -372,34 +428,34 @@ namespace TorannMagic.AetherRealms
                 switch (realmSlot)
                 {
                     case TMAetherImpurityRegistry.SlotAnimaGrace:
-                        ResolveGroveSymbiosis(caster, map, tint);
+                        ResolveGroveSymbiosis(caster, map, tint, healMult);
                         nextSecondaryTick = now + 1080;
                         break;
 
                     case TMAetherImpurityRegistry.SlotWildSurge:
-                        ResolveTempestLunge(caster, map, cell, tint);
+                        ResolveTempestLunge(caster, map, cell, tint, dmgMult);
                         nextSecondaryTick = now + 900;
                         break;
 
                     case TMAetherImpurityRegistry.SlotNecrotic:
-                        ResolveCarrionHarvest(caster, map, cell, tint);
+                        ResolveCarrionHarvest(caster, map, cell, tint, dmgMult, healMult);
                         nextSecondaryTick = now + 600;
                         break;
 
                     case TMAetherImpurityRegistry.SlotVoidHaze:
-                        ResolveVoidBlink(caster, map, cell, tint);
+                        ResolveVoidBlink(caster, map, cell, tint, dmgMult);
                         nextSecondaryTick = now + 960;
                         break;
 
                     default:
-                        ResolveAetherBarrier(caster, map, tint);
+                        ResolveAetherBarrier(caster, map, tint, dmgMult);
                         nextSecondaryTick = now + 99999;
                         break;
                 }
             }
         }
 
-        private static void ResolvePrismaticVolley(Pawn caster, Map map, IntVec3 primaryCell, List<IntVec3> fanCells, Color tint)
+        private static void ResolvePrismaticVolley(Pawn caster, Map map, IntVec3 primaryCell, List<IntVec3> fanCells, Color tint, float dmgMult)
         {
             DamageDef arcane = AetherSkillUtility.ResolveDamage("TM_Arcane", DamageDefOf.Frostbite);
             var hitPawns = new HashSet<Pawn>();
@@ -418,12 +474,12 @@ namespace TorannMagic.AetherRealms
                 for (int v = 0; v < victims.Count; v++)
                 {
                     if (!hitPawns.Add(victims[v])) continue;
-                    victims[v].TakeDamage(new DamageInfo(arcane, 7.0f, 0.25f, -1f, caster));
+                    victims[v].TakeDamage(new DamageInfo(arcane, 7.0f * dmgMult, 0.25f, -1f, caster));
                 }
             }
         }
 
-        private static void ResolveAetherBarrier(Pawn caster, Map map, Color tint)
+        private static void ResolveAetherBarrier(Pawn caster, Map map, Color tint, float dmgMult)
         {
             AetherSkillUtility.ApplyHediff(caster, "TM_AR_BossBarrierHD", 1.0f);
             AetherShaderVfx.SpawnBossSecondaryImpact(map, -1, caster.DrawPos, caster.DrawPos, 3.5f);
@@ -434,12 +490,12 @@ namespace TorannMagic.AetherRealms
             for (int i = 0; i < nearby.Count; i++)
             {
                 Pawn t = nearby[i];
-                t.TakeDamage(new DamageInfo(arcane, 5.0f, 0.15f, -1f, caster));
+                t.TakeDamage(new DamageInfo(arcane, 5.0f * dmgMult, 0.15f, -1f, caster));
                 t.stances?.stunner?.StunFor(35, caster);
             }
         }
 
-        private static void ResolveSporeBloom(Pawn caster, Map map, IntVec3 cell, Color tint)
+        private static void ResolveSporeBloom(Pawn caster, Map map, IntVec3 cell, Color tint, float dmgMult)
         {
             if (!cell.IsValid || !cell.InBounds(map)) return;
             DamageDef toxin = AetherSkillUtility.ResolveDamage("TM_Toxin", DamageDefOf.Burn);
@@ -452,13 +508,13 @@ namespace TorannMagic.AetherRealms
                 AetherSkillUtility.ApplyHediff(t, "TM_AR_BindHD", 0.80f);
                 if (HediffDefOf.ToxicBuildup != null)
                     HealthUtility.AdjustSeverity(t, HediffDefOf.ToxicBuildup, 0.06f);
-                t.TakeDamage(new DamageInfo(toxin, 3.5f, 0f, -1f, caster));
+                t.TakeDamage(new DamageInfo(toxin, 3.5f * dmgMult, 0f, -1f, caster));
             }
         }
 
-        private static void ResolveGroveSymbiosis(Pawn caster, Map map, Color tint)
+        private static void ResolveGroveSymbiosis(Pawn caster, Map map, Color tint, float healMult)
         {
-            AetherSkillUtility.HealPawnMinorInjuries(caster, 14f);
+            AetherSkillUtility.HealPawnMinorInjuries(caster, 14f * healMult);
             AetherShaderVfx.SpawnBossSecondaryImpact(map, TMAetherImpurityRegistry.SlotAnimaGrace, caster.DrawPos, caster.DrawPos, 5.0f);
             AetherSkillUtility.ThrowTelegraphRing(map, caster.DrawPos, 5.0f, tint, 14);
 
@@ -469,14 +525,14 @@ namespace TorannMagic.AetherRealms
                 if (ally == null || ally == caster || ally.Dead || ally.Downed) continue;
                 if (ally.Position.DistanceToSquared(caster.Position) > 64f) continue;
                 if (!AetherSkillUtility.HasRealmMutantHediff(ally)) continue;
-                AetherSkillUtility.HealPawnMinorInjuries(ally, 6f);
+                AetherSkillUtility.HealPawnMinorInjuries(ally, 6f * healMult);
                 AetherSkillUtility.ApplyHediff(ally, "TM_AR_BossHasteHD", 1.0f);
                 AetherShaderVfx.SpawnMinorCastImpact(map, TMAetherImpurityRegistry.SlotAnimaGrace, caster.DrawPos, ally.DrawPos, isSplit: true);
                 FleckMaker.ThrowDustPuffThick(ally.DrawPos, map, 0.85f, tint);
             }
         }
 
-        private static void ResolveChainSurge(Pawn caster, Map map, IntVec3 lockedCell, Color tint)
+        private static void ResolveChainSurge(Pawn caster, Map map, IntVec3 lockedCell, Color tint, float dmgMult)
         {
             if (!lockedCell.IsValid || !lockedCell.InBounds(map)) return;
             DamageDef lightning = AetherSkillUtility.ResolveDamage("TM_Lightning", DamageDefOf.Burn);
@@ -492,7 +548,7 @@ namespace TorannMagic.AetherRealms
             Pawn current = initialHits[0];
             Vector3 fromPos = strikePos;
             var hit = new HashSet<Pawn>();
-            float[] damages = { 8.0f, 6.0f, 4.5f };
+            float[] damages = { 8.0f * dmgMult, 6.0f * dmgMult, 4.5f * dmgMult };
 
             for (int bounce = 0; bounce < damages.Length && current != null; bounce++)
             {
@@ -522,7 +578,7 @@ namespace TorannMagic.AetherRealms
             }
         }
 
-        private static void ResolveTempestLunge(Pawn caster, Map map, IntVec3 dest, Color tint)
+        private static void ResolveTempestLunge(Pawn caster, Map map, IntVec3 dest, Color tint, float dmgMult)
         {
             if (!dest.IsValid || !dest.InBounds(map)) return;
             if (!dest.Walkable(map) || dest.GetFirstPawn(map) != null)
@@ -542,12 +598,12 @@ namespace TorannMagic.AetherRealms
             var victims = AetherSkillUtility.FindColonistsInRadius(map, dest, 2.5f);
             for (int i = 0; i < victims.Count; i++)
             {
-                victims[i].TakeDamage(new DamageInfo(elec, 6.0f, 0.15f, -1f, caster));
+                victims[i].TakeDamage(new DamageInfo(elec, 6.0f * dmgMult, 0.15f, -1f, caster));
                 victims[i].stances?.stunner?.StunFor(30, caster);
             }
         }
 
-        private static void ResolveMiasmaWave(Pawn caster, Map map, IntVec3 cell, Color tint)
+        private static void ResolveMiasmaWave(Pawn caster, Map map, IntVec3 cell, Color tint, float dmgMult)
         {
             if (!cell.IsValid || !cell.InBounds(map)) return;
             DamageDef decay = AetherSkillUtility.ResolveDamage("TM_DecayDD", AetherSkillUtility.ResolveDamage("TM_Toxin", DamageDefOf.Burn));
@@ -559,13 +615,13 @@ namespace TorannMagic.AetherRealms
             for (int i = 0; i < victims.Count; i++)
             {
                 Pawn t = victims[i];
-                t.TakeDamage(new DamageInfo(decay, 6.0f, 0.15f, -1f, caster));
+                t.TakeDamage(new DamageInfo(decay, 6.0f * dmgMult, 0.15f, -1f, caster));
                 if (HediffDefOf.ToxicBuildup != null)
                     HealthUtility.AdjustSeverity(t, HediffDefOf.ToxicBuildup, 0.10f);
             }
         }
 
-        private static void ResolveCarrionHarvest(Pawn caster, Map map, IntVec3 cell, Color tint)
+        private static void ResolveCarrionHarvest(Pawn caster, Map map, IntVec3 cell, Color tint, float dmgMult, float healMult)
         {
             if (!cell.IsValid || !cell.InBounds(map)) cell = caster.Position;
             Corpse corpse = FindNearbyMutantCorpse(caster, 9.5f);
@@ -580,16 +636,16 @@ namespace TorannMagic.AetherRealms
             AetherShaderVfx.SpawnBossSecondaryImpact(map, TMAetherImpurityRegistry.SlotNecrotic, caster.DrawPos, cell.ToVector3Shifted(), 3.0f);
             AetherSkillUtility.EmitImpurityDisk(map, cell, 2, TMAetherImpurityRegistry.SlotNecrotic, 0.30f);
             AetherSkillUtility.ThrowTelegraphRing(map, cell.ToVector3Shifted(), 3.0f, tint, 14);
-            AetherSkillUtility.HealPawnMinorInjuries(caster, 18f);
+            AetherSkillUtility.HealPawnMinorInjuries(caster, 18f * healMult);
 
             var victims = AetherSkillUtility.FindColonistsInRadius(map, cell, 3.0f);
             for (int i = 0; i < victims.Count; i++)
             {
-                victims[i].TakeDamage(new DamageInfo(blast, 8.0f, 0.2f, -1f, caster));
+                victims[i].TakeDamage(new DamageInfo(blast, 8.0f * dmgMult, 0.2f, -1f, caster));
             }
         }
 
-        private static void ResolveDistortionPulse(Pawn caster, Map map, Color tint)
+        private static void ResolveDistortionPulse(Pawn caster, Map map, Color tint, float dmgMult)
         {
             DamageDef dist = AetherSkillUtility.ResolveDamage("TM_DistortionDD", DamageDefOf.Blunt);
             AetherShaderVfx.SpawnBossPrimaryImpact(map, TMAetherImpurityRegistry.SlotVoidHaze, caster.DrawPos, caster.DrawPos, 4.8f);
@@ -600,12 +656,12 @@ namespace TorannMagic.AetherRealms
             for (int i = 0; i < victims.Count; i++)
             {
                 Pawn t = victims[i];
-                t.TakeDamage(new DamageInfo(dist, 6.5f, 0.25f, -1f, caster));
+                t.TakeDamage(new DamageInfo(dist, 6.5f * dmgMult, 0.25f, -1f, caster));
                 AetherSkillUtility.ApplyHediff(t, "TM_AR_DreadHD", 0.85f);
             }
         }
 
-        private static void ResolveVoidBlink(Pawn caster, Map map, IntVec3 preferred, Color tint)
+        private static void ResolveVoidBlink(Pawn caster, Map map, IntVec3 preferred, Color tint, float dmgMult)
         {
             if (!preferred.IsValid || !preferred.InBounds(map)) return;
             if (!preferred.Walkable(map) || preferred.GetFirstPawn(map) != null)
@@ -626,7 +682,7 @@ namespace TorannMagic.AetherRealms
             var victims = AetherSkillUtility.FindColonistsInRadius(map, preferred, 2.2f);
             for (int i = 0; i < victims.Count; i++)
             {
-                victims[i].TakeDamage(new DamageInfo(shadow, 5.0f, 0.2f, -1f, caster));
+                victims[i].TakeDamage(new DamageInfo(shadow, 5.0f * dmgMult, 0.2f, -1f, caster));
                 AetherSkillUtility.ApplyHediff(victims[i], "TM_AR_DreadHD", 0.60f);
             }
         }
@@ -651,12 +707,14 @@ namespace TorannMagic.AetherRealms
         public override void CompPostPostRemoved()
         {
             base.CompPostPostRemoved();
+            UnregisterActiveBoss();
             ClearPending();
         }
 
         public override void Notify_PawnDied(DamageInfo? dinfo, Hediff culprit = null)
         {
             base.Notify_PawnDied(dinfo, culprit);
+            UnregisterActiveBoss();
             ClearPending();
             if (droppedLoot) return;
             droppedLoot = true;
@@ -667,13 +725,19 @@ namespace TorannMagic.AetherRealms
             if (map == null || !pos.IsValid || !pos.InBounds(map)) return;
 
             AetherRealmProfile profile = AetherRealmProfiles.ForSlot(realmSlot);
+            float rewardMult = AetherRealmScaling.RewardMultiplier(powerScale);
 
             ThingDef crystalDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.PrimaryCrystalDef);
             if (crystalDef != null && profile.MiniBossDropCrystalCount > 0)
             {
-                Thing stack = ThingMaker.MakeThing(crystalDef);
-                stack.stackCount = Mathf.Min(crystalDef.stackLimit, profile.MiniBossDropCrystalCount);
-                GenPlace.TryPlaceThing(stack, pos, map, ThingPlaceMode.Near);
+                int crystalCount = Mathf.RoundToInt(profile.MiniBossDropCrystalCount * rewardMult);
+                AetherRealmScaling.SpawnStacked(crystalDef, crystalCount, pos, map);
+            }
+
+            ThingDef magicyteDef = DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte");
+            if (magicyteDef != null)
+            {
+                AetherRealmScaling.SpawnStacked(magicyteDef, Mathf.RoundToInt(35f * rewardMult), pos, map);
             }
 
             if (!profile.MiniBossAtlasDropDef.NullOrEmpty())
@@ -681,7 +745,8 @@ namespace TorannMagic.AetherRealms
                 ThingDef atlasDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.MiniBossAtlasDropDef);
                 if (atlasDef != null)
                 {
-                    GenPlace.TryPlaceThing(ThingMaker.MakeThing(atlasDef), pos, map, ThingPlaceMode.Near);
+                    int atlasCount = 1 + (powerScale >= 3.0f ? 1 : 0) + (powerScale >= 5.5f ? 1 : 0);
+                    AetherRealmScaling.SpawnStacked(atlasDef, atlasCount, pos, map);
                 }
             }
 
@@ -716,6 +781,7 @@ namespace TorannMagic.AetherRealms
         {
             base.CompExposeData();
             Scribe_Values.Look(ref realmSlot, "TM_ar_bossRealmSlot", -1);
+            Scribe_Values.Look(ref powerScale, "TM_ar_bossPowerScale", 1.0f);
             Scribe_Values.Look(ref droppedLoot, "TM_ar_bossDroppedLoot", false);
             Scribe_Values.Look(ref nextPrimaryTick, "TM_ar_bossNextPrimary", 0);
             Scribe_Values.Look(ref nextSecondaryTick, "TM_ar_bossNextSecondary", 0);
@@ -727,8 +793,11 @@ namespace TorannMagic.AetherRealms
             Scribe_References.Look(ref pendingTarget, "TM_ar_bossPendingTarget");
             Scribe_Values.Look(ref usedPhaseTrigger, "TM_ar_bossUsedPhase", false);
             Scribe_Collections.Look(ref pendingFanCells, "TM_ar_bossFanCells", LookMode.Value);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && pendingFanCells == null)
-                pendingFanCells = new List<IntVec3>();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (pendingFanCells == null) pendingFanCells = new List<IntVec3>();
+                RegisterActiveBoss();
+            }
         }
     }
 }

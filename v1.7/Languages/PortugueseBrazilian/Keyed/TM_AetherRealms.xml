@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>Fenda de Éter Colapsada: {0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>Ninguém entrou na fenda de {0} em 2 dias. Ela colapsou violentamente sem devolver Éter, ejetando até {1} criaturas mutadas ao lado do portal!</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>Não é possível colapsar enquanto {0} estação(ões) de golem adormecido permanecerem dentro do reino. Acorde-os e retire-os primeiro.</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>Chefe do Reino · T{0} ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>Nível do reino: T{0} ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

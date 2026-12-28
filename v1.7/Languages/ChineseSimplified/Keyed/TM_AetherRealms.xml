@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>以太裂隙已坍缩：{0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>2 天内无人进入 {0} 裂隙。它已剧烈坍缩且未返还任何以太，并在传送门旁喷涌出最多 {1} 只变异生物！</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>尚有 {0} 座休眠魔像工作站留存在位面内，无法坍缩裂隙。请先唤醒并带回魔像。</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>界域首领 · {0}阶 ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>界域等级：{0}阶 ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

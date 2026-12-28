@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>Aether Rift Collapsed: {0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>Nobody entered the {0} rift within 2 days. It has collapsed violently without refunding Aether, ejecting up to {1} mutated creatures beside the portal!</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>Cannot collapse while {0} dormant golem workstation(s) remain inside the realm. Wake and withdraw them first.</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>Realm Boss · T{0} ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>Realm tier: T{0} ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

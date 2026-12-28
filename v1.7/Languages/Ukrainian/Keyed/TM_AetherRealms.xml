@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>Ефірний розлом згорнувся: {0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>Протягом 2 днів ніхто не увійшов у розлом «{0}». Він раптово згорнувся без повернення ефіру, викинувши до {1} мутованих істот просто біля порталу!</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>Неможливо згорнути, доки всередині світу залишаються сплячі станції големів ({0}). Спочатку розбудіть і виведіть їх.</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>Бос Світу · T{0} ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>Рівень світу: T{0} ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

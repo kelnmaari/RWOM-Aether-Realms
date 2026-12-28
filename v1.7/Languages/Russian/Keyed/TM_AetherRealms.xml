@@ -116,4 +116,6 @@
   <TM_AR_ExpiredUnenteredLabel>Разлом схлопнулся: {0}</TM_AR_ExpiredUnenteredLabel>
   <TM_AR_ExpiredUnenteredText>В разлом «{0}» никто не вошёл за 2 суток. Он резко схлопнулся без возврата эфира, выбросив до {1} мутантов рядом с вратами!</TM_AR_ExpiredUnenteredText>
   <TM_AR_GolemStationInside>Нельзя закрыть разлом, пока внутри остаётся спящих станций големов: {0}. Сначала разбудите и выведите их.</TM_AR_GolemStationInside>
+  <TM_AR_BossTagTier>Босс Мира · T{0} ({1}x)</TM_AR_BossTagTier>
+  <TM_AR_ReliquaryTier>Уровень мира: T{0} ({1}x)</TM_AR_ReliquaryTier>
 </LanguageData>

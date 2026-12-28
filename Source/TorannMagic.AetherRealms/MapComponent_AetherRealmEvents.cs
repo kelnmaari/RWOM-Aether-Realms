@@ -38,6 +38,8 @@ namespace TorannMagic.AetherRealms
         public int initialCreatureCount;
         public int requiredKillsForBoss;
         public int currentKilledCount;
+        public float colonyWealth = 100000f;
+        public float powerScale = 1.0f;
         private bool stragglersAlerted;
 
         private int enteredTick = -1;
@@ -81,11 +83,13 @@ namespace TorannMagic.AetherRealms
         public float SafeZoneRechargeProgress =>
             safeZoneActive ? 1f : Mathf.Clamp01(safeZoneRechargeTicks / (float)SafeZoneRechargeTicks);
 
-        public void InitializeBossPhase(int slot, bool twinBoss, int totalInitialCreatures)
+        public void InitializeBossPhase(int slot, bool twinBoss, int totalInitialCreatures, float homeWealth = 100000f)
         {
             InvalidateRealmMapCache();
             realmSlot = slot;
             isTwinBossRift = twinBoss;
+            colonyWealth = Mathf.Max(0f, homeWealth);
+            powerScale = AetherRealmScaling.ComputeEffectiveScale(colonyWealth);
             initialCreatureCount = Mathf.Max(1, totalInitialCreatures);
             requiredKillsForBoss = Mathf.Max(1, Mathf.CeilToInt(initialCreatureCount * BossClearThreshold));
             currentKilledCount = 0;
@@ -270,6 +274,7 @@ namespace TorannMagic.AetherRealms
                     if (rel != null)
                     {
                         rel.realmSlot = profile.FluidSlot;
+                        rel.powerScale = powerScale;
                         GenSpawn.Spawn(rel, rp, map, Rot4.North, WipeMode.Vanish);
                         var rgl = rel.TryGetComp<CompGlower>();
                         if (rgl != null) rgl.GlowColor = new ColorInt(255, 212, 96, 0);
@@ -319,7 +324,11 @@ namespace TorannMagic.AetherRealms
                     {
                         var bossHd = boss.health.AddHediff(bossHediffDef) as HediffWithComps;
                         var bossComp = bossHd?.TryGetComp<HediffComp_AetherBoss>();
-                        if (bossComp != null) bossComp.realmSlot = profile.FluidSlot;
+                        if (bossComp != null)
+                        {
+                            bossComp.realmSlot = profile.FluidSlot;
+                            bossComp.powerScale = powerScale;
+                        }
                     }
                     AetherSkillUtility.SuppressNeeds(boss);
                     if (bossFaction == null || !bossFaction.HostileTo(Faction.OfPlayer))
@@ -328,6 +337,27 @@ namespace TorannMagic.AetherRealms
                     }
                     AetherShaderVfx.SpawnPortalStabilizingPulse(map, profile.FluidSlot, boss.DrawPos, 0.9f);
                     firstBossPos = spawnCell;
+                }
+
+                // Spawn scaled sanctuary escorts on Tier III+ ($300k+) so late-game bosses aren't fought alone
+                if (powerScale >= 2.0f && validKinds.Count > 0)
+                {
+                    int escorts = Mathf.Clamp(Mathf.FloorToInt(powerScale), 2, 6);
+                    for (int e = 0; e < escorts; e++)
+                    {
+                        PawnKindDef eKind = validKinds[Mathf.Min(validKinds.Count - 1, Rand.Range(Mathf.Max(0, validKinds.Count - 3), validKinds.Count))];
+                        IntVec3 eSpot = firstBossPos + new IntVec3((e % 3 - 1) * 3, 0, -2 - (e / 3) * 2);
+                        if (!eSpot.InBounds(map) || !eSpot.Walkable(map) || eSpot.GetFirstPawn(map) != null)
+                        {
+                            if (!CellFinder.TryFindRandomCellNear(firstBossPos, map, 4, c => c.InBounds(map) && c.Walkable(map) && c.GetFirstPawn(map) == null, out eSpot))
+                                continue;
+                        }
+                        Pawn escort = PawnGenerator.GeneratePawn(eKind, faction: null);
+                        GenSpawn.Spawn(escort, eSpot, map);
+                        if (mutantDef != null) escort.health.AddHediff(mutantDef);
+                        AetherSkillUtility.SuppressNeeds(escort);
+                        escort.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+                    }
                 }
             }
 
@@ -495,7 +525,8 @@ namespace TorannMagic.AetherRealms
                     out IntVec3 spot))
                 {
                     Thing st = ThingMaker.MakeThing(crystalDef);
-                    st.stackCount = Rand.RangeInclusive(2, 4);
+                    float rMult = AetherRealmScaling.RewardMultiplier(powerScale);
+                    st.stackCount = Mathf.Min(crystalDef.stackLimit, Mathf.RoundToInt(Rand.RangeInclusive(2, 4) * rMult));
                     GenPlace.TryPlaceThing(st, spot, map, ThingPlaceMode.Near);
                     AetherShaderVfx.SpawnTeleportArrivalBurst(map, prof.FluidSlot, map.Center.ToVector3Shifted(), spot.ToVector3Shifted());
                     Find.LetterStack?.ReceiveLetter(
@@ -528,7 +559,8 @@ namespace TorannMagic.AetherRealms
             HediffDef mutDef = DefDatabase<HediffDef>.GetNamedSilentFail(prof.MutantHediffDef);
             int spawned = 0;
             IntVec3 anchor = IntVec3.Invalid;
-            for (int i = 0; i < 2; i++)
+            int echoCount = Mathf.Clamp(Mathf.RoundToInt(2f + Mathf.Max(0f, powerScale - 1f) * 0.6f), 2, 6);
+            for (int i = 0; i < echoCount; i++)
             {
                 if (!Building_AetherRiftGate.TryFindEmergenceCell(map, map.Center + new IntVec3(0, 0, -14), out IntVec3 c))
                     continue;
@@ -567,6 +599,8 @@ namespace TorannMagic.AetherRealms
             Scribe_Values.Look(ref initialCreatureCount, "TM_ar_initCnt", 0);
             Scribe_Values.Look(ref requiredKillsForBoss, "TM_ar_reqKills", 0);
             Scribe_Values.Look(ref currentKilledCount, "TM_ar_curKills", 0);
+            Scribe_Values.Look(ref colonyWealth, "TM_ar_colonyWealth", 100000f);
+            Scribe_Values.Look(ref powerScale, "TM_ar_powerScale", 1.0f);
             Scribe_Values.Look(ref stragglersAlerted, "TM_ar_stragAlert", false);
             Scribe_Values.Look(ref enteredTick, "TM_ar_evEntered", -1);
             Scribe_Values.Look(ref bossClearedTick, "TM_ar_evBossClr", -1);
