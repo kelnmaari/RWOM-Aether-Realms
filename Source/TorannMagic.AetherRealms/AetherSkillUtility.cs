@@ -177,37 +177,54 @@ namespace TorannMagic.AetherRealms
         }
 
         private static Game lastMutantGame;
-        private static readonly HashSet<int> activeMutantPawnIds = new HashSet<int>();
+        private static readonly Dictionary<int, int> activeMutantSlots = new Dictionary<int, int>(64);
 
         private static void EnsureMutantGame()
         {
             Game cur = Current.Game;
             if (!ReferenceEquals(cur, lastMutantGame))
             {
-                activeMutantPawnIds.Clear();
+                activeMutantSlots.Clear();
                 lastMutantGame = cur;
             }
         }
 
-        public static void RegisterMutant(Pawn pawn)
+        public static bool HasAnyActiveMutant
+        {
+            get
+            {
+                EnsureMutantGame();
+                return activeMutantSlots.Count > 0;
+            }
+        }
+
+        public static void RegisterMutant(Pawn pawn, int fluidSlot)
         {
             if (pawn == null) return;
             EnsureMutantGame();
-            activeMutantPawnIds.Add(pawn.thingIDNumber);
+            activeMutantSlots[pawn.thingIDNumber] = fluidSlot;
         }
 
         public static void UnregisterMutant(Pawn pawn)
         {
             if (pawn == null) return;
             EnsureMutantGame();
-            activeMutantPawnIds.Remove(pawn.thingIDNumber);
+            activeMutantSlots.Remove(pawn.thingIDNumber);
+        }
+
+        public static bool TryGetMutantSlot(Pawn pawn, out int fluidSlot)
+        {
+            fluidSlot = AetherAffinityCounters.SlotPure;
+            if (pawn == null) return false;
+            EnsureMutantGame();
+            return activeMutantSlots.Count > 0 && activeMutantSlots.TryGetValue(pawn.thingIDNumber, out fluidSlot);
         }
 
         public static bool HasRealmMutantHediff(Pawn pawn)
         {
             if (pawn == null) return false;
             EnsureMutantGame();
-            if (activeMutantPawnIds.Count == 0 || !activeMutantPawnIds.Contains(pawn.thingIDNumber))
+            if (activeMutantSlots.Count == 0 || !activeMutantSlots.ContainsKey(pawn.thingIDNumber))
                 return false;
             var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs == null) return false;
@@ -216,7 +233,7 @@ namespace TorannMagic.AetherRealms
                 if (hediffs[i] is HediffWithComps hwc && hwc.TryGetComp<HediffComp_AetherMutant>() != null)
                     return true;
             }
-            activeMutantPawnIds.Remove(pawn.thingIDNumber);
+            activeMutantSlots.Remove(pawn.thingIDNumber);
             return false;
         }
 

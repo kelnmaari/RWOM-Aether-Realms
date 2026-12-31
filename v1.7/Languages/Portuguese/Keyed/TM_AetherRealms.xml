@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>Não é possível colapsar enquanto {0} estação(ões) de golem adormecido permanecerem dentro do reino. Acorde-os e retire-os primeiro.</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>Chefe do Reino · T{0} ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>Nível do reino: T{0} ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>Profundidade {0} (saque x{1}, bónus em risco: {2})</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>Recorde de profundidade: {0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>Despertar do chefe: {0}% ({1} criaturas restantes)</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>Tão perto! Integridade do chefe: {0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>Descer à Profundidade {0}</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>Aprofunde a fenda sem a fechar. Profundidade {0}: saque x{1}, força inimiga x{2}. Profundidade 4+ garante Chefes Gémeos.</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>Descer à Profundidade {0}?\nMultiplicador de saque: x{1}\nForça inimiga: x{2}\nBónus em risco: {3} (perdido se a fenda colapsar antes da vitória).\nProfundidade 4+ garante Chefes Gémeos.</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — Profundidade {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>A fenda aprofunda-se para o nível {0}! Novos guardiões emergem no reino.\nMultiplicador de saque: x{1}\nForça inimiga: x{2}\nBónus em risco: {3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>Bónus da Profundidade {0} assegurado: {1} cristais de aspeto e {2} Magicyte Bruto!</TM_AR_DepthBonusBankedMsg>
 </LanguageData>

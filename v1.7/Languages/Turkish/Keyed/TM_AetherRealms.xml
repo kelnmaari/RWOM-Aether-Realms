@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>Diyar içinde {0} uykudaki golem istasyonu kalmışken çökertilemez. Önce onları uyandırıp geri çekin.</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>Diyar Bossu · T{0} ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>Diyar kademesi: T{0} ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>Derinlik {0} (ganimet x{1}, riskteki bonus: {2})</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>En iyi derinlik: {0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>Boss uyanışı: {0}% (kalan yaratık: {1})</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>Çok yakın! Boss sağlığı: {0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>Derinlik {0}'e İn</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>Yarığı kapatmadan yerinde derinleş. Derinlik {0}: ganimet x{1}, düşman gücü x{2}. Derinlik 4+ İkiz Boss garanti eder.</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>Derinlik {0}'e inilsin mi?\nGanimet çarpanı: x{1}\nDüşman gücü: x{2}\nRiskteki bonus: {3} (zaferden önce yarık çökerse kaybolur).\nDerinlik 4+ İkiz Boss garanti eder.</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — Derinlik {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>Yarık Derinlik {0}'e iniyor! Diyarda yeni muhafızlar beliriyor.\nGanimet çarpanı: x{1}\nDüşman gücü: x{2}\nRiskteki bonus: {3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>Derinlik {0} bonusu güvenceye alındı: {1} boyut kristali ve {2} ham majisit!</TM_AR_DepthBonusBankedMsg>
 </LanguageData>

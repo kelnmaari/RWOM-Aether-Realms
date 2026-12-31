@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>Неможливо згорнути, доки всередині світу залишаються сплячі станції големів ({0}). Спочатку розбудіть і виведіть їх.</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>Бос Світу · T{0} ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>Рівень світу: T{0} ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>Глибина {0} (здобич x{1}, не зафіксований бонус: {2})</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>Рекорд глибини: {0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>Пробудження боса: {0}% (лишилося істот: {1})</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>Майже готово! Здоров'я боса: {0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>Пірнути на глибину {0}</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>Поглибити поточний розлом без закриття. Глибина {0}: здобич x{1}, сила ворогів x{2}. На глибині 4+ гарантовані подвійні боси.</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>Спуститися на глибину {0}?\nМножник здобичі: x{1}\nСила ворогів: x{2}\nБонус на кону: {3} (згорить у разі провалу до перемоги).\nНа глибині 4+ гарантовані подвійні боси.</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — глибина {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>Розлом поглиблюється до рівня {0}! Нові вартові пробуджуються.\nМножник здобичі: x{1}\nСила ворогів: x{2}\nБонус на кону: {3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>Бонус глибини {0} зафіксовано: {1} кристалів аспекту та {2} сирого маджисіту!</TM_AR_DepthBonusBankedMsg>
 </LanguageData>

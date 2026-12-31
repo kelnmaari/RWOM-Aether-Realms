@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 using RimWorld;
+using TorannMagic.AetherFlow;
 using UnityEngine;
 using Verse;
 
@@ -67,6 +68,24 @@ namespace TorannMagic.AetherRealms
         public static float RewardMultiplier(float scale) =>
             Mathf.Clamp(1.0f + Mathf.Max(0f, scale - 1.0f) * 0.48f, 0.8f, 4.5f);
 
+        public static float DepthLootMultiplier(int depth)
+        {
+            if (depth <= 1) return 1.0f;
+            if (depth == 2) return 1.5f;
+            if (depth == 3) return 2.5f;
+            return 4.0f;
+        }
+
+        public static float DepthPowerScale(int depth)
+        {
+            if (depth <= 1) return 1.0f;
+            if (depth == 2) return 1.25f;
+            if (depth == 3) return 1.55f;
+            return 1.95f;
+        }
+
+        public static bool DepthForcesTwinBoss(int depth) => depth >= 4;
+
         public static void SpawnStacked(ThingDef def, int totalCount, IntVec3 pos, Map map)
         {
             if (def == null || totalCount <= 0 || map == null || !pos.IsValid) return;
@@ -82,24 +101,27 @@ namespace TorannMagic.AetherRealms
             }
         }
 
-        internal static void ApplyBossDamageMitigation(Pawn boss, ref DamageInfo dinfo)
+        internal static bool ApplyBossDamageMitigation(Pawn boss, ref DamageInfo dinfo, out int bossRealmSlot)
         {
-            if (boss == null || boss.Dead || dinfo.Amount <= 0f) return;
-            if (dinfo.Amount >= 9999f) return; // allow dev Kill / admin removal
-            if (dinfo.Def == DamageDefOf.ExecutionCut || dinfo.Def == DamageDefOf.SurgicalCut) return;
+            bossRealmSlot = AetherAffinityCounters.SlotPure;
+            if (boss == null || boss.Dead || dinfo.Amount <= 0f) return false;
+            if (dinfo.Amount >= 9999f) return false; // allow dev Kill / admin removal
+            if (dinfo.Def == DamageDefOf.ExecutionCut || dinfo.Def == DamageDefOf.SurgicalCut) return false;
 
             HediffDef bossHdDef = AetherRealmsDefCache.BossHd;
-            if (bossHdDef == null) return;
+            if (bossHdDef == null) return false;
             HediffWithComps hd = boss.health?.hediffSet?.GetFirstHediffOfDef(bossHdDef) as HediffWithComps;
-            if (hd == null) return;
+            if (hd == null) return false;
             HediffComp_AetherBoss comp = hd.TryGetComp<HediffComp_AetherBoss>();
-            if (comp == null) return;
+            if (comp == null) return false;
 
+            bossRealmSlot = comp.realmSlot;
             float scale = Mathf.Max(1.0f, comp.powerScale);
             float amount = dinfo.Amount * BossIncomingDamageMultiplier(scale);
             float cap = BossMaxDamagePerHit(boss, scale);
             if (amount > cap) amount = cap;
             dinfo.SetAmount(amount);
+            return true;
         }
     }
 
@@ -117,10 +139,51 @@ namespace TorannMagic.AetherRealms
 
         private static void PreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo)
         {
-            if (HediffComp_AetherBoss.ActiveBossCount <= 0) return;
-            if (__instance == null || dinfo.Amount <= 0f) return;
+            bool hasBosses = HediffComp_AetherBoss.ActiveBossCount > 0;
+            bool hasMutants = AetherSkillUtility.HasAnyActiveMutant;
+            if (!hasBosses && !hasMutants) return;
+            if (__instance == null || dinfo.Amount <= 0f || dinfo.Amount >= 9999f) return;
             if (__instance.Faction == Faction.OfPlayer) return;
-            AetherRealmScaling.ApplyBossDamageMitigation(__instance, ref dinfo);
+
+            bool isRealmTarget = false;
+            int targetSlot = AetherAffinityCounters.SlotPure;
+
+            if (hasMutants && AetherSkillUtility.TryGetMutantSlot(__instance, out int mutSlot))
+            {
+                isRealmTarget = true;
+                targetSlot = mutSlot;
+            }
+
+            if (hasBosses && AetherRealmScaling.ApplyBossDamageMitigation(__instance, ref dinfo, out int bossSlot))
+            {
+                isRealmTarget = true;
+                targetSlot = bossSlot;
+            }
+
+            if (!isRealmTarget) return;
+            if (dinfo.Def == DamageDefOf.ExecutionCut || dinfo.Def == DamageDefOf.SurgicalCut) return;
+
+            int attackSlot = AetherAffinityCounters.ResolveAttackSlotFromDamage(dinfo, out bool isPhysicalMight);
+            float mult = AetherAffinityCounters.EvaluateDamageMultiplier(attackSlot, targetSlot, isPhysicalMight);
+            if (Mathf.Abs(mult - 1.0f) <= 0.01f) return;
+
+            dinfo.SetAmount(dinfo.Amount * mult);
+
+            Map map = __instance.Map;
+            if (map != null && __instance.Spawned)
+            {
+                int now = Find.TickManager?.TicksGame ?? 0;
+                int cd = mult > 1.0f
+                    ? AetherAffinityCounters.FavorableFeedbackCooldownTicks
+                    : AetherAffinityCounters.ResistedFeedbackCooldownTicks;
+                if (AetherAffinityCounters.ShouldShowFeedback(__instance.thingIDNumber, now, cd))
+                {
+                    Color color = mult > 1.0f
+                        ? AetherAffinityCounters.ResolveSlotColor(attackSlot)
+                        : new Color(0.72f, 0.72f, 0.78f);
+                    MoteMaker.ThrowText(__instance.DrawPos, map, $"×{mult:0.00}", color, 1.35f);
+                }
+            }
         }
     }
 }

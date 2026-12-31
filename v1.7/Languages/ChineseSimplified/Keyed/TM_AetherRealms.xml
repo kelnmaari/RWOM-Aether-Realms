@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>尚有 {0} 座休眠魔像工作站留存在位面内，无法坍缩裂隙。请先唤醒并带回魔像。</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>界域首领 · {0}阶 ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>界域等级：{0}阶 ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>深度 {0}（战利品 x{1}，未结算奖励：{2}）</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>最高深度记录：{0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>首领苏醒进度：{0}%（剩余生物：{1}）</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>就差一点！首领生命：{0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>潜入深度 {0}</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>无需关闭裂隙即可原地深入。深度 {0}：战利品 x{1}，敌人强度 x{2}。深度 4+ 必定出现双首领。</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>是否深入至深度 {0}？\n战利品倍率：x{1}\n敌人强度：x{2}\n押上的未结算奖励：{3}（若在胜利前裂隙坍缩将全部丢失）。\n深度 4+ 必定出现双首领。</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — 深度 {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>裂隙下潜至深度 {0}！新的守卫正在领域中苏醒。\n战利品倍率：x{1}\n敌人强度：x{2}\n当前押上奖励：{3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>深度 {0} 奖励已结算：{1} 个属性水晶与 {2} 个原始魔晶！</TM_AR_DepthBonusBankedMsg>
 </LanguageData>

@@ -42,6 +42,14 @@ namespace TorannMagic.AetherRealms
         public float powerScale = 1.0f;
         private bool stragglersAlerted;
 
+        // Press Your Luck: in-place Depth Diving (zero PocketMap regeneration stall)
+        public int realmDepth = 1;
+        public int bestDepthRecord = 1;
+        public int unbankedBonusPoints;
+        private int diveSpawnRemaining;
+        private int diveSpawnNextTick;
+        private const int DiveSpawnStaggerTicks = 55;
+
         private int enteredTick = -1;
         private int bossClearedTick = -1;
         private int nextAmbientLightningTick;
@@ -79,6 +87,8 @@ namespace TorannMagic.AetherRealms
 
         public bool IsAwaitingBossSpawn => bossPhaseState == AetherBossPhase.AwaitingClear;
         public int RemainingKillsToSpawnBoss => Mathf.Max(0, requiredKillsForBoss - currentKilledCount);
+        public bool CanDiveDeeper => bossPhaseState == AetherBossPhase.Defeated && map != null && !Building_AetherReliquary.IsBossAliveOnMap(map);
+        public int DiveSpawnRemaining => diveSpawnRemaining;
 
         public float SafeZoneRechargeProgress =>
             safeZoneActive ? 1f : Mathf.Clamp01(safeZoneRechargeTicks / (float)SafeZoneRechargeTicks);
@@ -89,12 +99,125 @@ namespace TorannMagic.AetherRealms
             realmSlot = slot;
             isTwinBossRift = twinBoss;
             colonyWealth = Mathf.Max(0f, homeWealth);
+            realmDepth = 1;
+            bestDepthRecord = Mathf.Max(bestDepthRecord, 1);
+            unbankedBonusPoints = 0;
+            diveSpawnRemaining = 0;
+            diveSpawnNextTick = 0;
             powerScale = AetherRealmScaling.ComputeEffectiveScale(colonyWealth);
             initialCreatureCount = Mathf.Max(1, totalInitialCreatures);
             requiredKillsForBoss = Mathf.Max(1, Mathf.CeilToInt(initialCreatureCount * BossClearThreshold));
             currentKilledCount = 0;
             stragglersAlerted = false;
             bossPhaseState = AetherBossPhase.AwaitingClear;
+        }
+
+        public bool DiveToNextDepth(out string failReason)
+        {
+            failReason = string.Empty;
+            if (map == null || !CanDiveDeeper)
+            {
+                failReason = "TM_AR_BossLocksRift".TranslateSimple();
+                return false;
+            }
+
+            int nextDepth = realmDepth + 1;
+            realmDepth = nextDepth;
+            if (realmDepth > bestDepthRecord)
+                bestDepthRecord = realmDepth;
+            unbankedBonusPoints += (realmDepth - 1);
+
+            powerScale = AetherRealmScaling.ComputeEffectiveScale(colonyWealth) * AetherRealmScaling.DepthPowerScale(realmDepth);
+            if (AetherRealmScaling.DepthForcesTwinBoss(realmDepth))
+                isTwinBossRift = true;
+
+            int livingNonBoss = CountLivingNonBossMutants();
+            int spawnWave = Mathf.Clamp(Mathf.RoundToInt(Mathf.Max(8, initialCreatureCount) * 1.05f), 8, 42);
+            initialCreatureCount = Mathf.Max(1, livingNonBoss + spawnWave);
+            requiredKillsForBoss = Mathf.Max(1, Mathf.CeilToInt(initialCreatureCount * BossClearThreshold));
+            currentKilledCount = 0;
+            stragglersAlerted = false;
+            echoWaveTriggered = false;
+            bossClearedTick = -1;
+            bossPhaseState = AetherBossPhase.AwaitingClear;
+
+            int now = Find.TickManager?.TicksGame ?? 0;
+            diveSpawnRemaining = spawnWave;
+            diveSpawnNextTick = now + DiveSpawnStaggerTicks;
+
+            AetherRealmProfile prof = AetherRealmProfiles.ForSlot(realmSlot);
+            EnsureSafeZoneCenter();
+            AetherShaderVfx.SpawnPortalStabilizingPulse(map, realmSlot, safeZoneCenter.ToVector3Shifted(), Mathf.Clamp(0.8f + realmDepth * 0.25f, 1.0f, 2.0f));
+            Find.LetterStack?.ReceiveLetter(
+                "TM_AR_DiveStartedLabel".Translate(prof.LabelKey.TranslateSimple(), realmDepth),
+                "TM_AR_DiveStartedText".Translate(
+                    realmDepth,
+                    AetherRealmScaling.DepthLootMultiplier(realmDepth).ToString("0.0"),
+                    AetherRealmScaling.DepthPowerScale(realmDepth).ToString("0.00"),
+                    unbankedBonusPoints),
+                isTwinBossRift ? LetterDefOf.ThreatBig : LetterDefOf.ThreatSmall,
+                new TargetInfo(safeZoneCenter, map));
+            return true;
+        }
+
+        private int CountLivingNonBossMutants()
+        {
+            if (map == null) return 0;
+            HediffDef bossHd = AetherRealmsDefCache.BossHd;
+            int count = 0;
+            var all = map.mapPawns?.AllPawnsSpawned;
+            if (all == null) return 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || p.Faction == Faction.OfPlayer) continue;
+                if (!AetherSkillUtility.HasRealmMutantHediff(p)) continue;
+                if (bossHd != null && p.health?.hediffSet?.HasHediff(bossHd) == true) continue;
+                count++;
+            }
+            return count;
+        }
+
+        public string BuildProgressSummary(bool includeBestRecord = true)
+        {
+            float lootMult = AetherRealmScaling.DepthLootMultiplier(realmDepth);
+            string line = "TM_AR_DepthInspect".Translate(realmDepth, lootMult.ToString("0.0"), unbankedBonusPoints);
+            if (includeBestRecord && bestDepthRecord > 1)
+                line += " | " + "TM_AR_BestDepthInspect".Translate(bestDepthRecord);
+
+            if (bossPhaseState == AetherBossPhase.AwaitingClear)
+            {
+                int pct = requiredKillsForBoss > 0
+                    ? Mathf.Clamp(Mathf.RoundToInt(100f * currentKilledCount / requiredKillsForBoss), 0, 100)
+                    : 0;
+                line += "\n" + "TM_AR_SoCloseKills".Translate(pct, RemainingKillsToSpawnBoss);
+            }
+            else if (bossPhaseState == AetherBossPhase.BossActive && map != null)
+            {
+                float lowestHp = GetLowestLivingBossHpPercent();
+                if (lowestHp >= 0f && lowestHp <= 0.25f)
+                {
+                    line += "\n" + "TM_AR_SoCloseBossHp".Translate(Mathf.RoundToInt(lowestHp * 100f));
+                }
+            }
+            return line;
+        }
+
+        private float GetLowestLivingBossHpPercent()
+        {
+            if (map?.mapPawns == null) return -1f;
+            HediffDef bossHd = AetherRealmsDefCache.BossHd;
+            if (bossHd == null) return -1f;
+            float lowest = 2f;
+            var pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Dead || p.health?.hediffSet?.HasHediff(bossHd) != true) continue;
+                float pct = p.health.summaryHealth?.SummaryHealthPercent ?? 1f;
+                if (pct < lowest) lowest = pct;
+            }
+            return lowest <= 1f ? lowest : -1f;
         }
 
         public void EnsureSafeZoneCenter()
@@ -166,6 +289,12 @@ namespace TorannMagic.AetherRealms
             // 1. Safe Zone check every 15 ticks (cheap: only iterates player colonists inside active pocket map)
             TickSafeZone(now);
 
+            // 1b. In-place Depth Dive staggered creature respawn (1 creature / 55 ticks — zero PocketMap stall)
+            if (diveSpawnRemaining > 0 && now >= diveSpawnNextTick)
+            {
+                StepDiveSpawnQueue(now);
+            }
+
             // 2. Boss clear threshold check every 30 ticks while awaiting boss spawn
             if (bossPhaseState == AetherBossPhase.AwaitingClear && now % 30 == 0)
             {
@@ -231,10 +360,10 @@ namespace TorannMagic.AetherRealms
                 }
             }
 
-            currentKilledCount = Mathf.Clamp(initialCreatureCount - livingNonBoss, 0, initialCreatureCount);
+            currentKilledCount = Mathf.Clamp(initialCreatureCount - (livingNonBoss + diveSpawnRemaining), 0, initialCreatureCount);
 
-            // When <= 5 creatures remain, rouse them into ManhunterPermanent so nobody hides in a distant corner.
-            if (!stragglersAlerted && livingNonBoss > 0 && livingNonBoss <= 5)
+            // When <= 5 creatures remain (and spawn queue finished), rouse them into ManhunterPermanent so nobody hides in a distant corner.
+            if (!stragglersAlerted && diveSpawnRemaining == 0 && livingNonBoss > 0 && livingNonBoss <= 5)
             {
                 stragglersAlerted = true;
                 for (int i = 0; i < remainingPawnsBuf.Count; i++)
@@ -245,10 +374,46 @@ namespace TorannMagic.AetherRealms
                 }
             }
 
-            if (currentKilledCount >= requiredKillsForBoss || livingNonBoss == 0)
+            if (diveSpawnRemaining == 0 && (currentKilledCount >= requiredKillsForBoss || livingNonBoss == 0))
             {
                 SpawnBossPhase(remainingPawnsBuf);
             }
+        }
+
+        private void StepDiveSpawnQueue(int now)
+        {
+            if (diveSpawnRemaining <= 0 || map == null) return;
+            diveSpawnNextTick = now + DiveSpawnStaggerTicks;
+            diveSpawnRemaining--;
+
+            AetherRealmProfile prof = AetherRealmProfiles.ForSlot(realmSlot);
+            if (prof.MutantAnimalKinds == null || prof.MutantAnimalKinds.Length == 0) return;
+            PawnKindDef kd = DefDatabase<PawnKindDef>.GetNamedSilentFail(prof.MutantAnimalKinds.RandomElement());
+            if (kd == null) return;
+
+            EnsureSafeZoneCenter();
+            float basinRadius = AetherRealmLayout.BasinRadius(map);
+            IntVec3 spawnSpot = IntVec3.Invalid;
+            for (int attempt = 0; attempt < 18; attempt++)
+            {
+                IntVec3 cand = CellFinder.RandomCell(map);
+                if (!cand.InBounds(map) || !cand.Walkable(map) || cand.GetFirstBuilding(map) != null || cand.GetFirstPawn(map) != null)
+                    continue;
+                if (safeZoneCenter.IsValid && cand.DistanceTo(safeZoneCenter) < 18f) continue;
+                if (cand.DistanceTo(map.Center) > basinRadius - 5f) continue;
+                spawnSpot = cand;
+                break;
+            }
+            if (!spawnSpot.IsValid) return;
+
+            Pawn beast = PawnGenerator.GeneratePawn(kd, faction: null);
+            GenSpawn.Spawn(beast, spawnSpot, map, Rot4.Random, WipeMode.Vanish);
+            HediffDef mutDef = DefDatabase<HediffDef>.GetNamedSilentFail(prof.MutantHediffDef);
+            if (mutDef != null)
+                beast.health.AddHediff(mutDef);
+            AetherSkillUtility.SuppressNeeds(beast);
+            beast.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forceWake: true);
+            AetherShaderVfx.SpawnTeleportArrivalBurst(map, prof.FluidSlot, map.Center.ToVector3Shifted(), beast.DrawPos);
         }
 
         public void SpawnBossPhase(List<Pawn> remainingStragglers = null)
@@ -606,6 +771,11 @@ namespace TorannMagic.AetherRealms
             Scribe_Values.Look(ref bossClearedTick, "TM_ar_evBossClr", -1);
             Scribe_Values.Look(ref nextAmbientLightningTick, "TM_ar_evBolt", 0);
             Scribe_Values.Look(ref lastSafeZoneCheckTick, "TM_ar_szLast", -1);
+            Scribe_Values.Look(ref realmDepth, "TM_ar_depth", 1);
+            Scribe_Values.Look(ref bestDepthRecord, "TM_ar_bestDepth", 1);
+            Scribe_Values.Look(ref unbankedBonusPoints, "TM_ar_unbankedPts", 0);
+            Scribe_Values.Look(ref diveSpawnRemaining, "TM_ar_diveRem", 0);
+            Scribe_Values.Look(ref diveSpawnNextTick, "TM_ar_diveNext", 0);
         }
     }
 }

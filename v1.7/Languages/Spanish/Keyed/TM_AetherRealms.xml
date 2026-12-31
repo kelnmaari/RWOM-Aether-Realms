@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>No se puede colapsar mientras queden {0} estaciones de gólem dormidas dentro del reino. Despiértalas y sácalas primero.</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>Jefe del Reino · T{0} ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>Nivel del reino: T{0} ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>Profundidad {0} (botín x{1}, bonificación en riesgo: {2})</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>Récord de profundidad: {0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>Despertar del jefe: {0}% ({1} criaturas restantes)</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>¡Tan cerca! Integridad del jefe: {0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>Descender a Profundidad {0}</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>Profundiza la grieta sin cerrarla. Profundidad {0}: botín x{1}, fuerza enemiga x{2}. Profundidad 4+ garantiza Jefes Gemelos.</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>¿Descender a la Profundidad {0}?\nMultiplicador de botín: x{1}\nFuerza enemiga: x{2}\nBonificación en riesgo: {3} (se pierde si la grieta colapsa antes de la victoria).\nProfundidad 4+ garantiza Jefes Gemelos.</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — Profundidad {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>¡La grieta desciende a la Profundidad {0}! Nuevos guardianes emergen en el reino.\nMultiplicador de botín: x{1}\nFuerza enemiga: x{2}\nBonificación en riesgo: {3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>¡Bonificación de Profundidad {0} asegurada: {1} cristales de aspecto y {2} Magicyte sin refinar!</TM_AR_DepthBonusBankedMsg>
 </LanguageData>

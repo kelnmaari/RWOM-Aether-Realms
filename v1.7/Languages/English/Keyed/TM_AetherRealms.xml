@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>Cannot collapse while {0} dormant golem workstation(s) remain inside the realm. Wake and withdraw them first.</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>Realm Boss · T{0} ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>Realm tier: T{0} ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>Depth {0} (loot x{1}, unbanked bonus: {2})</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>Best depth: {0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>Boss awakening: {0}% ({1} creatures left)</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>So close! Boss integrity: {0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>Dive to Depth {0}</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>Push deeper in-place without closing the rift. Depth {0}: loot x{1}, enemy scale x{2}. Depth 4+ forces Twin Bosses.</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>Descend to Depth {0}?\nLoot multiplier: x{1}\nEnemy power: x{2}\nRisked unbanked bonus: {3} (lost if the rift collapses before victory).\nDepth 4+ guarantees Twin Bosses.</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — Depth {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>The rift deepens to Depth {0}! New guardians emerge across the realm.\nLoot multiplier: x{1}\nEnemy power: x{2}\nUnbanked bonus at stake: {3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>Depth {0} bonus banked: {1} aspect crystals and {2} Raw Magicyte!</TM_AR_DepthBonusBankedMsg>
 </LanguageData>

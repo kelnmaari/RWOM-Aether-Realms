@@ -252,7 +252,7 @@ namespace TorannMagic.AetherRealms
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
             base.CompPostPostAdd(dinfo);
-            AetherSkillUtility.RegisterMutant(Pawn);
+            AetherSkillUtility.RegisterMutant(Pawn, Props.fluidSlot);
             Pawn?.Drawer?.renderer?.SetAllGraphicsDirty();
         }
 
@@ -400,7 +400,7 @@ namespace TorannMagic.AetherRealms
             Scribe_Values.Look(ref nextBreachAiTick, "TM_ar_nextBreachAi", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                AetherSkillUtility.RegisterMutant(Pawn);
+                AetherSkillUtility.RegisterMutant(Pawn, Props.fluidSlot);
             }
         }
     }

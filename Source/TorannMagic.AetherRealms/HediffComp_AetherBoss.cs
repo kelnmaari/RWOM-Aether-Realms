@@ -725,7 +725,8 @@ namespace TorannMagic.AetherRealms
             if (map == null || !pos.IsValid || !pos.InBounds(map)) return;
 
             AetherRealmProfile profile = AetherRealmProfiles.ForSlot(realmSlot);
-            float rewardMult = AetherRealmScaling.RewardMultiplier(powerScale);
+            int depth = MapComponent_AetherRealmEvents.For(map)?.realmDepth ?? 1;
+            float rewardMult = AetherRealmScaling.RewardMultiplier(powerScale) * AetherRealmScaling.DepthLootMultiplier(depth);
 
             ThingDef crystalDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.PrimaryCrystalDef);
             if (crystalDef != null && profile.MiniBossDropCrystalCount > 0)

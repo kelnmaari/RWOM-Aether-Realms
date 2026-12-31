@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>次元内に休眠中のゴーレム作業台が {0} 基残っているため閉じられません。先に起動して回収してください。</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>界域ボス · T{0} ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>界域ティア: T{0} ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>深度 {0}（戦利品 x{1}、未確定ボーナス: {2}）</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>最深記録: {0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>ボス覚醒進捗: {0}%（残り生物: {1}）</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>あと少し！ボスHP: {0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>深度 {0} へ潜る</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>裂け目を閉じずにその場で深く潜ります。深度 {0}: 戦利品 x{1}、敵戦力 x{2}。深度 4+ で双子ボス確定。</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>深度 {0} へ潜りますか？\n戦利品倍率: x{1}\n敵戦力: x{2}\n賭ける未確定ボーナス: {3}（勝利前に崩壊すると喪失）。\n深度 4+ で双子ボスが確定出現します。</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — 深度 {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>裂け目が深度 {0} へ深化しました！新たな守護者が出現します。\n戦利品倍率: x{1}\n敵戦力: x{2}\n未確定ボーナス: {3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>深度 {0} ボーナス獲得: アスペクト結晶 {1} 個、生マジサイト {2} 個！</TM_AR_DepthBonusBankedMsg>
 </LanguageData>

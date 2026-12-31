@@ -38,6 +38,7 @@ namespace TorannMagic.AetherRealms
         private bool sentImminentNotice;
         private bool isTwinBossRift;
         private bool forceTwinBossNext;
+        private int bestDepthRecord = 1;
 
         // Staggered rift breach emergence queue (native creatures teleported beside the gate on open)
         private int emergenceRemaining;
@@ -58,7 +59,34 @@ namespace TorannMagic.AetherRealms
         public int CooldownTicksRemaining => Mathf.Max(0, cooldownUntilTick - NowTick);
         public int EmergenceRemaining => emergenceRemaining;
         public bool IsTwinBossRift => isTwinBossRift;
+        public int BestDepthRecord => bestDepthRecord;
         public override bool AutoDraftOnEnter => true;
+
+        public void SyncDepthStateFromPocketMap(MapComponent_AetherRealmEvents ev)
+        {
+            if (ev == null) return;
+            if (ev.bestDepthRecord > bestDepthRecord)
+                bestDepthRecord = ev.bestDepthRecord;
+            if (ev.isTwinBossRift && !isTwinBossRift)
+                isTwinBossRift = true;
+        }
+
+        public bool TryDiveDeeper(out string failReason)
+        {
+            failReason = string.Empty;
+            Map target = PocketMap;
+            var ev = MapComponent_AetherRealmEvents.For(target);
+            if (target == null || ev == null)
+            {
+                failReason = "TM_AR_NoOpenRift".TranslateSimple();
+                return false;
+            }
+            if (!ev.DiveToNextDepth(out failReason))
+                return false;
+            SyncDepthStateFromPocketMap(ev);
+            SyncGlowerTint(force: true);
+            return true;
+        }
 
         public void ForceTwinBossForTesting(bool twin)
         {
@@ -94,8 +122,10 @@ namespace TorannMagic.AetherRealms
             {
                 if (PocketMapExists || riftState == AetherRiftState.Stabilizing)
                 {
+                    int depth = PocketMapExists ? (MapComponent_AetherRealmEvents.For(PocketMap)?.realmDepth ?? 1) : 1;
+                    string depthTag = depth >= 2 ? $" D{depth}" : "";
                     string twinTag = isTwinBossRift ? " — " + "TM_AR_TwinRiftTag".TranslateSimple() : "";
-                    return base.Label + " (" + ActiveProfile.LabelKey.TranslateSimple() + twinTag + ")";
+                    return base.Label + " (" + ActiveProfile.LabelKey.TranslateSimple() + depthTag + twinTag + ")";
                 }
                 return base.Label;
             }
@@ -723,6 +753,29 @@ namespace TorannMagic.AetherRealms
             // Automatically extract all remaining ground items & corpses (magicyte, crystals, loot, animal & boss corpses) before destroying the pocket map!
             ExtractAllLootFromPocketMap(target, out _, out _);
 
+            // Bank Press Your Luck bonus payout if player safely cleared & extracted from depth 2+
+            if (ev != null)
+            {
+                if (ev.bestDepthRecord > bestDepthRecord)
+                    bestDepthRecord = ev.bestDepthRecord;
+                if (ev.bossPhaseState == AetherBossPhase.Defeated && ev.unbankedBonusPoints > 0 && Spawned && Map != null)
+                {
+                    AetherRealmProfile prof = ActiveProfile;
+                    ThingDef crystalDef = DefDatabase<ThingDef>.GetNamedSilentFail(prof.PrimaryCrystalDef);
+                    ThingDef magicyteDef = DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte");
+                    int bonusCrystals = Mathf.Max(2, ev.unbankedBonusPoints * 3);
+                    int bonusMagicyte = Mathf.Max(25, ev.unbankedBonusPoints * 30);
+                    if (crystalDef != null)
+                        AetherRealmScaling.SpawnStacked(crystalDef, bonusCrystals, Position, Map);
+                    if (magicyteDef != null)
+                        AetherRealmScaling.SpawnStacked(magicyteDef, bonusMagicyte, Position, Map);
+                    Messages.Message(
+                        "TM_AR_DepthBonusBankedMsg".Translate(ev.realmDepth, bonusCrystals, bonusMagicyte),
+                        this,
+                        MessageTypeDefOf.PositiveEvent);
+                }
+            }
+
             PocketMapUtility.DestroyPocketMap(target);
             pocketMap = null;
             exit = null;
@@ -859,19 +912,25 @@ namespace TorannMagic.AetherRealms
             // Subtle aspect ring tint right over the portal vortex when charged/stabilizing/open
             if (PocketMapExists || riftState == AetherRiftState.Stabilizing || (Feed?.BufferedUnits ?? 0f) > 50f)
             {
-                Color c = isTwinBossRift ? new Color(1.0f, 0.78f, 0.28f, 1f) : ActiveProfile.TintColor;
-                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * (IsStabilizing ? 5.5f : 2.2f));
-                Material ringMat = AetherRealmsDefCache.GetRingMaterial(c, IsStabilizing ? 0.5f : 0.25f);
+                int depth = PocketMapExists ? (MapComponent_AetherRealmEvents.For(PocketMap)?.realmDepth ?? 1) : 1;
+                Color baseCol = isTwinBossRift ? new Color(1.0f, 0.78f, 0.28f, 1f) : ActiveProfile.TintColor;
+                Color c = depth >= 4
+                    ? Color.Lerp(baseCol, new Color(1.0f, 0.24f, 0.36f, 1f), 0.50f)
+                    : (depth >= 2 ? Color.Lerp(baseCol, new Color(1.0f, 0.84f, 0.32f, 1f), (depth - 1) * 0.18f) : baseCol);
+                float speedMult = 1f + (depth - 1) * 0.45f;
+                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * (IsStabilizing ? 5.5f : 2.2f * speedMult));
+                Material ringMat = AetherRealmsDefCache.GetRingMaterial(c, IsStabilizing ? 0.5f : Mathf.Clamp(0.25f + (depth - 1) * 0.15f, 0.25f, 0.75f));
                 Vector3 center = drawLoc;
                 center.y = 0f;
                 float layer = AltitudeLayer.BuildingOnTop.AltitudeFor();
-                float rad = IsStabilizing ? Mathf.Lerp(1.35f, 1.85f, pulse) : 1.48f;
+                float rad = IsStabilizing ? Mathf.Lerp(1.35f, 1.85f, pulse) : Mathf.Lerp(1.48f, 1.72f, Mathf.Clamp01((depth - 1) / 3f));
+                float lineW = IsStabilizing ? Mathf.Lerp(0.11f, 0.18f, pulse) : Mathf.Clamp(0.09f + (depth - 1) * 0.025f, 0.09f, 0.18f);
                 Vector3 prev = center + new Vector3(rad, 0f, 0f);
                 for (int i = 1; i <= 20; i++)
                 {
                     float a = (i / 20f) * Mathf.PI * 2f;
                     Vector3 next = center + new Vector3(Mathf.Cos(a) * rad, 0f, Mathf.Sin(a) * rad);
-                    GenDraw.DrawLineBetween(prev, next, layer, ringMat, IsStabilizing ? Mathf.Lerp(0.11f, 0.18f, pulse) : 0.09f);
+                    GenDraw.DrawLineBetween(prev, next, layer, ringMat, lineW);
                     prev = next;
                 }
             }
@@ -989,6 +1048,28 @@ namespace TorannMagic.AetherRealms
             }
             else if (st == AetherRiftState.Open)
             {
+                var ev = MapComponent_AetherRealmEvents.For(PocketMap);
+                if (ev != null && ev.CanDiveDeeper)
+                {
+                    int nextD = ev.realmDepth + 1;
+                    float nextLoot = AetherRealmScaling.DepthLootMultiplier(nextD);
+                    float nextPow = AetherRealmScaling.DepthPowerScale(nextD);
+                    yield return new Command_Action
+                    {
+                        defaultLabel = "TM_AR_DiveDeeperBtn".Translate(nextD),
+                        defaultDesc = "TM_AR_DiveDeeperDesc".Translate(nextD, nextLoot.ToString("0.0"), nextPow.ToString("0.00")),
+                        icon = def.uiIcon,
+                        action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                            "TM_AR_DiveDeeperConfirm".Translate(nextD, nextLoot.ToString("0.0"), nextPow.ToString("0.00"), ev.unbankedBonusPoints + nextD - 1),
+                            () =>
+                            {
+                                if (!TryDiveDeeper(out string reason) && !reason.NullOrEmpty())
+                                    Messages.Message(reason, this, MessageTypeDefOf.RejectInput, historical: false);
+                            },
+                            destructive: true))
+                    };
+                }
+
                 var collapse = new Command_Action
                 {
                     defaultLabel = "TM_AR_CollapseRiftBtn".TranslateSimple(),
@@ -1080,6 +1161,16 @@ namespace TorannMagic.AetherRealms
             }
             else if (st == AetherRiftState.Open && IsLockedByLivingBoss)
                 chargeLine += "\n" + "TM_AR_BossLocksRift".TranslateSimple();
+            if (st == AetherRiftState.Open && PocketMap != null)
+            {
+                var ev = MapComponent_AetherRealmEvents.For(PocketMap);
+                if (ev != null)
+                    chargeLine += "\n" + ev.BuildProgressSummary(includeBestRecord: true);
+            }
+            else if (bestDepthRecord > 1)
+            {
+                chargeLine += "\n" + "TM_AR_BestDepthInspect".Translate(bestDepthRecord);
+            }
             if (baseStr.NullOrEmpty()) return chargeLine;
             return baseStr + "\n" + chargeLine;
         }
@@ -1105,6 +1196,7 @@ namespace TorannMagic.AetherRealms
             Scribe_Values.Look(ref pendingEmergenceKind, "TM_ar_emergeKind", null);
             Scribe_Values.Look(ref isTwinBossRift, "TM_ar_isTwinBoss", false);
             Scribe_Values.Look(ref forceTwinBossNext, "TM_ar_forceTwin", false);
+            Scribe_Values.Look(ref bestDepthRecord, "TM_ar_bestDepthRec", 1);
             Scribe_Values.Look(ref emergenceStaggerCurrent, "TM_ar_emergeStagger", EmergenceStaggerTicks);
         }
     }
@@ -1244,6 +1336,43 @@ namespace TorannMagic.AetherRealms
             }
         }
 
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos())
+                yield return g;
+
+            if (Map == null) yield break;
+            var ev = MapComponent_AetherRealmEvents.For(Map);
+            if (ev != null && ev.CanDiveDeeper)
+            {
+                int nextD = ev.realmDepth + 1;
+                float nextLoot = AetherRealmScaling.DepthLootMultiplier(nextD);
+                float nextPow = AetherRealmScaling.DepthPowerScale(nextD);
+                var gate = entrance as Building_AetherRiftGate;
+                yield return new Command_Action
+                {
+                    defaultLabel = "TM_AR_DiveDeeperBtn".Translate(nextD),
+                    defaultDesc = "TM_AR_DiveDeeperDesc".Translate(nextD, nextLoot.ToString("0.0"), nextPow.ToString("0.00")),
+                    icon = def.uiIcon,
+                    action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                        "TM_AR_DiveDeeperConfirm".Translate(nextD, nextLoot.ToString("0.0"), nextPow.ToString("0.00"), ev.unbankedBonusPoints + nextD - 1),
+                        () =>
+                        {
+                            if (gate != null)
+                            {
+                                if (!gate.TryDiveDeeper(out string reason) && !reason.NullOrEmpty())
+                                    Messages.Message(reason, this, MessageTypeDefOf.RejectInput, historical: false);
+                            }
+                            else if (!ev.DiveToNextDepth(out string reason) && !reason.NullOrEmpty())
+                            {
+                                Messages.Message(reason, this, MessageTypeDefOf.RejectInput, historical: false);
+                            }
+                        },
+                        destructive: true))
+                };
+            }
+        }
+
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
@@ -1286,6 +1415,7 @@ namespace TorannMagic.AetherRealms
                 else
                     szLine = "TM_AR_SafeZoneInactive".TranslateSimple();
                 status += "\n" + szLine;
+                status += "\n" + ev.BuildProgressSummary(includeBestRecord: true);
             }
 
             return b.NullOrEmpty() ? status : b + "\n" + status;

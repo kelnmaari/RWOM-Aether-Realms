@@ -53,7 +53,8 @@ namespace TorannMagic.AetherRealms
             Map map = Map;
             IntVec3 pos = Position;
             AetherRealmProfile profile = AetherRealmProfiles.ForSlot(realmSlot);
-            float rewardMult = AetherRealmScaling.RewardMultiplier(powerScale);
+            int depth = MapComponent_AetherRealmEvents.For(map)?.realmDepth ?? 1;
+            float rewardMult = AetherRealmScaling.RewardMultiplier(powerScale) * AetherRealmScaling.DepthLootMultiplier(depth);
 
             // 1. Guaranteed Colony Atlas progress loot (+ extra codex/notes on higher tiers)
             if (profile.GuaranteedAtlasDefs != null)

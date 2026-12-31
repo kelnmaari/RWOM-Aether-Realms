@@ -118,4 +118,14 @@
   <TM_AR_GolemStationInside>Нельзя закрыть разлом, пока внутри остаётся спящих станций големов: {0}. Сначала разбудите и выведите их.</TM_AR_GolemStationInside>
   <TM_AR_BossTagTier>Босс Мира · T{0} ({1}x)</TM_AR_BossTagTier>
   <TM_AR_ReliquaryTier>Уровень мира: T{0} ({1}x)</TM_AR_ReliquaryTier>
+  <TM_AR_DepthInspect>Глубина {0} (лут x{1}, не зафиксированный бонус: {2})</TM_AR_DepthInspect>
+  <TM_AR_BestDepthInspect>Рекорд глубины: {0}</TM_AR_BestDepthInspect>
+  <TM_AR_SoCloseKills>Пробуждение босса: {0}% (осталось существ: {1})</TM_AR_SoCloseKills>
+  <TM_AR_SoCloseBossHp>Почти готово! Здоровье босса: {0}%</TM_AR_SoCloseBossHp>
+  <TM_AR_DiveDeeperBtn>Нырнуть на глубину {0}</TM_AR_DiveDeeperBtn>
+  <TM_AR_DiveDeeperDesc>Углубить текущий разлом без закрытия. Глубина {0}: лут x{1}, сила врагов x{2}. На глубине 4+ гарантированы двойные боссы.</TM_AR_DiveDeeperDesc>
+  <TM_AR_DiveDeeperConfirm>Спуститься на глубину {0}?\nМножитель лута: x{1}\nСила врагов: x{2}\nБонус на кону: {3} (сгорит при провале разлома до победы).\nНа глубине 4+ гарантированы двойные боссы.</TM_AR_DiveDeeperConfirm>
+  <TM_AR_DiveStartedLabel>{0} — глубина {1}</TM_AR_DiveStartedLabel>
+  <TM_AR_DiveStartedText>Разлом углубляется до уровня {0}! Новые стражи пробуждаются по всему миру.\nМножитель лута: x{1}\nСила врагов: x{2}\nБонус на кону: {3}</TM_AR_DiveStartedText>
+  <TM_AR_DepthBonusBankedMsg>Бонус глубины {0} зафиксирован: {1} кристаллов аспекта и {2} сырого маджисита!</TM_AR_DepthBonusBankedMsg>
 </LanguageData>
